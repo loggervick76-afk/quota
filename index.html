@@ -5,186 +5,326 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="AI 额度监控" />
+  <meta name="apple-mobile-web-app-title" content="AI 额度重置" />
   <meta name="theme-color" content="#09090b" />
-  <title>AI 额度监控系统</title>
+  <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2327272a' stroke-width='6'/%3E%3Cpath d='M32 12 A20 20 0 1 1 14 41' fill='none' stroke='%2310b981' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2310b981'/%3E%3C/svg%3E" />
+  <title>AI 额度重置监控</title>
   <style>
     :root {
-      --bg: #09090b;
-      --card: #111114;
-      --card-hover: #16161a;
+      --bg: #070709;
+      --surface: #111115;
+      --surface-2: #17171d;
+      --surface-hover: #1d1d25;
       --border: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
       --text: #f4f4f5;
       --muted: #a1a1aa;
       --dim: #71717a;
-      --green: #10b981;
-      --amber: #f59e0b;
-      --red: #ef4444;
+      --indigo: #6366f1;
       --blue: #3b82f6;
+      --cyan: #06b6d4;
+      --green: #10b981;
       --purple: #8b5cf6;
+      --danger: #ef4444;
     }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
     html, body {
       margin: 0; padding: 0;
-      background: var(--bg); color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(900px 420px at 15% -10%, rgba(59, 130, 246, 0.09), transparent 60%),
+        radial-gradient(700px 380px at 88% -5%, rgba(16, 185, 129, 0.07), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
       font-size: 14px; line-height: 1.5;
       min-height: 100vh;
       padding-top: env(safe-area-inset-top);
-      padding-bottom: calc(24px + env(safe-area-inset-bottom));
+      padding-bottom: calc(32px + env(safe-area-inset-bottom));
     }
+
     .tabular { font-variant-numeric: tabular-nums; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 16px; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 18px 16px; }
 
     /* Header */
     header {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; padding-bottom: 16px; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+      padding-bottom: 16px; margin-bottom: 16px;
       border-bottom: 1px solid var(--border);
     }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand h1 { font-size: 17px; font-weight: 600; margin: 0; letter-spacing: -0.02em; }
     .live-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: var(--green);
-      box-shadow: 0 0 8px var(--green); animation: pulse 2s infinite;
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.85);
+      animation: pulse 2.2s ease-in-out infinite;
     }
-    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+    .brand h1 { font-size: 18px; font-weight: 650; margin: 0; letter-spacing: -0.02em; }
+    .ver-tag {
+      font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06); color: var(--dim);
+      border: 1px solid var(--border);
+    }
     .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
     .pill {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 11px; border-radius: 8px;
-      background: var(--card); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 9px;
+      background: var(--surface); border: 1px solid var(--border);
       color: var(--text); font-size: 12px; font-weight: 500;
-      cursor: pointer; transition: all 0.15s ease;
+      cursor: pointer; transition: all 0.15s ease; user-select: none;
     }
-    .pill:hover, .pill:active { background: var(--card-hover); border-color: var(--border-strong); }
-    .pill-status { color: var(--muted); cursor: default; }
-
-    /* Alert Banner */
-    #alertBanner {
-      display: none; margin-bottom: 14px; padding: 10px 14px;
-      border-radius: 10px; background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5;
-      font-size: 13px; align-items: center; justify-content: space-between; gap: 10px;
+    .pill:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .pill:active { transform: scale(0.97); }
+    .pill.active {
+      background: rgba(59, 130, 246, 0.14);
+      border-color: rgba(59, 130, 246, 0.4);
+      color: #93c5fd;
     }
 
-    /* Grid & Cards */
+    /* Global Overview Strip */
+    .overview {
+      display: grid; gap: 12px; margin-bottom: 18px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .stat-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border: 1px solid var(--border); border-radius: 13px;
+      padding: 12px 15px; display: flex; flex-direction: column; gap: 3px;
+    }
+    .stat-label { font-size: 11px; color: var(--dim); font-weight: 500; }
+    .stat-value { font-size: 15px; font-weight: 650; color: var(--text); display: flex; align-items: baseline; gap: 8px; }
+    .stat-sub { font-size: 11px; color: var(--muted); font-weight: 400; }
+
+    /* Main Grid */
     .grid {
-      display: grid; gap: 14px;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      display: grid; gap: 16px;
+      grid-template-columns: repeat(3, 1fr);
     }
+
     .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 16px;
-      display: flex; flex-direction: column; gap: 14px;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      background: linear-gradient(180deg, #131318 0%, #0f0f13 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px;
+      display: flex; flex-direction: column; gap: 15px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+      transition: border-color 0.2s ease;
     }
-    .card.flash {
-      border-color: var(--green);
-      box-shadow: 0 0 0 1px var(--green), 0 0 24px rgba(16, 185, 129, 0.22);
+    .card:hover { border-color: rgba(255, 255, 255, 0.13); }
+
+    .card-head {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 8px; min-height: 28px;
     }
-    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-    .card-title { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .card-title-group { display: flex; flex-direction: column; gap: 4px; }
+    .card-title { font-size: 15px; font-weight: 650; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .platform-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .badge {
-      font-size: 11px; padding: 2px 7px; border-radius: 999px;
-      background: rgba(255,255,255,0.06); color: var(--muted);
+      font-size: 11px; padding: 2px 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05); color: var(--muted);
       border: 1px solid var(--border); font-weight: 500;
     }
-    .badge.accent { background: rgba(139, 92, 246, 0.14); color: #c4b5fd; border-color: rgba(139, 92, 246, 0.3); }
-    .badge.green { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.3); }
-    .sub-controls { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .badge.accent {
+      background: rgba(139, 92, 246, 0.14); color: #c4b5fd;
+      border-color: rgba(139, 92, 246, 0.32);
+    }
     .mini-toggle {
-      font-size: 11px; padding: 3px 8px; border-radius: 6px;
-      background: transparent; border: 1px solid var(--border);
-      color: var(--muted); cursor: pointer;
+      font-size: 11px; padding: 4px 9px; border-radius: 7px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      color: var(--muted); cursor: pointer; transition: all 0.15s ease; white-space: nowrap;
     }
-    .mini-toggle.active { background: rgba(59, 130, 246, 0.16); color: #93c5fd; border-color: rgba(59, 130, 246, 0.35); }
+    .mini-toggle:hover { border-color: var(--border-strong); color: var(--text); }
+    .mini-toggle.active {
+      background: rgba(59, 130, 246, 0.16); color: #93c5fd;
+      border-color: rgba(59, 130, 246, 0.4);
+    }
 
-    /* Quota Block */
-    .quota-block {
-      padding: 12px; border-radius: 10px;
-      background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border);
-      cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
+    /* Cycle Panels */
+    .cycles { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; flex: 1; }
+    .cycle-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 10px 12px;
+      display: flex; flex-direction: column; align-items: center; gap: 9px;
+      cursor: pointer; transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
+      position: relative;
     }
-    .quota-block:hover { background: rgba(255, 255, 255, 0.04); border-color: var(--border-strong); }
-    .quota-block.disabled { opacity: 0.5; cursor: default; }
-    .q-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-    .q-label { font-size: 12px; color: var(--muted); font-weight: 500; }
-    .q-pct { font-size: 16px; font-weight: 600; }
+    .cycle-box:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .cycle-box:active { transform: scale(0.98); }
+    .cycle-box.ready {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: radial-gradient(circle at 50% 25%, rgba(16, 185, 129, 0.11), var(--surface-2) 70%);
+    }
+    .cycle-box.disabled { opacity: 0.46; cursor: default; }
+    .cycle-box.disabled:hover { background: var(--surface-2); border-color: var(--border); }
+    .cycle-box.disabled:active { transform: none; }
+
+    .cycle-top {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 5px;
+      font-size: 11.5px; color: var(--muted); font-weight: 500;
+    }
+    .auto-chip {
+      font-size: 9px; padding: 1px 5px; border-radius: 4px;
+      background: rgba(6, 182, 212, 0.15); color: #67e8f9;
+      border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+
+    /* Precision SVG Ring */
+    .ring-wrap {
+      position: relative; width: 112px; height: 112px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ring-svg { width: 112px; height: 112px; transform: rotate(-90deg); overflow: visible; }
+    .ring-ticks { fill: none; stroke: rgba(255, 255, 255, 0.1); stroke-width: 1.5; stroke-dasharray: 1.5 6.4; }
+    .ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.06); stroke-width: 7.5; }
+    .ring-fg {
+      fill: none; stroke-width: 7.5; stroke-linecap: round;
+      transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cycle-box.ready .ring-fg {
+      filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.55));
+    }
+    .ring-center {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 8px;
+    }
+    .ring-pct { font-size: 19px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+    .ring-sub { font-size: 10px; color: var(--dim); margin-top: 3px; }
+
+    /* Countdown & Progress Bar */
+    .cd-text {
+      font-size: 13px; font-weight: 650; color: var(--text);
+      text-align: center; letter-spacing: -0.01em;
+    }
+    .reset-at {
+      font-size: 11px; color: var(--dim); text-align: center;
+      margin-top: -5px; white-space: nowrap;
+    }
     .bar-track {
-      width: 100%; height: 6px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-bottom: 8px;
+      width: 100%; height: 4px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07); overflow: hidden;
     }
-    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease, background 0.3s ease; }
-    .q-meta {
-      display: flex; align-items: center; justify-content: space-between;
-      font-size: 11px; color: var(--dim);
-    }
-    .reset-btn {
-      font-size: 11px; padding: 2px 7px; border-radius: 5px;
-      background: rgba(16, 185, 129, 0.18); color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35); cursor: pointer;
+    .bar-fill {
+      height: 100%; border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Card Footer */
-    .card-foot {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding-top: 4px;
+    .restart-btn {
+      width: 100%; padding: 6px 8px; border-radius: 8px; margin-top: 2px;
+      background: rgba(16, 185, 129, 0.16); color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      font-size: 11px; font-weight: 600; cursor: pointer;
+      transition: background 0.15s ease;
     }
-    .action-group { display: flex; gap: 6px; flex: 1; }
-    .btn {
-      flex: 1; padding: 8px 10px; border-radius: 8px;
-      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border);
-      color: var(--text); font-size: 12px; font-weight: 500;
-      cursor: pointer; text-align: center; transition: all 0.15s ease;
-    }
-    .btn:hover, .btn:active { background: rgba(255, 255, 255, 0.1); border-color: var(--border-strong); }
-    .btn.primary { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.35); color: #6ee7b7; }
+    .restart-btn:hover { background: rgba(16, 185, 129, 0.26); }
 
-    /* Modal & Drawer */
+    /* Modal */
     .overlay {
-      display: none; position: fixed; inset: 0; z-index: 50;
-      background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(4px);
+      display: none; position: fixed; inset: 0; z-index: 60;
+      background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px);
       align-items: center; justify-content: center; padding: 16px;
     }
     .overlay.open { display: flex; }
     .modal {
-      width: 100%; max-width: 420px; max-height: 88vh; overflow-y: auto;
-      background: #141418; border: 1px solid var(--border-strong);
-      border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px;
+      width: 100%; max-width: 430px; max-height: 90vh; overflow-y: auto;
+      background: #141419; border: 1px solid var(--border-strong);
+      border-radius: 18px; padding: 20px;
+      display: flex; flex-direction: column; gap: 15px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; }
-    .modal-head h2 { margin: 0; font-size: 15px; font-weight: 600; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .modal-head h2 { margin: 0; font-size: 15px; font-weight: 650; }
     .close-btn {
-      background: transparent; border: none; color: var(--muted);
-      font-size: 20px; cursor: pointer; padding: 0 4px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      color: var(--muted); width: 28px; height: 28px; border-radius: 8px;
+      font-size: 18px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
     }
-    .field { display: flex; flex-direction: column; gap: 6px; }
-    .field label { font-size: 12px; color: var(--muted); }
+    .close-btn:hover { color: var(--text); border-color: var(--border-strong); }
+
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field label { font-size: 12px; color: var(--muted); font-weight: 500; }
     .input, textarea {
-      width: 100%; padding: 9px 11px; border-radius: 8px;
-      background: #09090b; border: 1px solid var(--border-strong);
+      width: 100%; padding: 9px 11px; border-radius: 9px;
+      background: #09090c; border: 1px solid var(--border-strong);
       color: var(--text); font-size: 13px; font-family: inherit;
+      outline: none; transition: border-color 0.15s ease;
     }
-    .quick-row { display: flex; gap: 6px; flex-wrap: wrap; }
-    .log-list { display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto; }
-    .log-item {
-      padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border); font-size: 12px;
+    .input:focus, textarea:focus { border-color: var(--blue); }
+    textarea { resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; }
+
+    .time-inputs { display: grid; gap: 8px; grid-template-columns: repeat(3, 1fr); }
+    .time-inputs.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .unit-box { position: relative; }
+    .unit-box input { padding-right: 28px; }
+    .unit-box span {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      font-size: 11px; color: var(--dim); pointer-events: none;
     }
-    .log-time { font-size: 11px; color: var(--dim); }
+
+    .quick-row { display: flex; gap: 7px; flex-wrap: wrap; }
+    .chip-btn {
+      padding: 5px 10px; border-radius: 7px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      color: var(--muted); font-size: 11.5px; cursor: pointer; transition: all 0.15s ease;
+    }
+    .chip-btn:hover { background: rgba(255, 255, 255, 0.09); color: var(--text); border-color: var(--border-strong); }
+
+    .switch-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 12px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+    }
+    .switch-info { display: flex; flex-direction: column; gap: 2px; }
+    .switch-title { font-size: 12.5px; font-weight: 500; color: var(--text); }
+    .switch-desc { font-size: 11px; color: var(--dim); }
+    .switch-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--green); cursor: pointer; }
+
+    .btn-row { display: flex; gap: 8px; }
+    .btn {
+      flex: 1; padding: 9px 12px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
+      color: var(--text); font-size: 13px; font-weight: 500;
+      cursor: pointer; text-align: center; transition: all 0.15s ease;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.11); border-color: var(--border-strong); }
+    .btn.primary {
+      background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7; font-weight: 600;
+    }
+    .btn.primary:hover { background: rgba(16, 185, 129, 0.25); }
+    .btn.danger {
+      background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
 
     /* Toast */
     #toast {
-      position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); left: 50%;
-      transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none;
+      position: fixed; bottom: calc(22px + env(safe-area-inset-bottom)); left: 50%;
+      transform: translateX(-50%) translateY(18px); opacity: 0; pointer-events: none;
       z-index: 100; padding: 9px 16px; border-radius: 999px;
-      background: #18181b; border: 1px solid var(--border-strong);
-      color: var(--text); font-size: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-      transition: all 0.25s ease; white-space: nowrap;
+      background: #1c1c22; border: 1px solid var(--border-strong);
+      color: var(--text); font-size: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      transition: all 0.22s ease; white-space: nowrap;
     }
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .overview { grid-template-columns: 1fr; gap: 8px; }
+      .stat-card { flex-direction: row; align-items: center; justify-content: space-between; padding: 10px 14px; }
+      .grid { grid-template-columns: 1fr; }
+      .ring-wrap, .ring-svg { width: 102px; height: 102px; }
+      .ring-pct { font-size: 17px; }
+    }
   </style>
 </head>
 <body>
@@ -192,97 +332,122 @@
     <header>
       <div class="brand">
         <span class="live-dot"></span>
-        <h1>AI 额度监控系统</h1>
+        <h1>AI 额度重置监控</h1>
+        <span class="ver-tag">v5.0</span>
       </div>
       <div class="header-actions">
-        <span class="pill pill-status tabular" id="tmStatus">油猴通道: 0</span>
-        <button class="pill" onclick="openDrawer('import')">智能导入</button>
-        <button class="pill" onclick="openDrawer('settings')">设置与日志</button>
+        <button class="pill" id="viewModeBtn" onclick="toggleViewMode()">视角：已推进 %</button>
+        <button class="pill" onclick="openSettings()">设置与备份</button>
       </div>
     </header>
 
-    <div id="alertBanner">
-      <span id="alertText"></span>
-      <button class="mini-toggle" onclick="document.getElementById('alertBanner').style.display='none'">知道了</button>
-    </div>
+    <section class="overview" aria-label="全局状态摘要">
+      <div class="stat-card">
+        <span class="stat-label">已就绪周期</span>
+        <div class="stat-value tabular" id="statReady">—</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">最近即将重置</span>
+        <div class="stat-value" id="statNext">—</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">当前本地时间</span>
+        <div class="stat-value tabular" id="statClock">--:--:--</div>
+      </div>
+    </section>
 
     <main class="grid" id="cardsGrid"></main>
   </div>
 
-  <!-- 精细校准弹窗 -->
-  <div class="overlay" id="calModal">
+  <!-- 校准重置时间弹窗 -->
+  <div class="overlay" id="calModal" onclick="if(event.target===this) closeModal('calModal')">
     <div class="modal">
       <div class="modal-head">
-        <h2 id="calTitle">校准额度</h2>
-        <button class="close-btn" onclick="closeModal('calModal')">&times;</button>
+        <h2 id="calTitle">校准重置时间</h2>
+        <button class="close-btn" onclick="closeModal('calModal')" aria-label="关闭">&times;</button>
       </div>
+
       <div class="field">
-        <label>当前已用百分比 (<span id="calPctVal" class="tabular">0</span>%)</label>
-        <input type="range" id="calRange" min="0" max="100" step="1" oninput="syncCalPct(this.value)" />
-        <input type="number" id="calNumber" class="input tabular" min="0" max="100" step="0.5" oninput="syncCalPct(this.value)" />
-      </div>
-      <div class="quick-row">
-        <button class="pill" onclick="adjustCalPct(-10)">-10%</button>
-        <button class="pill" onclick="adjustCalPct(5)">+5%</button>
-        <button class="pill" onclick="adjustCalPct(10)">+10%</button>
-        <button class="pill" onclick="syncCalPct(0)">清零 0%</button>
-      </div>
-      <div class="field">
-        <label>下次重置时间</label>
-        <input type="datetime-local" id="calReset" class="input" />
-        <div class="quick-row" style="margin-top:4px;">
-          <button class="pill" onclick="setQuickReset(5)">从现在 +5 小时</button>
-          <button class="pill" onclick="setQuickReset(168)">从现在 +7 天</button>
+        <label>按剩余时长校准（与下方时间点双向同步）</label>
+        <div class="time-inputs" id="remInputsGrid">
+          <div class="unit-box" id="remDaysWrap">
+            <input type="number" id="remDays" class="input tabular" min="0" max="30" placeholder="0" oninput="syncFromRemaining()" />
+            <span>天</span>
+          </div>
+          <div class="unit-box">
+            <input type="number" id="remHours" class="input tabular" min="0" max="168" placeholder="0" oninput="syncFromRemaining()" />
+            <span>时</span>
+          </div>
+          <div class="unit-box">
+            <input type="number" id="remMins" class="input tabular" min="0" max="59" placeholder="0" oninput="syncFromRemaining()" />
+            <span>分</span>
+          </div>
         </div>
       </div>
-      <button class="btn primary" onclick="saveCalibration()">保存校准</button>
+
+      <div class="field">
+        <label>或直接选择精确重置时间点</label>
+        <input type="datetime-local" id="calReset" class="input tabular" oninput="syncFromDatetime()" />
+      </div>
+
+      <div class="field">
+        <label>快捷操作</label>
+        <div class="quick-row" id="calQuickRow"></div>
+      </div>
+
+      <label class="switch-row">
+        <div class="switch-info">
+          <span class="switch-title">到期自动顺延下一周期</span>
+          <span class="switch-desc">适合固定每周刷新的额度；滚动周期建议关闭</span>
+        </div>
+        <input type="checkbox" id="calAutoRoll" />
+      </label>
+
+      <div class="btn-row">
+        <button class="btn" onclick="closeModal('calModal')">取消</button>
+        <button class="btn primary" onclick="saveCalibration()">保存生效</button>
+      </div>
     </div>
   </div>
 
-  <!-- 智能导入弹窗 -->
-  <div class="overlay" id="importModal">
+  <!-- 设置与备份弹窗 -->
+  <div class="overlay" id="settingsModal" onclick="if(event.target===this) closeModal('settingsModal')">
     <div class="modal">
       <div class="modal-head">
-        <h2>智能导入与通道测试</h2>
-        <button class="close-btn" onclick="closeModal('importModal')">&times;</button>
+        <h2>设置与数据备份</h2>
+        <button class="close-btn" onclick="closeModal('settingsModal')" aria-label="关闭">&times;</button>
       </div>
-      <div class="field">
-        <label>粘贴官网提示文本（如：ChatGPT Plus 5小时已用 65%）</label>
-        <textarea id="smartText" rows="3" placeholder="例：Gemini Pro 周额度 40% 或 ChatGPT Business 5h 80%"></textarea>
-        <button class="btn primary" onclick="parseSmartText()">智能识别并写入</button>
-      </div>
-      <div class="field" style="border-top:1px solid var(--border); padding-top:12px;">
-        <label>模拟油猴实时推送测试</label>
-        <div class="quick-row">
-          <button class="pill" onclick="simulateTM('chatgpt_plus','normal')">Plus +1 对话</button>
-          <button class="pill" onclick="simulateTM('chatgpt_business','deep')">Business +1 深度</button>
-          <button class="pill" onclick="simulateTM('gemini_pro','normal')">Gemini +1 对话</button>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- 设置与日志弹窗 -->
-  <div class="overlay" id="settingsModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h2>设置与审计日志</h2>
-        <button class="close-btn" onclick="closeModal('settingsModal')">&times;</button>
-      </div>
-      <div class="field">
-        <label>预警阈值 (%)</label>
-        <input type="number" id="warnThreshold" class="input tabular" min="50" max="99" onchange="updateThreshold(this.value)" />
-      </div>
-      <div class="field">
-        <label>数据备份（跨设备同步用）</label>
+      <label class="switch-row">
+        <div class="switch-info">
+          <span class="switch-title">桌面到期通知</span>
+          <span class="switch-desc" id="notifyStatusText">重置完成时发送系统通知</span>
+        </div>
+        <input type="checkbox" id="optNotify" onchange="toggleDesktopNotify(this.checked)" />
+      </label>
+
+      <label class="switch-row">
+        <div class="switch-info">
+          <span class="switch-title">到期轻提示音</span>
+          <span class="switch-desc">重置完成时播放短促提示音</span>
+        </div>
+        <input type="checkbox" id="optSound" onchange="toggleSound(this.checked)" />
+      </label>
+
+      <div class="field" style="border-top: 1px solid var(--border); padding-top: 12px;">
+        <label>跨设备 JSON 备份（支持粘贴或导入文件）</label>
+        <textarea id="backupArea" rows="5" placeholder="点击「生成备份」或在此粘贴 JSON 内容"></textarea>
         <div class="quick-row">
-          <button class="pill" onclick="exportBackup()">复制 JSON 备份</button>
-          <button class="pill" onclick="importBackup()">导入 JSON 备份</button>
+          <button class="chip-btn" onclick="copyBackup()">复制 JSON</button>
+          <button class="chip-btn" onclick="downloadBackup()">下载 .json 文件</button>
+          <button class="chip-btn" onclick="document.getElementById('fileInput').click()">从文件导入</button>
+          <input type="file" id="fileInput" accept=".json,application/json" style="display:none" onchange="importFromFile(event)" />
         </div>
       </div>
-      <div class="field">
-        <label>最近活动日志</label>
-        <div class="log-list" id="logList"></div>
+
+      <div class="btn-row">
+        <button class="btn danger" onclick="resetAllDefaults()">恢复初始</button>
+        <button class="btn primary" onclick="importFromTextarea()">写入以上备份</button>
       </div>
     </div>
   </div>
@@ -290,70 +455,121 @@
   <div id="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'ai_quota_monitor_v3';
-    const syncChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('ai_quota_sync_v2') : null;
-    const seenEventIds = new Set();
+    const STORAGE_KEY = 'ai_quota_reset_v5';
+    const LEGACY_V4_KEY = 'ai_quota_reset_v4';
+    const H5_MS = 5 * 3600 * 1000;
+    const WK_MS = 7 * 86400 * 1000;
+    const RING_R = 42;
+    const RING_C = 2 * Math.PI * RING_R;
 
-    const defaultState = () => {
+    function createDefaultState() {
       const now = Date.now();
       return {
-        threshold: 80,
-        tmCount: 0,
-        platforms: {
-          chatgpt_plus: {
+        version: 5,
+        viewMode: 'elapsed', // 'elapsed' | 'remaining'
+        notifyDesktop: false,
+        notifySound: false,
+        platforms: [
+          {
             id: 'chatgpt_plus',
             name: 'ChatGPT Plus',
-            badge: '与 Codex 共享额度',
-            weights: { h5: { normal: 1.5, deep: 6 }, wk: { normal: 0.3, deep: 1.5 } },
-            h5: { pct: 12, resetAt: now + 5 * 3600e3 },
-            wk: { pct: 18, resetAt: now + 7 * 86400e3 }
+            badge: '与 Codex 共享',
+            accentColor: '#10b981',
+            h5: { resetAt: now + H5_MS, autoRoll: false, notifiedAt: 0 },
+            wk: { resetAt: now + WK_MS, autoRoll: false, notifiedAt: 0 }
           },
-          chatgpt_business: {
+          {
             id: 'chatgpt_business',
             name: 'ChatGPT Business',
             badge: 'Workspace',
+            accentColor: '#3b82f6',
             tier: 'standard', // 'standard' | 'premium'
-            creditsFallback: true,
-            weights: { h5: { normal: 1.0, deep: 4 }, wk: { normal: 0.2, deep: 1.0 } },
-            h5: { pct: 8, resetAt: now + 5 * 3600e3 },
-            wk: { pct: 10, resetAt: now + 7 * 86400e3 }
+            h5: { resetAt: now + H5_MS, autoRoll: false, notifiedAt: 0 },
+            wk: { resetAt: now + WK_MS, autoRoll: false, notifiedAt: 0 }
           },
-          gemini_pro: {
+          {
             id: 'gemini_pro',
             name: 'Google Gemini Pro',
             badge: 'AI Pro',
-            creditsFallback: false,
-            weights: { h5: { normal: 1.2, deep: 5 }, wk: { normal: 0.25, deep: 1.2 } },
-            h5: { pct: 5, resetAt: now + 5 * 3600e3 },
-            wk: { pct: 9, resetAt: now + 7 * 86400e3 }
+            accentColor: '#8b5cf6',
+            h5: { resetAt: now + H5_MS, autoRoll: false, notifiedAt: 0 },
+            wk: { resetAt: now + WK_MS, autoRoll: false, notifiedAt: 0 }
           }
-        },
-        logs: []
+        ]
       };
-    };
+    }
+
+    function normalizeState(raw) {
+      const base = createDefaultState();
+      if (!raw || typeof raw !== 'object') return base;
+
+      if (raw.viewMode === 'remaining' || raw.viewMode === 'elapsed') base.viewMode = raw.viewMode;
+      base.notifyDesktop = Boolean(raw.notifyDesktop);
+      base.notifySound = Boolean(raw.notifySound);
+
+      // 兼容 v5 数组格式与 v4 对象格式
+      const mapById = {};
+      if (Array.isArray(raw.platforms)) {
+        raw.platforms.forEach(p => { if (p && p.id) mapById[p.id] = p; });
+      } else if (raw.platforms && typeof raw.platforms === 'object') {
+        Object.values(raw.platforms).forEach(p => { if (p && p.id) mapById[p.id] = p; });
+      }
+
+      base.platforms.forEach(p => {
+        const src = mapById[p.id];
+        if (!src) return;
+        if (p.id === 'chatgpt_business' && (src.tier === 'standard' || src.tier === 'premium')) {
+          p.tier = src.tier;
+        }
+        // v5 结构
+        if (src.h5 && Number.isFinite(src.h5.resetAt)) {
+          p.h5.resetAt = src.h5.resetAt;
+          p.h5.autoRoll = Boolean(src.h5.autoRoll);
+          p.h5.notifiedAt = Number(src.h5.notifiedAt) || 0;
+        } else if (Number.isFinite(src.h5ResetAt)) {
+          // v4 迁移
+          p.h5.resetAt = src.h5ResetAt;
+        }
+        if (src.wk && Number.isFinite(src.wk.resetAt)) {
+          p.wk.resetAt = src.wk.resetAt;
+          p.wk.autoRoll = Boolean(src.wk.autoRoll);
+          p.wk.notifiedAt = Number(src.wk.notifiedAt) || 0;
+        } else if (Number.isFinite(src.wkResetAt)) {
+          p.wk.resetAt = src.wkResetAt;
+        }
+      });
+
+      return base;
+    }
+
+    function loadState() {
+      try {
+        const v5Raw = localStorage.getItem(STORAGE_KEY);
+        if (v5Raw) return normalizeState(JSON.parse(v5Raw));
+        const v4Raw = localStorage.getItem(LEGACY_V4_KEY);
+        if (v4Raw) {
+          const migrated = normalizeState(JSON.parse(v4Raw));
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated)); } catch (_) {}
+          return migrated;
+        }
+      } catch (_) {}
+      return createDefaultState();
+    }
 
     let state = loadState();
     let calTarget = null;
 
-    function loadState() {
+    function saveState(rerender = true) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (_) {}
-      return defaultState();
-    }
-
-    function saveState(broadcast = true) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (broadcast && syncChannel) {
-        syncChannel.postMessage({ type: 'STATE_SYNC', state });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {
+        showToast('本地存储受限，当前仅内存保存');
       }
-      render();
+      if (rerender) render();
     }
 
-    function addLog(msg) {
-      state.logs.unshift({ time: new Date().toLocaleTimeString('zh-CN', { hour12: false }), msg });
-      if (state.logs.length > 50) state.logs.pop();
+    function getPlatform(pid) {
+      return state.platforms.find(p => p.id === pid);
     }
 
     function showToast(msg) {
@@ -361,306 +577,595 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove('show'), 2200);
+      el._t = setTimeout(() => el.classList.remove('show'), 2300);
     }
 
-    function getBarColor(pct) {
-      if (pct >= 85) return 'var(--red)';
-      if (pct >= 65) return 'var(--amber)';
-      return 'var(--green)';
+    // 精确本地 datetime-local 格式化（规避夏令时偏移问题）
+    function toLocalDatetimeValue(ts) {
+      const d = new Date(ts);
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
     }
 
     function formatCountdown(ms) {
-      if (ms <= 0) return '已到期';
+      if (ms <= 0) return '已重置就绪';
       const s = Math.floor(ms / 1000);
       const d = Math.floor(s / 86400);
       const h = Math.floor((s % 86400) / 3600);
       const m = Math.floor((s % 3600) / 60);
       const sec = s % 60;
-      if (d > 0) return `${d}天 ${String(h).padStart(2,'0')}时 ${String(m).padStart(2,'0')}分`;
-      return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+      const p2 = n => String(n).padStart(2, '0');
+      if (d > 0) return `${d}天 ${p2(h)}:${p2(m)}:${p2(sec)}`;
+      return `${p2(h)}:${p2(m)}:${p2(sec)}`;
     }
 
-    function incrementUsage(pid, reqType, source = '手动') {
-      const p = state.platforms[pid];
-      if (!p) return;
-      const isPremiumBiz = pid === 'chatgpt_business' && p.tier === 'premium';
-      if (!isPremiumBiz) {
-        p.h5.pct = Math.min(100, +(p.h5.pct + p.weights.h5[reqType]).toFixed(1));
-      }
-      p.wk.pct = Math.min(100, +(p.wk.pct + p.weights.wk[reqType]).toFixed(1));
-
-      const label = reqType === 'deep' ? '深度推理' : '常规对话';
-      addLog(`[${source}] ${p.name} +1 ${label}${isPremiumBiz ? ' (Premium 跳过5h)' : ''}`);
-      saveState();
-
-      const card = document.getElementById(`card_${pid}`);
-      if (card) {
-        card.classList.add('flash');
-        setTimeout(() => card.classList.remove('flash'), 700);
-      }
-      showToast(`${p.name} +1 ${label}`);
+    function formatSemanticTime(ts, now) {
+      const target = new Date(ts);
+      const today = new Date(now);
+      const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+      const startOfTarget = new Date(target.getFullYear(), target.getMonth(), target.getDate()).getTime();
+      const dayDiff = Math.round((startOfTarget - startOfToday) / 86400000);
+      const p2 = n => String(n).padStart(2, '0');
+      const hm = `${p2(target.getHours())}:${p2(target.getMinutes())}`;
+      if (dayDiff === 0) return `今天 ${hm}`;
+      if (dayDiff === 1) return `明天 ${hm}`;
+      if (dayDiff === -1) return `昨天 ${hm}`;
+      return `${p2(target.getMonth() + 1)}-${p2(target.getDate())} ${hm}`;
     }
 
-    function resetQuota(pid, period, e) {
+    function getPalette(elapsedRatio, isReady) {
+      if (isReady || elapsedRatio >= 0.85) return { c1: '#10b981', c2: '#34d399', text: '#34d399' };
+      if (elapsedRatio >= 0.55) return { c1: '#06b6d4', c2: '#22d3ee', text: '#22d3ee' };
+      if (elapsedRatio >= 0.25) return { c1: '#3b82f6', c2: '#60a5fa', text: '#60a5fa' };
+      return { c1: '#6366f1', c2: '#818cf8', text: '#818cf8' };
+    }
+
+    function calcCycle(resetAt, totalMs, now) {
+      const remaining = Math.max(0, resetAt - now);
+      const isReady = remaining <= 0;
+      const elapsedRatio = isReady ? 1 : Math.min(1, Math.max(0, 1 - remaining / totalMs));
+      const remainingRatio = isReady ? 0 : Math.min(1, Math.max(0, remaining / totalMs));
+
+      const displayRatio = state.viewMode === 'elapsed' ? elapsedRatio : remainingRatio;
+      const pct = Math.round(displayRatio * 100);
+      const offset = RING_C * (1 - displayRatio);
+      const pal = getPalette(elapsedRatio, isReady);
+      const subLabel = isReady ? '已就绪' : (state.viewMode === 'elapsed' ? '已推进' : '剩余');
+
+      return { remaining, isReady, pct, offset, pal, subLabel };
+    }
+
+    function playChime() {
+      if (!state.notifySound) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [[880, 0, 0.14], [1318.5, 0.12, 0.22]].forEach(([freq, delay, dur]) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + delay);
+          gain.gain.setValueAtTime(0.001, now + delay);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + delay + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + delay);
+          osc.stop(now + delay + dur + 0.02);
+        });
+      } catch (_) {}
+    }
+
+    function sendDesktopNotice(title, body) {
+      if (!state.notifyDesktop || typeof Notification === 'undefined') return;
+      if (Notification.permission === 'granted') {
+        try { new Notification(title, { body }); } catch (_) {}
+      }
+    }
+
+    function restartCycle(pid, period, e) {
       e.stopPropagation();
-      const p = state.platforms[pid];
-      p[period].pct = 0;
-      p[period].resetAt = Date.now() + (period === 'h5' ? 5 * 3600e3 : 7 * 86400e3);
-      addLog(`重置 ${p.name} ${period === 'h5' ? '5小时' : '周'}额度为 0%`);
+      const p = getPlatform(pid);
+      if (!p) return;
+      const duration = period === 'h5' ? H5_MS : WK_MS;
+      p[period].resetAt = Date.now() + duration;
+      p[period].notifiedAt = 0;
       saveState();
-      showToast(`已清零 ${p.name} ${period === 'h5' ? '5小时' : '周'}额度`);
+      showToast(`${p.name} 已开启新${period === 'h5' ? ' 5 小时' : ' 7 天'}周期`);
     }
 
     function toggleBizTier() {
-      const p = state.platforms.chatgpt_business;
+      const p = getPlatform('chatgpt_business');
+      if (!p) return;
       p.tier = p.tier === 'standard' ? 'premium' : 'standard';
-      addLog(`ChatGPT Business 切换为 ${p.tier === 'premium' ? 'Premium' : 'Standard'} 席位`);
       saveState();
+      showToast(`ChatGPT Business 已切换为 ${p.tier === 'premium' ? 'Premium 席位' : 'Standard 席位'}`);
     }
 
-    function toggleCredits(pid) {
-      const p = state.platforms[pid];
-      p.creditsFallback = !p.creditsFallback;
+    function toggleViewMode() {
+      state.viewMode = state.viewMode === 'elapsed' ? 'remaining' : 'elapsed';
       saveState();
+      showToast(state.viewMode === 'elapsed' ? '已切换：显示已推进进度' : '已切换：显示剩余等待比例');
+    }
+
+    function renderCycleBox(p, period, disabled, now) {
+      const isH5 = period === 'h5';
+      const label = isH5 ? '5 小时周期' : '7 天周周期';
+      if (disabled) {
+        return `
+          <div class="cycle-box disabled">
+            <div class="cycle-top"><span>${label}</span></div>
+            <div class="ring-wrap">
+              <svg class="ring-svg" viewBox="0 0 112 112">
+                <circle class="ring-ticks" cx="56" cy="56" r="50" />
+                <circle class="ring-bg" cx="56" cy="56" r="${RING_R}" />
+              </svg>
+              <div class="ring-center">
+                <div class="ring-pct" style="color:var(--dim);font-size:15px;">无限制</div>
+                <div class="ring-sub">Premium 席位</div>
+              </div>
+            </div>
+            <div class="cd-text" style="color:var(--dim)">免 5h 限制</div>
+            <div class="reset-at">仅监控周周期</div>
+            <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+          </div>
+        `;
+      }
+
+      const cycle = p[period];
+      const totalMs = isH5 ? H5_MS : WK_MS;
+      const c = calcCycle(cycle.resetAt, totalMs, now);
+      const gradId = `grad_${p.id}_${period}`;
+
+      return `
+        <div class="cycle-box ${c.isReady ? 'ready' : ''}" id="box_${p.id}_${period}" onclick="openCal('${p.id}','${period}')">
+          <div class="cycle-top">
+            <span>${label}</span>
+            ${cycle.autoRoll ? '<span class="auto-chip">自动顺延</span>' : ''}
+          </div>
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 112 112">
+              <defs>
+                <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop id="stop1_${p.id}_${period}" offset="0%" stop-color="${c.pal.c1}" />
+                  <stop id="stop2_${p.id}_${period}" offset="100%" stop-color="${c.pal.c2}" />
+                </linearGradient>
+              </defs>
+              <circle class="ring-ticks" cx="56" cy="56" r="50" />
+              <circle class="ring-bg" cx="56" cy="56" r="${RING_R}" />
+              <circle class="ring-fg" id="ring_${p.id}_${period}" cx="56" cy="56" r="${RING_R}"
+                stroke="url(#${gradId})" stroke-dasharray="${RING_C}" stroke-dashoffset="${c.offset}" />
+            </svg>
+            <div class="ring-center">
+              <div class="ring-pct tabular" id="pct_${p.id}_${period}" style="color:${c.pal.text}">${c.pct}%</div>
+              <div class="ring-sub" id="sub_${p.id}_${period}">${c.subLabel}</div>
+            </div>
+          </div>
+          <div class="cd-text tabular" id="cd_${p.id}_${period}">${formatCountdown(c.remaining)}</div>
+          <div class="reset-at tabular" id="at_${p.id}_${period}">${formatSemanticTime(cycle.resetAt, now)} 重置</div>
+          <div class="bar-track">
+            <div class="bar-fill" id="bar_${p.id}_${period}" style="width:${c.pct}%;background:linear-gradient(90deg,${c.pal.c1},${c.pal.c2});"></div>
+          </div>
+          ${c.isReady ? `<button class="restart-btn" onclick="restartCycle('${p.id}','${period}',event)">开始新周期 (${isH5 ? '+5h' : '+7天'})</button>` : ''}
+        </div>
+      `;
+    }
+
+    function updateOverview(now) {
+      let activeTotal = 0;
+      let readyCount = 0;
+      let soonest = null;
+
+      state.platforms.forEach(p => {
+        const isPremiumBiz = p.id === 'chatgpt_business' && p.tier === 'premium';
+        [['h5', '5h', isPremiumBiz], ['wk', '周', false]].forEach(([period, shortName, disabled]) => {
+          if (disabled) return;
+          activeTotal++;
+          const rem = p[period].resetAt - now;
+          if (rem <= 0) {
+            readyCount++;
+          } else if (!soonest || rem < soonest.rem) {
+            soonest = { name: `${p.name} · ${shortName}`, rem };
+          }
+        });
+      });
+
+      const statReady = document.getElementById('statReady');
+      statReady.innerHTML = `<span style="color:${readyCount > 0 ? 'var(--green)' : 'var(--text)'}">${readyCount} / ${activeTotal}</span><span class="stat-sub">${readyCount > 0 ? '可直接启用' : '均在倒计时'}</span>`;
+
+      const statNext = document.getElementById('statNext');
+      if (soonest) {
+        statNext.innerHTML = `<span class="tabular" style="color:#67e8f9">${formatCountdown(soonest.rem)}</span><span class="stat-sub">${soonest.name}</span>`;
+      } else {
+        statNext.innerHTML = `<span style="color:var(--green)">全部已就绪</span>`;
+      }
+
+      const d = new Date(now);
+      const p2 = n => String(n).padStart(2, '0');
+      document.getElementById('statClock').textContent = `${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
     }
 
     function render() {
       const now = Date.now();
+      const viewBtn = document.getElementById('viewModeBtn');
+      viewBtn.textContent = state.viewMode === 'elapsed' ? '视角：已推进 %' : '视角：剩余 %';
+      viewBtn.classList.toggle('active', state.viewMode === 'remaining');
+
       const grid = document.getElementById('cardsGrid');
-      document.getElementById('tmStatus').textContent = `油猴通道: ${state.tmCount}`;
-      document.getElementById('warnThreshold').value = state.threshold;
-
-      const alerts = [];
-      grid.innerHTML = Object.values(state.platforms).map(p => {
+      grid.innerHTML = state.platforms.map(p => {
         const isPremiumBiz = p.id === 'chatgpt_business' && p.tier === 'premium';
-        const h5Left = p.h5.resetAt - now;
-        const wkLeft = p.wk.resetAt - now;
-        if (!isPremiumBiz && p.h5.pct >= state.threshold) alerts.push(`${p.name} 5小时额度已达 ${p.h5.pct}%`);
-        if (p.wk.pct >= state.threshold) alerts.push(`${p.name} 周额度已达 ${p.wk.pct}%`);
-
         return `
-          <section class="card" id="card_${p.id}">
+          <section class="card">
             <div class="card-head">
-              <div>
+              <div class="card-title-group">
                 <div class="card-title">
+                  <span class="platform-dot" style="background:${p.accentColor};box-shadow:0 0 8px ${p.accentColor};"></span>
                   <span>${p.name}</span>
-                  <span class="badge ${p.id === 'chatgpt_plus' ? 'accent' : ''}">${p.badge}</span>
                 </div>
-                <div class="sub-controls">
-                  ${p.id === 'chatgpt_business' ? `
-                    <button class="mini-toggle ${p.tier === 'premium' ? 'active' : ''}" onclick="toggleBizTier()">
-                      席位: ${p.tier === 'premium' ? 'Premium (无5h限制)' : 'Standard'}
-                    </button>
-                    <button class="mini-toggle ${p.creditsFallback ? 'active' : ''}" onclick="toggleCredits('${p.id}')">
-                      Workspace Credits: ${p.creditsFallback ? '开' : '关'}
-                    </button>
-                  ` : ''}
-                  ${p.id === 'gemini_pro' ? `
-                    <button class="mini-toggle ${p.creditsFallback ? 'active' : ''}" onclick="toggleCredits('${p.id}')">
-                      AI Credits 兜底: ${p.creditsFallback ? '开' : '关'}
-                    </button>
-                  ` : ''}
-                </div>
+                <div><span class="badge ${p.id === 'chatgpt_plus' ? 'accent' : ''}">${p.badge}</span></div>
               </div>
+              ${p.id === 'chatgpt_business' ? `
+                <button class="mini-toggle ${isPremiumBiz ? 'active' : ''}" onclick="toggleBizTier()">
+                  ${isPremiumBiz ? 'Premium (无5h)' : 'Standard 席位'}
+                </button>
+              ` : ''}
             </div>
-
-            <div class="quota-block ${isPremiumBiz ? 'disabled' : ''}" onclick="${isPremiumBiz ? '' : `openCal('${p.id}','h5')`}">
-              <div class="q-row">
-                <span class="q-label">5 小时滚动额度</span>
-                <span class="q-pct tabular" style="color:${isPremiumBiz ? 'var(--dim)' : getBarColor(p.h5.pct)}">
-                  ${isPremiumBiz ? '不限' : p.h5.pct + '%'}
-                </span>
-              </div>
-              <div class="bar-track">
-                <div class="bar-fill" style="width:${isPremiumBiz ? 0 : p.h5.pct}%; background:${getBarColor(p.h5.pct)};"></div>
-              </div>
-              <div class="q-meta">
-                <span class="tabular" id="cd_${p.id}_h5">${isPremiumBiz ? 'Premium 席位免 5h 限制' : '重置倒计时: ' + formatCountdown(h5Left)}</span>
-                ${!isPremiumBiz && h5Left <= 0 ? `<button class="reset-btn" onclick="resetQuota('${p.id}','h5',event)">一键清零</button>` : '<span>点击校准</span>'}
-              </div>
-            </div>
-
-            <div class="quota-block" onclick="openCal('${p.id}','wk')">
-              <div class="q-row">
-                <span class="q-label">周额度</span>
-                <span class="q-pct tabular" style="color:${getBarColor(p.wk.pct)}">${p.wk.pct}%</span>
-              </div>
-              <div class="bar-track">
-                <div class="bar-fill" style="width:${p.wk.pct}%; background:${getBarColor(p.wk.pct)};"></div>
-              </div>
-              <div class="q-meta">
-                <span class="tabular" id="cd_${p.id}_wk">重置倒计时: ${formatCountdown(wkLeft)}</span>
-                ${wkLeft <= 0 ? `<button class="reset-btn" onclick="resetQuota('${p.id}','wk',event)">一键清零</button>` : '<span>点击校准</span>'}
-              </div>
-            </div>
-
-            <div class="card-foot">
-              <div class="action-group">
-                <button class="btn" onclick="incrementUsage('${p.id}','normal')">+1 常规对话</button>
-                <button class="btn" onclick="incrementUsage('${p.id}','deep')">+1 深度/Codex</button>
-              </div>
+            <div class="cycles">
+              ${renderCycleBox(p, 'h5', isPremiumBiz, now)}
+              ${renderCycleBox(p, 'wk', false, now)}
             </div>
           </section>
         `;
       }).join('');
 
-      const banner = document.getElementById('alertBanner');
-      if (alerts.length) {
-        document.getElementById('alertText').textContent = '⚠️ 额度预警：' + alerts.join(' ｜ ');
-        banner.style.display = 'flex';
+      updateOverview(now);
+    }
+
+    // 校准弹窗交互
+    function openCal(pid, period) {
+      const p = getPlatform(pid);
+      if (!p) return;
+      calTarget = { pid, period };
+      const isH5 = period === 'h5';
+      const cycle = p[period];
+
+      document.getElementById('calTitle').textContent = `${p.name} · ${isH5 ? '5 小时周期' : '7 天周周期'}`;
+      document.getElementById('calAutoRoll').checked = Boolean(cycle.autoRoll);
+
+      const daysWrap = document.getElementById('remDaysWrap');
+      const grid = document.getElementById('remInputsGrid');
+      daysWrap.style.display = isH5 ? 'none' : 'block';
+      grid.classList.toggle('cols-2', isH5);
+
+      document.getElementById('calReset').value = toLocalDatetimeValue(cycle.resetAt);
+      syncFromDatetime();
+
+      const quickRow = document.getElementById('calQuickRow');
+      if (isH5) {
+        quickRow.innerHTML = `
+          <button class="chip-btn" onclick="setCalFromNow(5 * 3600e3)">从现在 +5 小时</button>
+          <button class="chip-btn" onclick="shiftCal(3600e3)">+1 小时</button>
+          <button class="chip-btn" onclick="shiftCal(-3600e3)">-1 小时</button>
+          <button class="chip-btn" onclick="shiftCal(-1800e3)">-30 分钟</button>
+          <button class="chip-btn" onclick="setCalFromNow(0)">标为已就绪</button>
+        `;
       } else {
-        banner.style.display = 'none';
+        quickRow.innerHTML = `
+          <button class="chip-btn" onclick="setCalFromNow(7 * 86400e3)">从现在 +7 天</button>
+          <button class="chip-btn" onclick="shiftCal(86400e3)">+1 天</button>
+          <button class="chip-btn" onclick="shiftCal(-86400e3)">-1 天</button>
+          <button class="chip-btn" onclick="setCalFromNow(0)">标为已就绪</button>
+        `;
       }
 
-      document.getElementById('logList').innerHTML = state.logs.length
-        ? state.logs.map(l => `<div class="log-item"><div class="log-time tabular">${l.time}</div><div>${l.msg}</div></div>`).join('')
-        : '<div class="log-item" style="color:var(--dim)">暂无记录</div>';
+      openModal('calModal');
     }
 
-    // 校准弹窗逻辑
-    function openCal(pid, period) {
-      calTarget = { pid, period };
-      const p = state.platforms[pid];
-      const q = p[period];
-      document.getElementById('calTitle').textContent = `校准 ${p.name} · ${period === 'h5' ? '5小时额度' : '周额度'}`;
-      syncCalPct(q.pct);
-      const dt = new Date(q.resetAt - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-      document.getElementById('calReset').value = dt;
-      document.getElementById('calModal').classList.add('open');
+    function syncFromDatetime() {
+      const val = document.getElementById('calReset').value;
+      if (!val || !calTarget) return;
+      const diff = Math.max(0, new Date(val).getTime() - Date.now());
+      const totalMins = Math.ceil(diff / 60000);
+      if (calTarget.period === 'h5') {
+        document.getElementById('remDays').value = 0;
+        document.getElementById('remHours').value = Math.floor(totalMins / 60);
+        document.getElementById('remMins').value = totalMins % 60;
+      } else {
+        const d = Math.floor(totalMins / 1440);
+        const h = Math.floor((totalMins % 1440) / 60);
+        const m = totalMins % 60;
+        document.getElementById('remDays').value = d;
+        document.getElementById('remHours').value = h;
+        document.getElementById('remMins').value = m;
+      }
     }
 
-    function syncCalPct(val) {
-      const v = Math.max(0, Math.min(100, Number(val) || 0));
-      document.getElementById('calPctVal').textContent = v;
-      document.getElementById('calRange').value = v;
-      document.getElementById('calNumber').value = v;
+    function syncFromRemaining() {
+      const d = Math.max(0, Number(document.getElementById('remDays').value) || 0);
+      const h = Math.max(0, Number(document.getElementById('remHours').value) || 0);
+      const m = Math.max(0, Number(document.getElementById('remMins').value) || 0);
+      const targetTs = Date.now() + ((d * 86400) + (h * 3600) + (m * 60)) * 1000;
+      document.getElementById('calReset').value = toLocalDatetimeValue(targetTs);
     }
 
-    function adjustCalPct(delta) {
-      syncCalPct((Number(document.getElementById('calNumber').value) || 0) + delta);
+    function setCalFromNow(offsetMs) {
+      document.getElementById('calReset').value = toLocalDatetimeValue(Date.now() + offsetMs);
+      syncFromDatetime();
     }
 
-    function setQuickReset(hours) {
-      const target = new Date(Date.now() + hours * 3600e3);
-      const dt = new Date(target - target.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-      document.getElementById('calReset').value = dt;
+    function shiftCal(deltaMs) {
+      const val = document.getElementById('calReset').value;
+      const baseTs = val ? new Date(val).getTime() : Date.now();
+      document.getElementById('calReset').value = toLocalDatetimeValue(baseTs + deltaMs);
+      syncFromDatetime();
     }
 
     function saveCalibration() {
       if (!calTarget) return;
-      const { pid, period } = calTarget;
-      const p = state.platforms[pid];
-      p[period].pct = Number(document.getElementById('calNumber').value) || 0;
-      const dtVal = document.getElementById('calReset').value;
-      if (dtVal) p[period].resetAt = new Date(dtVal).getTime();
-      addLog(`手动校准 ${p.name} ${period === 'h5' ? '5h' : '周'}额度为 ${p[period].pct}%`);
+      const val = document.getElementById('calReset').value;
+      if (!val) { showToast('请选择有效时间'); return; }
+      const ts = new Date(val).getTime();
+      if (!Number.isFinite(ts)) { showToast('时间格式无效'); return; }
+
+      const p = getPlatform(calTarget.pid);
+      const cycle = p[calTarget.period];
+      cycle.resetAt = ts;
+      cycle.autoRoll = document.getElementById('calAutoRoll').checked;
+      cycle.notifiedAt = ts <= Date.now() ? ts : 0;
+
       saveState();
       closeModal('calModal');
-      showToast('校准已保存');
+      showToast('重置时间已更新');
     }
 
-    function openDrawer(type) {
-      document.getElementById(type === 'import' ? 'importModal' : 'settingsModal').classList.add('open');
+    // 设置与备份
+    function openSettings() {
+      document.getElementById('optNotify').checked = state.notifyDesktop;
+      document.getElementById('optSound').checked = state.notifySound;
+      const statusEl = document.getElementById('notifyStatusText');
+      if (typeof Notification === 'undefined') {
+        statusEl.textContent = '当前浏览器不支持系统通知';
+      } else if (Notification.permission === 'denied') {
+        statusEl.textContent = '通知权限已被浏览器拦截，请在地址栏授权';
+      } else {
+        statusEl.textContent = '重置完成时发送系统通知';
+      }
+      document.getElementById('backupArea').value = JSON.stringify(state, null, 2);
+      openModal('settingsModal');
     }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-    function updateThreshold(v) {
-      state.threshold = Math.max(50, Math.min(99, Number(v) || 80));
-      saveState();
-    }
-
-    // 智能文本识别
-    function parseSmartText() {
-      const text = document.getElementById('smartText').value.trim();
-      if (!text) return;
-      const lower = text.toLowerCase();
-      let pid = null;
-      if (lower.includes('business')) pid = 'chatgpt_business';
-      else if (lower.includes('plus') || lower.includes('chatgpt') || lower.includes('codex')) pid = 'chatgpt_plus';
-      else if (lower.includes('gemini')) pid = 'gemini_pro';
-
-      const pctMatch = text.match(/(\d+(?:\.\d+)?)\s*%/);
-      const period = /周|week/i.test(text) ? 'wk' : 'h5';
-      if (!pid || !pctMatch) {
-        showToast('未能识别平台或百分比，请包含平台名和 %');
+    async function toggleDesktopNotify(enabled) {
+      if (!enabled) {
+        state.notifyDesktop = false;
+        saveState(false);
         return;
       }
-      const pct = Math.min(100, Math.max(0, parseFloat(pctMatch[1])));
-      state.platforms[pid][period].pct = pct;
-      addLog(`[智能导入] ${state.platforms[pid].name} ${period === 'h5' ? '5h' : '周'}额度 -> ${pct}%`);
-      saveState();
-      closeModal('importModal');
-      showToast('智能导入成功');
+      if (typeof Notification === 'undefined') {
+        document.getElementById('optNotify').checked = false;
+        showToast('当前环境不支持桌面通知');
+        return;
+      }
+      let perm = Notification.permission;
+      if (perm === 'default') perm = await Notification.requestPermission();
+      if (perm === 'granted') {
+        state.notifyDesktop = true;
+        saveState(false);
+        showToast('已开启桌面到期通知');
+      } else {
+        document.getElementById('optNotify').checked = false;
+        state.notifyDesktop = false;
+        saveState(false);
+        showToast('未获得通知权限');
+      }
     }
 
-    // 备份导入导出
-    function exportBackup() {
-      const json = JSON.stringify(state);
-      navigator.clipboard?.writeText(json).then(() => showToast('已复制 JSON 备份到剪贴板'));
+    function toggleSound(enabled) {
+      state.notifySound = enabled;
+      saveState(false);
+      if (enabled) playChime();
     }
-    function importBackup() {
-      const raw = prompt('请粘贴之前导出的 JSON 备份内容：');
-      if (!raw) return;
+
+    function copyBackup() {
+      const txt = JSON.stringify(state, null, 2);
+      document.getElementById('backupArea').value = txt;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('已复制 JSON 到剪贴板')).catch(() => fallbackCopy());
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function fallbackCopy() {
+      const area = document.getElementById('backupArea');
+      area.select();
+      try {
+        document.execCommand('copy');
+        showToast('已复制 JSON 到剪贴板');
+      } catch (_) {
+        showToast('请手动全选文本框内容复制');
+      }
+    }
+
+    function downloadBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const d = new Date();
+      a.href = url;
+      a.download = `ai-quota-backup-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已导出备份文件');
+    }
+
+    function importFromFile(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('backupArea').value = reader.result;
+        importFromTextarea();
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function importFromTextarea() {
+      const raw = document.getElementById('backupArea').value.trim();
+      if (!raw) { showToast('备份内容为空'); return; }
       try {
         const parsed = JSON.parse(raw);
-        if (parsed && parsed.platforms) {
-          state = parsed;
-          saveState();
-          showToast('备份导入成功');
-        }
-      } catch (_) { showToast('JSON 格式无效'); }
-    }
-
-    // 对接油猴实时推送
-    function simulateTM(platform, requestType) {
-      window.postMessage({
-        id: 'sim_' + Date.now(),
-        type: 'AI_QUOTA_AUTO_IMPORT',
-        source: 'tampermonkey',
-        platform,
-        requestType,
-        timestamp: Date.now()
-      }, '*');
-    }
-
-    window.addEventListener('message', (e) => {
-      const d = e.data;
-      if (!d || d.type !== 'AI_QUOTA_AUTO_IMPORT') return;
-      if (d.id && seenEventIds.has(d.id)) return;
-      if (d.id) {
-        seenEventIds.add(d.id);
-        if (seenEventIds.size > 200) seenEventIds.delete(seenEventIds.values().next().value);
+        if (!parsed || !parsed.platforms) throw new Error('missing platforms');
+        state = normalizeState(parsed);
+        saveState();
+        closeModal('settingsModal');
+        showToast('备份已成功恢复');
+      } catch (_) {
+        showToast('JSON 格式无效，请检查内容');
       }
-      state.tmCount = (state.tmCount || 0) + 1;
-      incrementUsage(d.platform, d.requestType === 'deep' ? 'deep' : 'normal', '油猴');
+    }
+
+    function resetAllDefaults() {
+      if (!confirm('确定要将所有平台重置时间恢复为初始状态吗？')) return;
+      state = createDefaultState();
+      saveState();
+      closeModal('settingsModal');
+      showToast('已恢复初始状态');
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function closeAllModals() {
+      document.querySelectorAll('.overlay.open').forEach(el => el.classList.remove('open'));
+    }
+
+    // 生成 iOS 桌面专用高分 PNG 图标（替代网页模糊截图）
+    function injectAppleTouchIcon() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 180; canvas.height = 180;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#09090b';
+        ctx.fillRect(0, 0, 180, 180);
+        ctx.strokeStyle = '#27272a';
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.arc(90, 90, 56, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const grad = ctx.createLinearGradient(34, 34, 146, 146);
+        grad.addColorStop(0, '#3b82f6');
+        grad.addColorStop(1, '#10b981');
+        ctx.strokeStyle = grad;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(90, 90, 56, -Math.PI / 2, Math.PI * 0.95);
+        ctx.stroke();
+
+        ctx.fillStyle = '#10b981';
+        ctx.beginPath();
+        ctx.arc(90, 90, 12, 0, Math.PI * 2);
+        ctx.fill();
+
+        const link = document.createElement('link');
+        link.rel = 'apple-touch-icon';
+        link.href = canvas.toDataURL('image/png');
+        document.head.appendChild(link);
+      } catch (_) {}
+    }
+
+    // 主时钟循环（零 DOM 重建刷新，状态切换才局部重绘）
+    function tick() {
+      const now = Date.now();
+      let needFullRender = false;
+      let stateMutated = false;
+
+      state.platforms.forEach(p => {
+        const isPremiumBiz = p.id === 'chatgpt_business' && p.tier === 'premium';
+        [['h5', H5_MS, isPremiumBiz], ['wk', WK_MS, false]].forEach(([period, totalMs, disabled]) => {
+          if (disabled) return;
+          const cycle = p[period];
+
+          // 处理到期自动顺延或提醒
+          if (cycle.resetAt <= now) {
+            if (cycle.autoRoll) {
+              const missed = Math.floor((now - cycle.resetAt) / totalMs) + 1;
+              cycle.resetAt += missed * totalMs;
+              cycle.notifiedAt = 0;
+              stateMutated = true;
+              needFullRender = true;
+              sendDesktopNotice(`${p.name} 周期已自动顺延`, `${period === 'h5' ? '5 小时' : '7 天'}新周期已启动`);
+              playChime();
+            } else if (cycle.notifiedAt !== cycle.resetAt) {
+              cycle.notifiedAt = cycle.resetAt;
+              stateMutated = true;
+              sendDesktopNotice(`${p.name} 额度已重置`, `${period === 'h5' ? '5 小时' : '7 天'}周期已就绪`);
+              playChime();
+            }
+          }
+
+          const c = calcCycle(cycle.resetAt, totalMs, now);
+          const boxEl = document.getElementById(`box_${p.id}_${period}`);
+          if (!boxEl) return;
+
+          const wasReady = boxEl.classList.contains('ready');
+          if (c.isReady !== wasReady) {
+            needFullRender = true;
+            return;
+          }
+
+          const cdEl = document.getElementById(`cd_${p.id}_${period}`);
+          const atEl = document.getElementById(`at_${p.id}_${period}`);
+          const pctEl = document.getElementById(`pct_${p.id}_${period}`);
+          const subEl = document.getElementById(`sub_${p.id}_${period}`);
+          const ringEl = document.getElementById(`ring_${p.id}_${period}`);
+          const barEl = document.getElementById(`bar_${p.id}_${period}`);
+          const stop1 = document.getElementById(`stop1_${p.id}_${period}`);
+          const stop2 = document.getElementById(`stop2_${p.id}_${period}`);
+
+          if (cdEl) cdEl.textContent = formatCountdown(c.remaining);
+          if (atEl) atEl.textContent = `${formatSemanticTime(cycle.resetAt, now)} 重置`;
+          if (pctEl) { pctEl.textContent = `${c.pct}%`; pctEl.style.color = c.pal.text; }
+          if (subEl) subEl.textContent = c.subLabel;
+          if (ringEl) ringEl.setAttribute('stroke-dashoffset', c.offset);
+          if (stop1) stop1.setAttribute('stop-color', c.pal.c1);
+          if (stop2) stop2.setAttribute('stop-color', c.pal.c2);
+          if (barEl) {
+            barEl.style.width = `${c.pct}%`;
+            barEl.style.background = `linear-gradient(90deg,${c.pal.c1},${c.pal.c2})`;
+          }
+        });
+      });
+
+      if (stateMutated) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+      if (needFullRender) render();
+      else updateOverview(now);
+    }
+
+    // 快捷键、休眠唤醒防漂移、多标签页同步
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeAllModals();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) tick();
+    });
+    window.addEventListener('focus', tick);
+    window.addEventListener('storage', e => {
+      if (e.key === STORAGE_KEY && e.newValue) {
+        try {
+          state = normalizeState(JSON.parse(e.newValue));
+          render();
+        } catch (_) {}
+      }
     });
 
-    if (syncChannel) {
-      syncChannel.onmessage = (e) => {
-        if (e.data?.type === 'STATE_SYNC' && e.data.state) {
-          state = e.data.state;
-          render();
-        }
-      };
-    }
-
-    // 每秒刷新倒计时
-    setInterval(() => {
-      const now = Date.now();
-      Object.values(state.platforms).forEach(p => {
-        const h5El = document.getElementById(`cd_${p.id}_h5`);
-        const wkEl = document.getElementById(`cd_${p.id}_wk`);
-        if (h5El && !(p.id === 'chatgpt_business' && p.tier === 'premium')) {
-          h5El.textContent = '重置倒计时: ' + formatCountdown(p.h5.resetAt - now);
-        }
-        if (wkEl) {
-          wkEl.textContent = '重置倒计时: ' + formatCountdown(p.wk.resetAt - now);
-        }
-      });
-    }, 1000);
-
+    injectAppleTouchIcon();
     render();
+    setInterval(tick, 1000);
   </script>
 </body>
 </html>
