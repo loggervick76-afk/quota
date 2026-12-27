@@ -24,6 +24,7 @@
       --blue: #3b82f6;
       --cyan: #06b6d4;
       --green: #10b981;
+      --amber: #f59e0b;
       --purple: #8b5cf6;
       --danger: #ef4444;
     }
@@ -87,11 +88,40 @@
       border-color: rgba(59, 130, 246, 0.4);
       color: #93c5fd;
     }
+    .pill.event-btn {
+      background: rgba(245, 158, 11, 0.13);
+      border-color: rgba(245, 158, 11, 0.36);
+      color: #fcd34d;
+    }
+    .pill.event-btn:hover { background: rgba(245, 158, 11, 0.22); }
+
+    /* Global Reset Event Banner */
+    #eventBanner {
+      display: none;
+      margin-bottom: 16px; padding: 14px 16px; border-radius: 14px;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.14), rgba(245, 158, 11, 0.04));
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    #eventBanner.arrived {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.16), rgba(6, 182, 212, 0.06));
+      border-color: rgba(16, 185, 129, 0.48);
+    }
+    .eb-left { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 240px; }
+    .eb-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .eb-title { font-size: 14px; font-weight: 650; color: #fde68a; }
+    #eventBanner.arrived .eb-title { color: #6ee7b7; }
+    .eb-cd {
+      font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+      background: rgba(0, 0, 0, 0.35); color: #fff;
+    }
+    .eb-desc { font-size: 12px; color: var(--muted); }
+    .eb-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     /* Global Overview Strip */
     .overview {
       display: grid; gap: 12px; margin-bottom: 18px;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
     }
     .stat-card {
       background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
@@ -99,7 +129,7 @@
       padding: 12px 15px; display: flex; flex-direction: column; gap: 3px;
     }
     .stat-label { font-size: 11px; color: var(--dim); font-weight: 500; }
-    .stat-value { font-size: 15px; font-weight: 650; color: var(--text); display: flex; align-items: baseline; gap: 8px; }
+    .stat-value { font-size: 15px; font-weight: 650; color: var(--text); display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
     .stat-sub { font-size: 11px; color: var(--muted); font-weight: 400; }
 
     /* Main Grid */
@@ -112,7 +142,7 @@
       background: linear-gradient(180deg, #131318 0%, #0f0f13 100%);
       border: 1px solid var(--border);
       border-radius: 18px; padding: 18px;
-      display: flex; flex-direction: column; gap: 15px;
+      display: flex; flex-direction: column; gap: 14px;
       box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
       transition: border-color 0.2s ease;
     }
@@ -176,19 +206,17 @@
 
     /* Precision SVG Ring */
     .ring-wrap {
-      position: relative; width: 112px; height: 112px;
+      position: relative; width: 110px; height: 110px;
       display: flex; align-items: center; justify-content: center;
     }
-    .ring-svg { width: 112px; height: 112px; transform: rotate(-90deg); overflow: visible; }
+    .ring-svg { width: 110px; height: 110px; transform: rotate(-90deg); overflow: visible; }
     .ring-ticks { fill: none; stroke: rgba(255, 255, 255, 0.1); stroke-width: 1.5; stroke-dasharray: 1.5 6.4; }
     .ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.06); stroke-width: 7.5; }
     .ring-fg {
       fill: none; stroke-width: 7.5; stroke-linecap: round;
       transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .cycle-box.ready .ring-fg {
-      filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.55));
-    }
+    .cycle-box.ready .ring-fg { filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.55)); }
     .ring-center {
       position: absolute; inset: 0;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -198,31 +226,42 @@
     .ring-sub { font-size: 10px; color: var(--dim); margin-top: 3px; }
 
     /* Countdown & Progress Bar */
-    .cd-text {
-      font-size: 13px; font-weight: 650; color: var(--text);
-      text-align: center; letter-spacing: -0.01em;
-    }
-    .reset-at {
-      font-size: 11px; color: var(--dim); text-align: center;
-      margin-top: -5px; white-space: nowrap;
-    }
+    .cd-text { font-size: 13px; font-weight: 650; color: var(--text); text-align: center; letter-spacing: -0.01em; }
+    .reset-at { font-size: 11px; color: var(--dim); text-align: center; margin-top: -5px; white-space: nowrap; }
     .bar-track {
       width: 100%; height: 4px; border-radius: 999px;
       background: rgba(255, 255, 255, 0.07); overflow: hidden;
     }
-    .bar-fill {
-      height: 100%; border-radius: 999px;
-      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
 
     .restart-btn {
       width: 100%; padding: 6px 8px; border-radius: 8px; margin-top: 2px;
       background: rgba(16, 185, 129, 0.16); color: #6ee7b7;
       border: 1px solid rgba(16, 185, 129, 0.42);
       font-size: 11px; font-weight: 600; cursor: pointer;
-      transition: background 0.15s ease;
     }
     .restart-btn:hover { background: rgba(16, 185, 129, 0.26); }
+
+    /* Banked Reset Strip on Card */
+    .banked-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 12px; border-radius: 11px;
+      background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border);
+      cursor: pointer; transition: all 0.15s ease; font-size: 12px;
+    }
+    .banked-bar:hover { background: rgba(255, 255, 255, 0.055); border-color: var(--border-strong); }
+    .banked-bar.urgent {
+      background: rgba(245, 158, 11, 0.11);
+      border-color: rgba(245, 158, 11, 0.42);
+    }
+    .banked-bar.has-券 {
+      border-color: rgba(139, 92, 246, 0.36);
+      background: rgba(139, 92, 246, 0.07);
+    }
+    .banked-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .banked-meta { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .banked-bar.urgent .banked-meta { color: #fcd34d; font-weight: 500; }
+    .banked-action { font-size: 11px; color: var(--dim); white-space: nowrap; }
 
     /* Modal */
     .overlay {
@@ -232,7 +271,7 @@
     }
     .overlay.open { display: flex; }
     .modal {
-      width: 100%; max-width: 430px; max-height: 90vh; overflow-y: auto;
+      width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto;
       background: #141419; border: 1px solid var(--border-strong);
       border-radius: 18px; padding: 20px;
       display: flex; flex-direction: column; gap: 15px;
@@ -246,6 +285,28 @@
       font-size: 18px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
     }
     .close-btn:hover { color: var(--text); border-color: var(--border-strong); }
+
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      padding: 4px; border-radius: 10px; background: #09090c; border: 1px solid var(--border);
+    }
+    .tab-btn {
+      padding: 7px 10px; border-radius: 7px; border: none;
+      background: transparent; color: var(--muted); font-size: 12px; font-weight: 500;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .tab-btn.active { background: #1e1e26; color: var(--text); font-weight: 600; }
+
+    .info-box {
+      padding: 10px 12px; border-radius: 10px;
+      background: rgba(59, 130, 246, 0.09); border: 1px solid rgba(59, 130, 246, 0.25);
+      font-size: 12px; color: #bfdbfe; line-height: 1.55;
+    }
+    .info-box a { color: #60a5fa; text-decoration: underline; }
+    .info-box.warn {
+      background: rgba(245, 158, 11, 0.09); border-color: rgba(245, 158, 11, 0.3);
+      color: #fde68a;
+    }
 
     .field { display: flex; flex-direction: column; gap: 7px; }
     .field label { font-size: 12px; color: var(--muted); font-weight: 500; }
@@ -267,6 +328,15 @@
       font-size: 11px; color: var(--dim); pointer-events: none;
     }
 
+    .check-group { display: flex; flex-direction: column; gap: 7px; }
+    .check-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 11px; border-radius: 9px;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      font-size: 12.5px; cursor: pointer;
+    }
+    .check-item input { width: 16px; height: 16px; accent-color: var(--green); }
+
     .quick-row { display: flex; gap: 7px; flex-wrap: wrap; }
     .chip-btn {
       padding: 5px 10px; border-radius: 7px;
@@ -285,6 +355,27 @@
     .switch-desc { font-size: 11px; color: var(--dim); }
     .switch-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--green); cursor: pointer; }
 
+    /* Coupon & Log Lists */
+    .coupon-list, .log-list { display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow-y: auto; }
+    .coupon-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+    }
+    .coupon-item.urgent { border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.07); }
+    .coupon-item.expired { opacity: 0.55; border-color: rgba(239, 68, 68, 0.35); }
+    .coupon-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .coupon-title { font-size: 12.5px; font-weight: 600; color: var(--text); }
+    .coupon-sub { font-size: 11px; color: var(--muted); }
+    .coupon-btns { display: flex; gap: 6px; flex-shrink: 0; }
+
+    .log-item {
+      padding: 8px 10px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border);
+      font-size: 12px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .log-time { font-size: 10.5px; color: var(--dim); }
+
     .btn-row { display: flex; gap: 8px; }
     .btn {
       flex: 1; padding: 9px 12px; border-radius: 10px;
@@ -293,11 +384,16 @@
       cursor: pointer; text-align: center; transition: all 0.15s ease;
     }
     .btn:hover { background: rgba(255, 255, 255, 0.11); border-color: var(--border-strong); }
+    .btn.sm { flex: none; padding: 5px 10px; font-size: 11.5px; border-radius: 7px; }
     .btn.primary {
       background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.45);
       color: #6ee7b7; font-weight: 600;
     }
     .btn.primary:hover { background: rgba(16, 185, 129, 0.25); }
+    .btn.amber {
+      background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d; font-weight: 600;
+    }
     .btn.danger {
       background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.35);
       color: #fca5a5;
@@ -314,15 +410,15 @@
     }
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Responsive Breakpoints */
     @media (max-width: 1024px) {
+      .overview { grid-template-columns: repeat(2, 1fr); }
       .grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 720px) {
       .overview { grid-template-columns: 1fr; gap: 8px; }
       .stat-card { flex-direction: row; align-items: center; justify-content: space-between; padding: 10px 14px; }
       .grid { grid-template-columns: 1fr; }
-      .ring-wrap, .ring-svg { width: 102px; height: 102px; }
+      .ring-wrap, .ring-svg { width: 100px; height: 100px; }
       .ring-pct { font-size: 17px; }
     }
   </style>
@@ -333,13 +429,17 @@
       <div class="brand">
         <span class="live-dot"></span>
         <h1>AI 额度重置监控</h1>
-        <span class="ver-tag">v5.0</span>
+        <span class="ver-tag">v6.0</span>
       </div>
       <div class="header-actions">
+        <button class="pill event-btn" onclick="openEventModal('forecast')">⚡ 突发重置</button>
         <button class="pill" id="viewModeBtn" onclick="toggleViewMode()">视角：已推进 %</button>
         <button class="pill" onclick="openSettings()">设置与备份</button>
       </div>
     </header>
+
+    <!-- 突发重置预告 / 冲刺横幅 -->
+    <section id="eventBanner" aria-live="polite"></section>
 
     <section class="overview" aria-label="全局状态摘要">
       <div class="stat-card">
@@ -349,6 +449,10 @@
       <div class="stat-card">
         <span class="stat-label">最近即将重置</span>
         <div class="stat-value" id="statNext">—</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">可用重置券 (Banked)</span>
+        <div class="stat-value tabular" id="statBanked">—</div>
       </div>
       <div class="stat-card">
         <span class="stat-label">当前本地时间</span>
@@ -386,7 +490,7 @@
       </div>
 
       <div class="field">
-        <label>或直接选择精确重置时间点</label>
+        <label>或直接输入官方 Usage 页面显示的精确重置时间</label>
         <input type="datetime-local" id="calReset" class="input tabular" oninput="syncFromDatetime()" />
       </div>
 
@@ -410,18 +514,116 @@
     </div>
   </div>
 
-  <!-- 设置与备份弹窗 -->
+  <!-- 突发重置事件响应弹窗（Tibo 预告 / 确认到账） -->
+  <div class="overlay" id="eventModal" onclick="if(event.target===this) closeModal('eventModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>⚡ 突发重置事件响应</h2>
+        <button class="close-btn" onclick="closeModal('eventModal')" aria-label="关闭">&times;</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" id="tabForecast" onclick="switchEventTab('forecast')">① 预告冲刺（即将重置）</button>
+        <button class="tab-btn" id="tabApply" onclick="switchEventTab('apply')">② 已核实到账（同步）</button>
+      </div>
+
+      <div id="panelForecast" style="display:flex;flex-direction:column;gap:13px;">
+        <div class="info-box warn">
+          <strong>冲刺提醒：</strong>全局重置会覆盖原周期且不叠加余量。在生效前建议集中跑完高耗能任务，且<strong>不要提前核销</strong>手里的重置券。
+        </div>
+
+        <div class="field">
+          <label>事件名称</label>
+          <input type="text" id="evTitle" class="input" value="Tibo 全局重置预告" maxlength="40" />
+        </div>
+
+        <div class="field">
+          <label>预计生效时间点</label>
+          <input type="datetime-local" id="evEta" class="input tabular" />
+          <div class="quick-row" style="margin-top:4px;">
+            <button class="chip-btn" onclick="setEventEtaOffset(2)">+2 小时</button>
+            <button class="chip-btn" onclick="setEventEtaOffset(6)">+6 小时</button>
+            <button class="chip-btn" onclick="setEventEtaOffset(12)">+12 小时</button>
+            <button class="chip-btn" onclick="setEventEtaOffset(24)">+24 小时</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>预计受影响平台</label>
+          <div class="check-group" id="evForecastTargets"></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" onclick="closeModal('eventModal')">取消</button>
+          <button class="btn amber" onclick="saveGlobalForecast()">开启冲刺倒计时</button>
+        </div>
+      </div>
+
+      <div id="panelApply" style="display:none;flex-direction:column;gap:13px;">
+        <div class="info-box">
+          <strong>先核验再同步：</strong>公告发出不等于账号已生效。请先在电脑端打开 <a href="https://chatgpt.com/#settings/Usage" target="_blank" rel="noopener">ChatGPT Usage 设置</a> 或在 Codex CLI 运行 <code>/usage</code> 确认到账，再执行同步。
+        </div>
+
+        <div class="field">
+          <label>勾选已确认到账的平台</label>
+          <div class="check-group" id="evApplyTargets"></div>
+        </div>
+
+        <div class="field">
+          <label>同步方式</label>
+          <div class="btn-row">
+            <button class="btn primary" onclick="applyGlobalReset('ready')">标为已就绪（推荐）</button>
+            <button class="btn" onclick="applyGlobalReset('restart')">立即起算新周期</button>
+          </div>
+          <span style="font-size:11px;color:var(--dim);">若官网 Usage 已显示新的具体刷新时间，同步后点击对应进度环微调即可。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 保存型重置券（Banked Reset）管理弹窗 -->
+  <div class="overlay" id="bankedModal" onclick="if(event.target===this) closeModal('bankedModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="bankedTitle">🎟️ 重置券管理</h2>
+        <button class="close-btn" onclick="closeModal('bankedModal')" aria-label="关闭">&times;</button>
+      </div>
+
+      <div class="info-box">
+        <strong>官方兑换规则：</strong>平时需对应额度剩余<strong>低于 80%</strong> 才可兑换；过期前<strong>最后 48 小时</strong>内不满 100% 即可兑换。手机 App 无法兑换，请在电脑端 <a href="https://chatgpt.com/#settings/Usage" target="_blank" rel="noopener">Usage 设置</a> 或 Codex CLI（<code>/usage</code>）操作后再点此处核销。
+      </div>
+
+      <div class="field">
+        <label>当前库存</label>
+        <div class="coupon-list" id="couponList"></div>
+      </div>
+
+      <div class="field" style="border-top:1px solid var(--border); padding-top:12px;">
+        <label>录入新收到的重置券</label>
+        <input type="text" id="newCouponNote" class="input" placeholder="备注（如：Tibo 福利券 / 推荐奖励）" maxlength="32" />
+        <input type="datetime-local" id="newCouponExp" class="input tabular" />
+        <div class="quick-row">
+          <button class="chip-btn" onclick="setCouponExpOffset(168)">7 天后过期</button>
+          <button class="chip-btn" onclick="setCouponExpOffset(72)">3 天后过期</button>
+          <button class="chip-btn" onclick="setCouponExpOffset(48)">48 小时后过期</button>
+        </div>
+        <button class="btn primary" style="margin-top:4px;" onclick="addBankedCoupon()">+ 添加到库存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 设置、日志与备份弹窗 -->
   <div class="overlay" id="settingsModal" onclick="if(event.target===this) closeModal('settingsModal')">
     <div class="modal">
       <div class="modal-head">
-        <h2>设置与数据备份</h2>
+        <h2>设置、记录与数据备份</h2>
         <button class="close-btn" onclick="closeModal('settingsModal')" aria-label="关闭">&times;</button>
       </div>
 
       <label class="switch-row">
         <div class="switch-info">
           <span class="switch-title">桌面到期通知</span>
-          <span class="switch-desc" id="notifyStatusText">重置完成时发送系统通知</span>
+          <span class="switch-desc" id="notifyStatusText">重置完成或预告到点时发送系统通知</span>
         </div>
         <input type="checkbox" id="optNotify" onchange="toggleDesktopNotify(this.checked)" />
       </label>
@@ -429,14 +631,19 @@
       <label class="switch-row">
         <div class="switch-info">
           <span class="switch-title">到期轻提示音</span>
-          <span class="switch-desc">重置完成时播放短促提示音</span>
+          <span class="switch-desc">重置完成或预告到点时播放提示音</span>
         </div>
         <input type="checkbox" id="optSound" onchange="toggleSound(this.checked)" />
       </label>
 
       <div class="field" style="border-top: 1px solid var(--border); padding-top: 12px;">
-        <label>跨设备 JSON 备份（支持粘贴或导入文件）</label>
-        <textarea id="backupArea" rows="5" placeholder="点击「生成备份」或在此粘贴 JSON 内容"></textarea>
+        <label>最近突发重置与核销记录</label>
+        <div class="log-list" id="eventLogList"></div>
+      </div>
+
+      <div class="field" style="border-top: 1px solid var(--border); padding-top: 12px;">
+        <label>跨设备 JSON 备份（兼容 v4 / v5 / v6）</label>
+        <textarea id="backupArea" rows="4" placeholder="在此粘贴 JSON 内容恢复，或点击下方按钮复制/导出"></textarea>
         <div class="quick-row">
           <button class="chip-btn" onclick="copyBackup()">复制 JSON</button>
           <button class="chip-btn" onclick="downloadBackup()">下载 .json 文件</button>
@@ -455,45 +662,60 @@
   <div id="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'ai_quota_reset_v5';
-    const LEGACY_V4_KEY = 'ai_quota_reset_v4';
+    const STORAGE_KEY = 'ai_quota_reset_v6';
+    const LEGACY_KEYS = ['ai_quota_reset_v5', 'ai_quota_reset_v4'];
     const H5_MS = 5 * 3600 * 1000;
     const WK_MS = 7 * 86400 * 1000;
+    const URGENT_48H_MS = 48 * 3600 * 1000;
     const RING_R = 42;
     const RING_C = 2 * Math.PI * RING_R;
+
+    function escHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
 
     function createDefaultState() {
       const now = Date.now();
       return {
-        version: 5,
-        viewMode: 'elapsed', // 'elapsed' | 'remaining'
+        version: 6,
+        viewMode: 'elapsed',
         notifyDesktop: false,
         notifySound: false,
+        globalAlert: null,
+        eventLogs: [],
         platforms: [
           {
             id: 'chatgpt_plus',
             name: 'ChatGPT Plus',
             badge: '与 Codex 共享',
             accentColor: '#10b981',
+            supportsBanked: true,
             h5: { resetAt: now + H5_MS, autoRoll: false, notifiedAt: 0 },
-            wk: { resetAt: now + WK_MS, autoRoll: false, notifiedAt: 0 }
+            wk: { resetAt: now + WK_MS, autoRoll: false, notifiedAt: 0 },
+            banked: []
           },
           {
             id: 'chatgpt_business',
             name: 'ChatGPT Business',
             badge: 'Workspace',
             accentColor: '#3b82f6',
-            tier: 'standard', // 'standard' | 'premium'
+            tier: 'standard',
+            supportsBanked: true,
             h5: { resetAt: now + H5_MS, autoRoll: false, notifiedAt: 0 },
-            wk: { resetAt: now + WK_MS, autoRoll: false, notifiedAt: 0 }
+            wk: { resetAt: now + WK_MS, autoRoll: false, notifiedAt: 0 },
+            banked: []
           },
           {
             id: 'gemini_pro',
             name: 'Google Gemini Pro',
             badge: 'AI Pro',
             accentColor: '#8b5cf6',
+            supportsBanked: false,
             h5: { resetAt: now + H5_MS, autoRoll: false, notifiedAt: 0 },
-            wk: { resetAt: now + WK_MS, autoRoll: false, notifiedAt: 0 }
+            wk: { resetAt: now + WK_MS, autoRoll: false, notifiedAt: 0 },
+            banked: []
           }
         ]
       };
@@ -507,7 +729,22 @@
       base.notifyDesktop = Boolean(raw.notifyDesktop);
       base.notifySound = Boolean(raw.notifySound);
 
-      // 兼容 v5 数组格式与 v4 对象格式
+      if (raw.globalAlert && raw.globalAlert.active && Number.isFinite(raw.globalAlert.etaAt)) {
+        base.globalAlert = {
+          active: true,
+          title: String(raw.globalAlert.title || '突发全局重置预告').slice(0, 40),
+          etaAt: raw.globalAlert.etaAt,
+          targets: Array.isArray(raw.globalAlert.targets) ? raw.globalAlert.targets : ['chatgpt_plus', 'chatgpt_business'],
+          notified: Boolean(raw.globalAlert.notified)
+        };
+      }
+
+      if (Array.isArray(raw.eventLogs)) {
+        base.eventLogs = raw.eventLogs
+          .filter(l => l && Number.isFinite(l.time) && typeof l.text === 'string')
+          .slice(0, 30);
+      }
+
       const mapById = {};
       if (Array.isArray(raw.platforms)) {
         raw.platforms.forEach(p => { if (p && p.id) mapById[p.id] = p; });
@@ -521,13 +758,11 @@
         if (p.id === 'chatgpt_business' && (src.tier === 'standard' || src.tier === 'premium')) {
           p.tier = src.tier;
         }
-        // v5 结构
         if (src.h5 && Number.isFinite(src.h5.resetAt)) {
           p.h5.resetAt = src.h5.resetAt;
           p.h5.autoRoll = Boolean(src.h5.autoRoll);
           p.h5.notifiedAt = Number(src.h5.notifiedAt) || 0;
         } else if (Number.isFinite(src.h5ResetAt)) {
-          // v4 迁移
           p.h5.resetAt = src.h5ResetAt;
         }
         if (src.wk && Number.isFinite(src.wk.resetAt)) {
@@ -537,6 +772,16 @@
         } else if (Number.isFinite(src.wkResetAt)) {
           p.wk.resetAt = src.wkResetAt;
         }
+        if (Array.isArray(src.banked)) {
+          p.banked = src.banked
+            .filter(b => b && Number.isFinite(b.expiresAt))
+            .map(b => ({
+              id: String(b.id || ('bk_' + Math.random().toString(36).slice(2, 8))),
+              expiresAt: b.expiresAt,
+              note: String(b.note || 'Banked Reset').slice(0, 32)
+            }))
+            .sort((a, b) => a.expiresAt - b.expiresAt);
+        }
       });
 
       return base;
@@ -544,13 +789,15 @@
 
     function loadState() {
       try {
-        const v5Raw = localStorage.getItem(STORAGE_KEY);
-        if (v5Raw) return normalizeState(JSON.parse(v5Raw));
-        const v4Raw = localStorage.getItem(LEGACY_V4_KEY);
-        if (v4Raw) {
-          const migrated = normalizeState(JSON.parse(v4Raw));
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated)); } catch (_) {}
-          return migrated;
+        const v6Raw = localStorage.getItem(STORAGE_KEY);
+        if (v6Raw) return normalizeState(JSON.parse(v6Raw));
+        for (const key of LEGACY_KEYS) {
+          const oldRaw = localStorage.getItem(key);
+          if (oldRaw) {
+            const migrated = normalizeState(JSON.parse(oldRaw));
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated)); } catch (_) {}
+            return migrated;
+          }
         }
       } catch (_) {}
       return createDefaultState();
@@ -558,6 +805,7 @@
 
     let state = loadState();
     let calTarget = null;
+    let bankedTargetPid = null;
 
     function saveState(rerender = true) {
       try {
@@ -566,6 +814,11 @@
         showToast('本地存储受限，当前仅内存保存');
       }
       if (rerender) render();
+    }
+
+    function addEventLog(text) {
+      state.eventLogs.unshift({ time: Date.now(), text });
+      if (state.eventLogs.length > 30) state.eventLogs.length = 30;
     }
 
     function getPlatform(pid) {
@@ -577,10 +830,9 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove('show'), 2300);
+      el._t = setTimeout(() => el.classList.remove('show'), 2500);
     }
 
-    // 精确本地 datetime-local 格式化（规避夏令时偏移问题）
     function toLocalDatetimeValue(ts) {
       const d = new Date(ts);
       const pad = n => String(n).padStart(2, '0');
@@ -597,6 +849,14 @@
       const p2 = n => String(n).padStart(2, '0');
       if (d > 0) return `${d}天 ${p2(h)}:${p2(m)}:${p2(sec)}`;
       return `${p2(h)}:${p2(m)}:${p2(sec)}`;
+    }
+
+    function formatShortDuration(ms) {
+      if (ms <= 0) return '已过期';
+      const totalHrs = Math.floor(ms / 3600000);
+      const mins = Math.floor((ms % 3600000) / 60000);
+      if (totalHrs >= 48) return `剩 ${Math.floor(totalHrs / 24)}天 ${totalHrs % 24}时`;
+      return `剩 ${totalHrs}时 ${mins}分`;
     }
 
     function formatSemanticTime(ts, now) {
@@ -690,6 +950,78 @@
       showToast(state.viewMode === 'elapsed' ? '已切换：显示已推进进度' : '已切换：显示剩余等待比例');
     }
 
+    // 渲染顶部突发重置横幅
+    function renderEventBanner(now) {
+      const el = document.getElementById('eventBanner');
+      const alert = state.globalAlert;
+      if (!alert || !alert.active) {
+        el.style.display = 'none';
+        el.innerHTML = '';
+        return;
+      }
+
+      const rem = alert.etaAt - now;
+      const arrived = rem <= 0;
+      const targetNames = alert.targets
+        .map(id => getPlatform(id)?.name)
+        .filter(Boolean)
+        .join('、') || '指定平台';
+
+      el.style.display = 'flex';
+      el.classList.toggle('arrived', arrived);
+      el.innerHTML = `
+        <div class="eb-left">
+          <div class="eb-top">
+            <span class="eb-title">${arrived ? '✅ ' : '⚡ '}${escHtml(alert.title)}</span>
+            <span class="eb-cd tabular" id="eventBannerCd">${arrived ? '预计已进入生效窗口' : '距预计生效 ' + formatCountdown(rem)}</span>
+          </div>
+          <div class="eb-desc">
+            ${arrived
+              ? `涉及 ${escHtml(targetNames)}：请先到电脑端 Usage 或 CLI (/usage) 核实是否到账，确认后一键同步。`
+              : `涉及 ${escHtml(targetNames)}（预计 ${formatSemanticTime(alert.etaAt, now)}）：建议生效前集中消耗余量，勿提前核销手里的重置券。`}
+          </div>
+        </div>
+        <div class="eb-actions">
+          <button class="btn sm ${arrived ? 'primary' : 'amber'}" onclick="openEventModal('apply')">核实并同步</button>
+          <button class="btn sm" onclick="clearGlobalForecast()">清除</button>
+        </div>
+      `;
+    }
+
+    function renderBankedBar(p, now) {
+      if (!p.supportsBanked) return '';
+      const activeCoupons = p.banked.filter(b => b.expiresAt > now).sort((a, b) => a.expiresAt - b.expiresAt);
+      const expiredCount = p.banked.length - activeCoupons.length;
+
+      if (activeCoupons.length === 0) {
+        return `
+          <div class="banked-bar" onclick="openBankedModal('${p.id}')">
+            <div class="banked-left">
+              <span>🎟️</span>
+              <span class="banked-meta">${expiredCount > 0 ? `重置券: 0 张可用 (${expiredCount} 张已过期)` : '重置券 (Banked): 0 张'}</span>
+            </div>
+            <span class="banked-action">+ 录入</span>
+          </div>
+        `;
+      }
+
+      const nextExp = activeCoupons[0];
+      const rem = nextExp.expiresAt - now;
+      const isUrgent = rem <= URGENT_48H_MS;
+
+      return `
+        <div class="banked-bar ${isUrgent ? 'urgent' : 'has-券'}" onclick="openBankedModal('${p.id}')">
+          <div class="banked-left">
+            <span>${isUrgent ? '⚠️' : '🎟️'}</span>
+            <span class="banked-meta tabular" id="bk_meta_${p.id}">
+              ${activeCoupons.length} 张可用 · ${isUrgent ? '48h内临期 (' + formatShortDuration(rem) + ')' : formatShortDuration(rem) + '过期'}
+            </span>
+          </div>
+          <span class="banked-action">管理 / 核销</span>
+        </div>
+      `;
+    }
+
     function renderCycleBox(p, period, disabled, now) {
       const isH5 = period === 'h5';
       const label = isH5 ? '5 小时周期' : '7 天周周期';
@@ -757,6 +1089,8 @@
       let activeTotal = 0;
       let readyCount = 0;
       let soonest = null;
+      let bankedTotal = 0;
+      let urgentBanked = 0;
 
       state.platforms.forEach(p => {
         const isPremiumBiz = p.id === 'chatgpt_business' && p.tier === 'premium';
@@ -770,17 +1104,28 @@
             soonest = { name: `${p.name} · ${shortName}`, rem };
           }
         });
+
+        if (p.supportsBanked) {
+          p.banked.forEach(b => {
+            const rem = b.expiresAt - now;
+            if (rem > 0) {
+              bankedTotal++;
+              if (rem <= URGENT_48H_MS) urgentBanked++;
+            }
+          });
+        }
       });
 
-      const statReady = document.getElementById('statReady');
-      statReady.innerHTML = `<span style="color:${readyCount > 0 ? 'var(--green)' : 'var(--text)'}">${readyCount} / ${activeTotal}</span><span class="stat-sub">${readyCount > 0 ? '可直接启用' : '均在倒计时'}</span>`;
+      document.getElementById('statReady').innerHTML =
+        `<span style="color:${readyCount > 0 ? 'var(--green)' : 'var(--text)'}">${readyCount} / ${activeTotal}</span><span class="stat-sub">${readyCount > 0 ? '可直接启用' : '倒计时中'}</span>`;
 
-      const statNext = document.getElementById('statNext');
-      if (soonest) {
-        statNext.innerHTML = `<span class="tabular" style="color:#67e8f9">${formatCountdown(soonest.rem)}</span><span class="stat-sub">${soonest.name}</span>`;
-      } else {
-        statNext.innerHTML = `<span style="color:var(--green)">全部已就绪</span>`;
-      }
+      document.getElementById('statNext').innerHTML = soonest
+        ? `<span class="tabular" style="color:#67e8f9">${formatCountdown(soonest.rem)}</span><span class="stat-sub">${escHtml(soonest.name)}</span>`
+        : `<span style="color:var(--green)">全部已就绪</span>`;
+
+      document.getElementById('statBanked').innerHTML = urgentBanked > 0
+        ? `<span style="color:var(--amber)">${bankedTotal} 张</span><span class="stat-sub" style="color:#fcd34d">${urgentBanked} 张 48h 内到期</span>`
+        : `<span style="color:${bankedTotal > 0 ? '#c4b5fd' : 'var(--text)'}">${bankedTotal} 张</span><span class="stat-sub">${bankedTotal > 0 ? '随时可核销' : '暂无库存'}</span>`;
 
       const d = new Date(now);
       const p2 = n => String(n).padStart(2, '0');
@@ -793,6 +1138,8 @@
       viewBtn.textContent = state.viewMode === 'elapsed' ? '视角：已推进 %' : '视角：剩余 %';
       viewBtn.classList.toggle('active', state.viewMode === 'remaining');
 
+      renderEventBanner(now);
+
       const grid = document.getElementById('cardsGrid');
       grid.innerHTML = state.platforms.map(p => {
         const isPremiumBiz = p.id === 'chatgpt_business' && p.tier === 'premium';
@@ -802,9 +1149,9 @@
               <div class="card-title-group">
                 <div class="card-title">
                   <span class="platform-dot" style="background:${p.accentColor};box-shadow:0 0 8px ${p.accentColor};"></span>
-                  <span>${p.name}</span>
+                  <span>${escHtml(p.name)}</span>
                 </div>
-                <div><span class="badge ${p.id === 'chatgpt_plus' ? 'accent' : ''}">${p.badge}</span></div>
+                <div><span class="badge ${p.id === 'chatgpt_plus' ? 'accent' : ''}">${escHtml(p.badge)}</span></div>
               </div>
               ${p.id === 'chatgpt_business' ? `
                 <button class="mini-toggle ${isPremiumBiz ? 'active' : ''}" onclick="toggleBizTier()">
@@ -816,6 +1163,7 @@
               ${renderCycleBox(p, 'h5', isPremiumBiz, now)}
               ${renderCycleBox(p, 'wk', false, now)}
             </div>
+            ${renderBankedBar(p, now)}
           </section>
         `;
       }).join('');
@@ -823,7 +1171,186 @@
       updateOverview(now);
     }
 
-    // 校准弹窗交互
+    // ===== 突发重置事件弹窗 =====
+    function openEventModal(defaultTab = 'forecast') {
+      const defaultTargets = state.globalAlert?.targets || ['chatgpt_plus', 'chatgpt_business'];
+      document.getElementById('evTitle').value = state.globalAlert?.title || 'Tibo 全局重置预告';
+      document.getElementById('evEta').value = toLocalDatetimeValue(
+        state.globalAlert?.etaAt > Date.now() ? state.globalAlert.etaAt : (Date.now() + 4 * 3600e3)
+      );
+
+      const buildChecks = (prefix) => state.platforms.map(p => `
+        <label class="check-item">
+          <span>${escHtml(p.name)}</span>
+          <input type="checkbox" name="${prefix}_target" value="${p.id}" ${defaultTargets.includes(p.id) ? 'checked' : ''} />
+        </label>
+      `).join('');
+
+      document.getElementById('evForecastTargets').innerHTML = buildChecks('fc');
+      document.getElementById('evApplyTargets').innerHTML = buildChecks('ap');
+      switchEventTab(defaultTab);
+      openModal('eventModal');
+    }
+
+    function switchEventTab(tab) {
+      const isForecast = tab === 'forecast';
+      document.getElementById('tabForecast').classList.toggle('active', isForecast);
+      document.getElementById('tabApply').classList.toggle('active', !isForecast);
+      document.getElementById('panelForecast').style.display = isForecast ? 'flex' : 'none';
+      document.getElementById('panelApply').style.display = isForecast ? 'none' : 'flex';
+    }
+
+    function setEventEtaOffset(hours) {
+      document.getElementById('evEta').value = toLocalDatetimeValue(Date.now() + hours * 3600e3);
+    }
+
+    function saveGlobalForecast() {
+      const title = document.getElementById('evTitle').value.trim() || '突发全局重置预告';
+      const etaVal = document.getElementById('evEta').value;
+      const etaAt = new Date(etaVal).getTime();
+      if (!Number.isFinite(etaAt)) { showToast('请选择有效的预计时间'); return; }
+
+      const targets = Array.from(document.querySelectorAll('input[name="fc_target"]:checked')).map(i => i.value);
+      if (targets.length === 0) { showToast('请至少选择一个平台'); return; }
+
+      state.globalAlert = { active: true, title, etaAt, targets, notified: etaAt <= Date.now() };
+      addEventLog(`开启预告「${title}」（预计 ${formatSemanticTime(etaAt, Date.now())}）`);
+      saveState();
+      closeModal('eventModal');
+      showToast('已开启冲刺倒计时横幅');
+    }
+
+    function clearGlobalForecast() {
+      state.globalAlert = null;
+      saveState();
+      showToast('已清除预告横幅');
+    }
+
+    function applyGlobalReset(mode) {
+      const targets = Array.from(document.querySelectorAll('input[name="ap_target"]:checked')).map(i => i.value);
+      if (targets.length === 0) { showToast('请至少勾选一个已核实到账的平台'); return; }
+
+      const now = Date.now();
+      const names = [];
+      targets.forEach(pid => {
+        const p = getPlatform(pid);
+        if (!p) return;
+        names.push(p.name);
+        const isPremiumBiz = p.id === 'chatgpt_business' && p.tier === 'premium';
+        if (mode === 'ready') {
+          if (!isPremiumBiz) { p.h5.resetAt = now; p.h5.notifiedAt = now; }
+          p.wk.resetAt = now; p.wk.notifiedAt = now;
+        } else {
+          if (!isPremiumBiz) { p.h5.resetAt = now + H5_MS; p.h5.notifiedAt = 0; }
+          p.wk.resetAt = now + WK_MS; p.wk.notifiedAt = 0;
+        }
+      });
+
+      state.globalAlert = null;
+      addEventLog(`确认全局重置同步（${mode === 'ready' ? '标为已就绪' : '重算新周期'}）：${names.join('、')}`);
+      saveState();
+      closeModal('eventModal');
+      showToast('已同步到账状态，可按官网 Usage 微调时间');
+    }
+
+    // ===== Banked Reset 重置券管理 =====
+    function openBankedModal(pid) {
+      const p = getPlatform(pid);
+      if (!p) return;
+      bankedTargetPid = pid;
+      document.getElementById('bankedTitle').textContent = `🎟️ ${p.name} · 重置券库存`;
+      document.getElementById('newCouponNote').value = '';
+      setCouponExpOffset(168);
+      renderCouponList();
+      openModal('bankedModal');
+    }
+
+    function setCouponExpOffset(hours) {
+      document.getElementById('newCouponExp').value = toLocalDatetimeValue(Date.now() + hours * 3600e3);
+    }
+
+    function renderCouponList() {
+      const p = getPlatform(bankedTargetPid);
+      if (!p) return;
+      const now = Date.now();
+      const listEl = document.getElementById('couponList');
+      if (p.banked.length === 0) {
+        listEl.innerHTML = `<div class="log-item" style="color:var(--dim);text-align:center;">暂无重置券库存，可在下方录入</div>`;
+        return;
+      }
+
+      listEl.innerHTML = p.banked.map(b => {
+        const rem = b.expiresAt - now;
+        const expired = rem <= 0;
+        const urgent = !expired && rem <= URGENT_48H_MS;
+        return `
+          <div class="coupon-item ${expired ? 'expired' : (urgent ? 'urgent' : '')}">
+            <div class="coupon-info">
+              <span class="coupon-title">${escHtml(b.note)}</span>
+              <span class="coupon-sub tabular">
+                ${expired ? '已过期' : `${formatShortDuration(rem)}（${formatSemanticTime(b.expiresAt, now)} 失效）`}
+                ${urgent ? ' · 放宽至不满100%可兑' : ''}
+              </span>
+            </div>
+            <div class="coupon-btns">
+              ${!expired ? `<button class="btn sm primary" onclick="redeemBanked('${p.id}','${b.id}')">核销</button>` : ''}
+              <button class="btn sm danger" onclick="deleteBanked('${p.id}','${b.id}')">删</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addBankedCoupon() {
+      const p = getPlatform(bankedTargetPid);
+      if (!p) return;
+      const expVal = document.getElementById('newCouponExp').value;
+      const expiresAt = new Date(expVal).getTime();
+      if (!Number.isFinite(expiresAt)) { showToast('请选择有效的过期时间'); return; }
+      const note = document.getElementById('newCouponNote').value.trim() || 'Tibo / 官方重置券';
+
+      p.banked.push({ id: 'bk_' + Date.now(), expiresAt, note });
+      p.banked.sort((a, b) => a.expiresAt - b.expiresAt);
+      addEventLog(`录入 ${p.name} 重置券「${note}」（${formatSemanticTime(expiresAt, Date.now())} 失效）`);
+      saveState();
+      renderCouponList();
+      document.getElementById('newCouponNote').value = '';
+      showToast('已添加到重置券库存');
+    }
+
+    function redeemBanked(pid, couponId) {
+      const p = getPlatform(pid);
+      if (!p) return;
+      const idx = p.banked.findIndex(b => b.id === couponId);
+      if (idx === -1) return;
+      const coupon = p.banked[idx];
+
+      if (!confirm(`确认已在官方 Web/桌面端/CLI 兑换「${coupon.note}」？\n核销后会将 ${p.name} 对应周期标记为已就绪，请随后按官网 Usage 最新刷新时间校准。`)) {
+        return;
+      }
+
+      p.banked.splice(idx, 1);
+      const now = Date.now();
+      const isPremiumBiz = p.id === 'chatgpt_business' && p.tier === 'premium';
+      if (!isPremiumBiz) { p.h5.resetAt = now; p.h5.notifiedAt = now; }
+      p.wk.resetAt = now; p.wk.notifiedAt = now;
+
+      addEventLog(`核销 ${p.name} 重置券「${coupon.note}」（${isPremiumBiz ? '已重置周周期' : '已重置 5h + 周周期'}）`);
+      saveState();
+      renderCouponList();
+      showToast('核销成功，请按官网 Usage 最新时间微调周期');
+    }
+
+    function deleteBanked(pid, couponId) {
+      const p = getPlatform(pid);
+      if (!p) return;
+      p.banked = p.banked.filter(b => b.id !== couponId);
+      saveState();
+      renderCouponList();
+      showToast('已移除该重置券');
+    }
+
+    // ===== 校准弹窗 =====
     function openCal(pid, period) {
       const p = getPlatform(pid);
       if (!p) return;
@@ -843,22 +1370,18 @@
       syncFromDatetime();
 
       const quickRow = document.getElementById('calQuickRow');
-      if (isH5) {
-        quickRow.innerHTML = `
-          <button class="chip-btn" onclick="setCalFromNow(5 * 3600e3)">从现在 +5 小时</button>
-          <button class="chip-btn" onclick="shiftCal(3600e3)">+1 小时</button>
-          <button class="chip-btn" onclick="shiftCal(-3600e3)">-1 小时</button>
-          <button class="chip-btn" onclick="shiftCal(-1800e3)">-30 分钟</button>
-          <button class="chip-btn" onclick="setCalFromNow(0)">标为已就绪</button>
-        `;
-      } else {
-        quickRow.innerHTML = `
-          <button class="chip-btn" onclick="setCalFromNow(7 * 86400e3)">从现在 +7 天</button>
-          <button class="chip-btn" onclick="shiftCal(86400e3)">+1 天</button>
-          <button class="chip-btn" onclick="shiftCal(-86400e3)">-1 天</button>
-          <button class="chip-btn" onclick="setCalFromNow(0)">标为已就绪</button>
-        `;
-      }
+      quickRow.innerHTML = isH5 ? `
+        <button class="chip-btn" onclick="setCalFromNow(5 * 3600e3)">从现在 +5 小时</button>
+        <button class="chip-btn" onclick="shiftCal(3600e3)">+1 小时</button>
+        <button class="chip-btn" onclick="shiftCal(-3600e3)">-1 小时</button>
+        <button class="chip-btn" onclick="shiftCal(-1800e3)">-30 分钟</button>
+        <button class="chip-btn" onclick="setCalFromNow(0)">标为已就绪</button>
+      ` : `
+        <button class="chip-btn" onclick="setCalFromNow(7 * 86400e3)">从现在 +7 天</button>
+        <button class="chip-btn" onclick="shiftCal(86400e3)">+1 天</button>
+        <button class="chip-btn" onclick="shiftCal(-86400e3)">-1 天</button>
+        <button class="chip-btn" onclick="setCalFromNow(0)">标为已就绪</button>
+      `;
 
       openModal('calModal');
     }
@@ -873,12 +1396,9 @@
         document.getElementById('remHours').value = Math.floor(totalMins / 60);
         document.getElementById('remMins').value = totalMins % 60;
       } else {
-        const d = Math.floor(totalMins / 1440);
-        const h = Math.floor((totalMins % 1440) / 60);
-        const m = totalMins % 60;
-        document.getElementById('remDays').value = d;
-        document.getElementById('remHours').value = h;
-        document.getElementById('remMins').value = m;
+        document.getElementById('remDays').value = Math.floor(totalMins / 1440);
+        document.getElementById('remHours').value = Math.floor((totalMins % 1440) / 60);
+        document.getElementById('remMins').value = totalMins % 60;
       }
     }
 
@@ -920,7 +1440,7 @@
       showToast('重置时间已更新');
     }
 
-    // 设置与备份
+    // ===== 设置、记录与备份 =====
     function openSettings() {
       document.getElementById('optNotify').checked = state.notifyDesktop;
       document.getElementById('optSound').checked = state.notifySound;
@@ -930,18 +1450,25 @@
       } else if (Notification.permission === 'denied') {
         statusEl.textContent = '通知权限已被浏览器拦截，请在地址栏授权';
       } else {
-        statusEl.textContent = '重置完成时发送系统通知';
+        statusEl.textContent = '重置完成或预告到点时发送系统通知';
       }
+
+      const logEl = document.getElementById('eventLogList');
+      logEl.innerHTML = state.eventLogs.length
+        ? state.eventLogs.map(l => `
+            <div class="log-item">
+              <span class="log-time tabular">${formatSemanticTime(l.time, Date.now())}</span>
+              <span>${escHtml(l.text)}</span>
+            </div>
+          `).join('')
+        : '<div class="log-item" style="color:var(--dim)">暂无事件记录</div>';
+
       document.getElementById('backupArea').value = JSON.stringify(state, null, 2);
       openModal('settingsModal');
     }
 
     async function toggleDesktopNotify(enabled) {
-      if (!enabled) {
-        state.notifyDesktop = false;
-        saveState(false);
-        return;
-      }
+      if (!enabled) { state.notifyDesktop = false; saveState(false); return; }
       if (typeof Notification === 'undefined') {
         document.getElementById('optNotify').checked = false;
         showToast('当前环境不支持桌面通知');
@@ -980,12 +1507,8 @@
     function fallbackCopy() {
       const area = document.getElementById('backupArea');
       area.select();
-      try {
-        document.execCommand('copy');
-        showToast('已复制 JSON 到剪贴板');
-      } catch (_) {
-        showToast('请手动全选文本框内容复制');
-      }
+      try { document.execCommand('copy'); showToast('已复制 JSON 到剪贴板'); }
+      catch (_) { showToast('请手动全选文本框内容复制'); }
     }
 
     function downloadBackup() {
@@ -994,7 +1517,7 @@
       const a = document.createElement('a');
       const d = new Date();
       a.href = url;
-      a.download = `ai-quota-backup-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
+      a.download = `ai-quota-v6-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('已导出备份文件');
@@ -1017,7 +1540,7 @@
       if (!raw) { showToast('备份内容为空'); return; }
       try {
         const parsed = JSON.parse(raw);
-        if (!parsed || !parsed.platforms) throw new Error('missing platforms');
+        if (!parsed || !parsed.platforms) throw new Error('invalid');
         state = normalizeState(parsed);
         saveState();
         closeModal('settingsModal');
@@ -1028,7 +1551,7 @@
     }
 
     function resetAllDefaults() {
-      if (!confirm('确定要将所有平台重置时间恢复为初始状态吗？')) return;
+      if (!confirm('确定要恢复所有平台、预告与重置券为初始状态吗？')) return;
       state = createDefaultState();
       saveState();
       closeModal('settingsModal');
@@ -1041,7 +1564,6 @@
       document.querySelectorAll('.overlay.open').forEach(el => el.classList.remove('open'));
     }
 
-    // 生成 iOS 桌面专用高分 PNG 图标（替代网页模糊截图）
     function injectAppleTouchIcon() {
       try {
         const canvas = document.createElement('canvas');
@@ -1051,23 +1573,15 @@
         ctx.fillRect(0, 0, 180, 180);
         ctx.strokeStyle = '#27272a';
         ctx.lineWidth = 14;
-        ctx.beginPath();
-        ctx.arc(90, 90, 56, 0, Math.PI * 2);
-        ctx.stroke();
+        ctx.beginPath(); ctx.arc(90, 90, 56, 0, Math.PI * 2); ctx.stroke();
 
         const grad = ctx.createLinearGradient(34, 34, 146, 146);
-        grad.addColorStop(0, '#3b82f6');
-        grad.addColorStop(1, '#10b981');
-        ctx.strokeStyle = grad;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.arc(90, 90, 56, -Math.PI / 2, Math.PI * 0.95);
-        ctx.stroke();
+        grad.addColorStop(0, '#3b82f6'); grad.addColorStop(1, '#10b981');
+        ctx.strokeStyle = grad; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.arc(90, 90, 56, -Math.PI / 2, Math.PI * 0.95); ctx.stroke();
 
         ctx.fillStyle = '#10b981';
-        ctx.beginPath();
-        ctx.arc(90, 90, 12, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(90, 90, 12, 0, Math.PI * 2); ctx.fill();
 
         const link = document.createElement('link');
         link.rel = 'apple-touch-icon';
@@ -1076,11 +1590,30 @@
       } catch (_) {}
     }
 
-    // 主时钟循环（零 DOM 重建刷新，状态切换才局部重绘）
+    // 主时钟循环
     function tick() {
       const now = Date.now();
       let needFullRender = false;
       let stateMutated = false;
+
+      // 突发重置预告倒计时检查
+      if (state.globalAlert && state.globalAlert.active) {
+        const rem = state.globalAlert.etaAt - now;
+        const banner = document.getElementById('eventBanner');
+        const wasArrived = banner && banner.classList.contains('arrived');
+        if (rem <= 0) {
+          if (!state.globalAlert.notified) {
+            state.globalAlert.notified = true;
+            stateMutated = true;
+            sendDesktopNotice(`${state.globalAlert.title} 已到点`, '请前往官网 Settings → Usage 核实到账后同步面板');
+            playChime();
+          }
+          if (!wasArrived) needFullRender = true;
+        } else {
+          const cdEl = document.getElementById('eventBannerCd');
+          if (cdEl) cdEl.textContent = '距预计生效 ' + formatCountdown(rem);
+        }
+      }
 
       state.platforms.forEach(p => {
         const isPremiumBiz = p.id === 'chatgpt_business' && p.tier === 'premium';
@@ -1088,7 +1621,6 @@
           if (disabled) return;
           const cycle = p[period];
 
-          // 处理到期自动顺延或提醒
           if (cycle.resetAt <= now) {
             if (cycle.autoRoll) {
               const missed = Math.floor((now - cycle.resetAt) / totalMs) + 1;
@@ -1110,8 +1642,7 @@
           const boxEl = document.getElementById(`box_${p.id}_${period}`);
           if (!boxEl) return;
 
-          const wasReady = boxEl.classList.contains('ready');
-          if (c.isReady !== wasReady) {
+          if (c.isReady !== boxEl.classList.contains('ready')) {
             needFullRender = true;
             return;
           }
@@ -1146,20 +1677,12 @@
       else updateOverview(now);
     }
 
-    // 快捷键、休眠唤醒防漂移、多标签页同步
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeAllModals();
-    });
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) tick();
-    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllModals(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
     window.addEventListener('focus', tick);
     window.addEventListener('storage', e => {
       if (e.key === STORAGE_KEY && e.newValue) {
-        try {
-          state = normalizeState(JSON.parse(e.newValue));
-          render();
-        } catch (_) {}
+        try { state = normalizeState(JSON.parse(e.newValue)); render(); } catch (_) {}
       }
     });
 
