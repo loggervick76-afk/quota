@@ -95,28 +95,37 @@
     }
     .pill.event-btn:hover { background: rgba(245, 158, 11, 0.22); }
 
-    /* Global Reset Event Banner */
-    #eventBanner {
+    /* Banners */
+    #eventBanner, #soonBanner {
       display: none;
-      margin-bottom: 16px; padding: 14px 16px; border-radius: 14px;
+      margin-bottom: 14px; padding: 13px 16px; border-radius: 14px;
+      flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    #eventBanner {
       background: linear-gradient(90deg, rgba(245, 158, 11, 0.14), rgba(245, 158, 11, 0.04));
       border: 1px solid rgba(245, 158, 11, 0.42);
-      flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
     #eventBanner.arrived {
       background: linear-gradient(90deg, rgba(16, 185, 129, 0.16), rgba(6, 182, 212, 0.06));
       border-color: rgba(16, 185, 129, 0.48);
     }
-    .eb-left { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 240px; }
+    #soonBanner {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.12), rgba(251, 191, 36, 0.03));
+      border: 1px solid rgba(251, 191, 36, 0.38);
+    }
+    .eb-left { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 220px; }
     .eb-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .eb-title { font-size: 14px; font-weight: 650; color: #fde68a; }
+    .eb-title { font-size: 13.5px; font-weight: 650; color: #fde68a; }
     #eventBanner.arrived .eb-title { color: #6ee7b7; }
     .eb-cd {
-      font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+      font-size: 12.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px;
       background: rgba(0, 0, 0, 0.35); color: #fff;
     }
     .eb-desc { font-size: 12px; color: var(--muted); }
     .eb-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sb-list { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: #fef3c7; }
+    .sb-item { display: inline-flex; align-items: center; gap: 5px; }
+    .sb-item strong { color: #fff; font-weight: 600; }
 
     /* Global Overview Strip */
     .overview {
@@ -179,30 +188,56 @@
     .cycles { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; flex: 1; }
     .cycle-box {
       background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px 10px 12px;
-      display: flex; flex-direction: column; align-items: center; gap: 9px;
+      border-radius: 14px; padding: 12px 10px 12px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
       cursor: pointer; transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
       position: relative;
     }
     .cycle-box:hover { background: var(--surface-hover); border-color: var(--border-strong); }
     .cycle-box:active { transform: scale(0.98); }
+    .cycle-box.soon {
+      border-color: rgba(245, 158, 11, 0.52);
+      background: radial-gradient(circle at 50% 25%, rgba(245, 158, 11, 0.11), var(--surface-2) 72%);
+      animation: soonGlow 2.4s ease-in-out infinite;
+    }
+    @keyframes soonGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.0); }
+      50% { box-shadow: 0 0 18px rgba(245, 158, 11, 0.18); }
+    }
     .cycle-box.ready {
       border-color: rgba(16, 185, 129, 0.45);
       background: radial-gradient(circle at 50% 25%, rgba(16, 185, 129, 0.11), var(--surface-2) 70%);
+      animation: none;
     }
-    .cycle-box.disabled { opacity: 0.46; cursor: default; }
+    .cycle-box.disabled { opacity: 0.46; cursor: default; animation: none; }
     .cycle-box.disabled:hover { background: var(--surface-2); border-color: var(--border); }
     .cycle-box.disabled:active { transform: none; }
 
     .cycle-top {
-      width: 100%; display: flex; align-items: center; justify-content: center; gap: 5px;
+      width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px;
       font-size: 11.5px; color: var(--muted); font-weight: 500;
     }
+    .cycle-chips {
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px;
+      min-height: 16px;
+    }
+    .auto-chip, .rem-chip {
+      font-size: 9.5px; line-height: 1.2; padding: 1.5px 5px; border-radius: 4px;
+      white-space: nowrap;
+    }
     .auto-chip {
-      font-size: 9px; padding: 1px 5px; border-radius: 4px;
-      background: rgba(6, 182, 212, 0.15); color: #67e8f9;
+      background: rgba(6, 182, 212, 0.14); color: #67e8f9;
       border: 1px solid rgba(6, 182, 212, 0.3);
     }
+    .rem-chip {
+      background: rgba(255, 255, 255, 0.045); color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .rem-chip.on-soon {
+      background: rgba(245, 158, 11, 0.16); color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.42);
+    }
+    .rem-chip.off { color: var(--dim); opacity: 0.7; }
 
     /* Precision SVG Ring */
     .ring-wrap {
@@ -216,6 +251,7 @@
       fill: none; stroke-width: 7.5; stroke-linecap: round;
       transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .cycle-box.soon .ring-fg { filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.55)); }
     .cycle-box.ready .ring-fg { filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.55)); }
     .ring-center {
       position: absolute; inset: 0;
@@ -224,15 +260,23 @@
     }
     .ring-pct { font-size: 19px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
     .ring-sub { font-size: 10px; color: var(--dim); margin-top: 3px; }
+    .cycle-box.soon .ring-sub { color: #fcd34d; }
 
-    /* Countdown & Progress Bar */
+    /* Countdown & Linear Progress Bar with Reminder Marker */
     .cd-text { font-size: 13px; font-weight: 650; color: var(--text); text-align: center; letter-spacing: -0.01em; }
+    .cycle-box.soon .cd-text { color: #fde68a; }
     .reset-at { font-size: 11px; color: var(--dim); text-align: center; margin-top: -5px; white-space: nowrap; }
+    .bar-wrap { width: 100%; position: relative; padding: 2px 0; }
     .bar-track {
       width: 100%; height: 4px; border-radius: 999px;
       background: rgba(255, 255, 255, 0.07); overflow: hidden;
     }
     .bar-fill { height: 100%; border-radius: 999px; transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .bar-marker {
+      position: absolute; top: 0; width: 2px; height: 8px; border-radius: 1px;
+      background: #fbbf24; box-shadow: 0 0 5px rgba(251, 191, 36, 0.8);
+      transform: translateX(-50%); pointer-events: none;
+    }
 
     .restart-btn {
       width: 100%; padding: 6px 8px; border-radius: 8px; margin-top: 2px;
@@ -254,7 +298,7 @@
       background: rgba(245, 158, 11, 0.11);
       border-color: rgba(245, 158, 11, 0.42);
     }
-    .banked-bar.has-券 {
+    .banked-bar.has-coupon {
       border-color: rgba(139, 92, 246, 0.36);
       background: rgba(139, 92, 246, 0.07);
     }
@@ -271,10 +315,10 @@
     }
     .overlay.open { display: flex; }
     .modal {
-      width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto;
+      width: 100%; max-width: 470px; max-height: 90vh; overflow-y: auto;
       background: #141419; border: 1px solid var(--border-strong);
       border-radius: 18px; padding: 20px;
-      display: flex; flex-direction: column; gap: 15px;
+      display: flex; flex-direction: column; gap: 14px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
     .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -290,8 +334,9 @@
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
       padding: 4px; border-radius: 10px; background: #09090c; border: 1px solid var(--border);
     }
+    .tabs.cols-3 { grid-template-columns: repeat(3, 1fr); }
     .tab-btn {
-      padding: 7px 10px; border-radius: 7px; border: none;
+      padding: 6px 8px; border-radius: 7px; border: none;
       background: transparent; color: var(--muted); font-size: 12px; font-weight: 500;
       cursor: pointer; transition: all 0.15s ease;
     }
@@ -308,15 +353,34 @@
       color: #fde68a;
     }
 
+    .remind-card {
+      padding: 12px; border-radius: 12px;
+      background: rgba(245, 158, 11, 0.05); border: 1px solid rgba(245, 158, 11, 0.22);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .remind-inline { display: flex; align-items: center; gap: 8px; }
+    .remind-inline .input { flex: 1; }
+    .remind-inline select.input { width: 92px; flex: none; cursor: pointer; }
+    .remind-preview { font-size: 11.5px; color: #fde68a; line-height: 1.45; }
+
+    .tpl-row {
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 9px 10px; border-radius: 10px;
+      background: rgba(255,255,255,0.025); border: 1px solid var(--border);
+    }
+    .tpl-head { font-size: 12px; font-weight: 550; color: var(--text); }
+    .tpl-controls { display: grid; grid-template-columns: 1.15fr 0.85fr 0.72fr 0.82fr; gap: 6px; }
+    .tpl-controls .input { padding: 6px 7px; font-size: 12px; }
+
     .field { display: flex; flex-direction: column; gap: 7px; }
     .field label { font-size: 12px; color: var(--muted); font-weight: 500; }
-    .input, textarea {
+    .input, textarea, select {
       width: 100%; padding: 9px 11px; border-radius: 9px;
       background: #09090c; border: 1px solid var(--border-strong);
       color: var(--text); font-size: 13px; font-family: inherit;
       outline: none; transition: border-color 0.15s ease;
     }
-    .input:focus, textarea:focus { border-color: var(--blue); }
+    .input:focus, textarea:focus, select:focus { border-color: var(--blue); }
     textarea { resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; }
 
     .time-inputs { display: grid; gap: 8px; grid-template-columns: repeat(3, 1fr); }
@@ -337,9 +401,9 @@
     }
     .check-item input { width: 16px; height: 16px; accent-color: var(--green); }
 
-    .quick-row { display: flex; gap: 7px; flex-wrap: wrap; }
+    .quick-row { display: flex; gap: 6px; flex-wrap: wrap; }
     .chip-btn {
-      padding: 5px 10px; border-radius: 7px;
+      padding: 5px 9px; border-radius: 7px;
       background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
       color: var(--muted); font-size: 11.5px; cursor: pointer; transition: all 0.15s ease;
     }
@@ -353,10 +417,10 @@
     .switch-info { display: flex; flex-direction: column; gap: 2px; }
     .switch-title { font-size: 12.5px; font-weight: 500; color: var(--text); }
     .switch-desc { font-size: 11px; color: var(--dim); }
-    .switch-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--green); cursor: pointer; }
+    .switch-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--green); cursor: pointer; flex-shrink: 0; }
 
     /* Coupon & Log Lists */
-    .coupon-list, .log-list { display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow-y: auto; }
+    .coupon-list, .log-list { display: flex; flex-direction: column; gap: 8px; max-height: 200px; overflow-y: auto; }
     .coupon-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 10px 12px; border-radius: 10px;
@@ -406,7 +470,8 @@
       z-index: 100; padding: 9px 16px; border-radius: 999px;
       background: #1c1c22; border: 1px solid var(--border-strong);
       color: var(--text); font-size: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-      transition: all 0.22s ease; white-space: nowrap;
+      transition: all 0.22s ease; max-width: calc(100vw - 28px);
+      white-space: normal; text-align: center;
     }
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -420,6 +485,7 @@
       .grid { grid-template-columns: 1fr; }
       .ring-wrap, .ring-svg { width: 100px; height: 100px; }
       .ring-pct { font-size: 17px; }
+      .tpl-controls { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
@@ -429,17 +495,20 @@
       <div class="brand">
         <span class="live-dot"></span>
         <h1>AI 额度重置监控</h1>
-        <span class="ver-tag">v6.0</span>
+        <span class="ver-tag">v6.1</span>
       </div>
       <div class="header-actions">
         <button class="pill event-btn" onclick="openEventModal('forecast')">⚡ 突发重置</button>
         <button class="pill" id="viewModeBtn" onclick="toggleViewMode()">视角：已推进 %</button>
-        <button class="pill" onclick="openSettings()">设置与备份</button>
+        <button class="pill" onclick="openSettings()">设置与提醒</button>
       </div>
     </header>
 
     <!-- 突发重置预告 / 冲刺横幅 -->
     <section id="eventBanner" aria-live="polite"></section>
+
+    <!-- 周期即将重置站内提前提醒横幅 -->
+    <section id="soonBanner" aria-live="polite"></section>
 
     <section class="overview" aria-label="全局状态摘要">
       <div class="stat-card">
@@ -463,7 +532,7 @@
     <main class="grid" id="cardsGrid"></main>
   </div>
 
-  <!-- 校准重置时间弹窗 -->
+  <!-- 校准重置时间 + 提前提醒设置弹窗 -->
   <div class="overlay" id="calModal" onclick="if(event.target===this) closeModal('calModal')">
     <div class="modal">
       <div class="modal-head">
@@ -495,8 +564,50 @@
       </div>
 
       <div class="field">
-        <label>快捷操作</label>
+        <label>快捷调整</label>
         <div class="quick-row" id="calQuickRow"></div>
+      </div>
+
+      <!-- 提前提醒配置块 -->
+      <div class="remind-card">
+        <label class="switch-row" style="padding:0;background:transparent;border:none;">
+          <div class="switch-info">
+            <span class="switch-title">⏰ 该周期提前提醒</span>
+            <span class="switch-desc">支持固定时长（如 30 分）或剩余百分比（如 10%）</span>
+          </div>
+          <input type="checkbox" id="calRemEnabled" onchange="toggleCalRemBody()" />
+        </label>
+
+        <div id="calRemBody" style="display:flex;flex-direction:column;gap:9px;">
+          <div class="tabs cols-3">
+            <button class="tab-btn" id="remModeTime" type="button" onclick="setCalRemMode('time')">按时长</button>
+            <button class="tab-btn" id="remModePct" type="button" onclick="setCalRemMode('pct')">按剩余 %</button>
+            <button class="tab-btn" id="remModeBoth" type="button" onclick="setCalRemMode('both')">双重提醒</button>
+          </div>
+
+          <div class="field" id="calRemTimeRow">
+            <label>提前多久提醒</label>
+            <div class="remind-inline">
+              <input type="number" id="calRemTimeVal" class="input tabular" min="1" step="any" oninput="updateCalRemPreview()" />
+              <select id="calRemTimeUnit" class="input" onchange="updateCalRemPreview()">
+                <option value="min">分钟</option>
+                <option value="hour">小时</option>
+              </select>
+            </div>
+            <div class="quick-row" id="calRemTimeChips"></div>
+          </div>
+
+          <div class="field" id="calRemPctRow">
+            <label>剩余时间低于百分比提醒（%）</label>
+            <div class="unit-box">
+              <input type="number" id="calRemPctVal" class="input tabular" min="1" max="90" step="1" oninput="updateCalRemPreview()" />
+              <span>%</span>
+            </div>
+            <div class="quick-row" id="calRemPctChips"></div>
+          </div>
+
+          <div class="remind-preview tabular" id="calRemPreview"></div>
+        </div>
       </div>
 
       <label class="switch-row">
@@ -514,7 +625,7 @@
     </div>
   </div>
 
-  <!-- 突发重置事件响应弹窗（Tibo 预告 / 确认到账） -->
+  <!-- 突发重置事件响应弹窗 -->
   <div class="overlay" id="eventModal" onclick="if(event.target===this) closeModal('eventModal')">
     <div class="modal">
       <div class="modal-head">
@@ -529,7 +640,7 @@
 
       <div id="panelForecast" style="display:flex;flex-direction:column;gap:13px;">
         <div class="info-box warn">
-          <strong>冲刺提醒：</strong>全局重置会覆盖原周期且不叠加余量。在生效前建议集中跑完高耗能任务，且<strong>不要提前核销</strong>手里的重置券。
+          <strong>冲刺提醒：</strong>全局重置通常会覆盖原周期且不叠加余量。在生效前建议集中跑完高耗能任务，且<strong>不要提前核销</strong>手里的重置券。
         </div>
 
         <div class="field">
@@ -540,12 +651,23 @@
         <div class="field">
           <label>预计生效时间点</label>
           <input type="datetime-local" id="evEta" class="input tabular" />
-          <div class="quick-row" style="margin-top:4px;">
+          <div class="quick-row" style="margin-top:2px;">
             <button class="chip-btn" onclick="setEventEtaOffset(2)">+2 小时</button>
             <button class="chip-btn" onclick="setEventEtaOffset(6)">+6 小时</button>
             <button class="chip-btn" onclick="setEventEtaOffset(12)">+12 小时</button>
             <button class="chip-btn" onclick="setEventEtaOffset(24)">+24 小时</button>
           </div>
+        </div>
+
+        <div class="field">
+          <label>生效前提前提醒</label>
+          <select id="evLeadMins" class="input">
+            <option value="0">不提前提醒（仅到点提示）</option>
+            <option value="15">提前 15 分钟</option>
+            <option value="30" selected>提前 30 分钟</option>
+            <option value="60">提前 1 小时</option>
+            <option value="120">提前 2 小时</option>
+          </select>
         </div>
 
         <div class="field">
@@ -590,7 +712,7 @@
       </div>
 
       <div class="info-box">
-        <strong>官方兑换规则：</strong>平时需对应额度剩余<strong>低于 80%</strong> 才可兑换；过期前<strong>最后 48 小时</strong>内不满 100% 即可兑换。手机 App 无法兑换，请在电脑端 <a href="https://chatgpt.com/#settings/Usage" target="_blank" rel="noopener">Usage 设置</a> 或 Codex CLI（<code>/usage</code>）操作后再点此处核销。
+        <strong>兑换规则参考：</strong>通常需对应额度剩余<strong>低于 80%</strong> 才可兑换；过期前<strong>最后 48 小时</strong>内一般放宽至不满 100% 即可兑换。手机 App 无法兑换，请在电脑端 <a href="https://chatgpt.com/#settings/Usage" target="_blank" rel="noopener">Usage 设置</a> 或 Codex CLI（<code>/usage</code>）操作后再点此处核销。
       </div>
 
       <div class="field">
@@ -612,37 +734,83 @@
     </div>
   </div>
 
-  <!-- 设置、日志与备份弹窗 -->
+  <!-- 设置、默认提醒模板、记录与备份弹窗 -->
   <div class="overlay" id="settingsModal" onclick="if(event.target===this) closeModal('settingsModal')">
     <div class="modal">
       <div class="modal-head">
-        <h2>设置、记录与数据备份</h2>
+        <h2>设置、提前提醒与数据备份</h2>
         <button class="close-btn" onclick="closeModal('settingsModal')" aria-label="关闭">&times;</button>
       </div>
 
       <label class="switch-row">
         <div class="switch-info">
-          <span class="switch-title">桌面到期通知</span>
-          <span class="switch-desc" id="notifyStatusText">重置完成或预告到点时发送系统通知</span>
+          <span class="switch-title">桌面系统通知</span>
+          <span class="switch-desc" id="notifyStatusText">提前提醒、重置完成或预告到点时发送通知</span>
         </div>
         <input type="checkbox" id="optNotify" onchange="toggleDesktopNotify(this.checked)" />
       </label>
 
       <label class="switch-row">
         <div class="switch-info">
-          <span class="switch-title">到期轻提示音</span>
-          <span class="switch-desc">重置完成或预告到点时播放提示音</span>
+          <span class="switch-title">轻提示音</span>
+          <span class="switch-desc">提前提醒播放双脉冲轻音，到期播放清脆提示音</span>
         </div>
         <input type="checkbox" id="optSound" onchange="toggleSound(this.checked)" />
       </label>
 
       <div class="field" style="border-top: 1px solid var(--border); padding-top: 12px;">
-        <label>最近突发重置与核销记录</label>
+        <label>批量设置提前提醒模板（一键覆盖所有平台）</label>
+
+        <div class="tpl-row">
+          <span class="tpl-head">5 小时周期（30 分钟 ≈ 剩余 10%）</span>
+          <div class="tpl-controls">
+            <select id="defH5Mode" class="input">
+              <option value="time">按时长</option>
+              <option value="pct">按剩余 %</option>
+              <option value="both">双重提醒</option>
+              <option value="off">关闭</option>
+            </select>
+            <input type="number" id="defH5Val" class="input tabular" min="1" step="any" placeholder="时长" />
+            <select id="defH5Unit" class="input">
+              <option value="min">分</option>
+              <option value="hour">时</option>
+            </select>
+            <input type="number" id="defH5Pct" class="input tabular" min="1" max="90" placeholder="%" title="剩余百分比 %" />
+          </div>
+        </div>
+
+        <div class="tpl-row">
+          <span class="tpl-head">7 天周周期（10% ≈ 16小时48分）</span>
+          <div class="tpl-controls">
+            <select id="defWkMode" class="input">
+              <option value="both">双重提醒</option>
+              <option value="time">按时长</option>
+              <option value="pct">按剩余 %</option>
+              <option value="off">关闭</option>
+            </select>
+            <input type="number" id="defWkVal" class="input tabular" min="1" step="any" placeholder="时长" />
+            <select id="defWkUnit" class="input">
+              <option value="min">分</option>
+              <option value="hour">时</option>
+            </select>
+            <input type="number" id="defWkPct" class="input tabular" min="1" max="90" placeholder="%" title="剩余百分比 %" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn amber" onclick="applyDefaultRemindersToAll()">一键应用到全部</button>
+          <button class="btn" onclick="previewReminder()">预览提醒效果</button>
+        </div>
+        <span style="font-size:11px;color:var(--dim);">说明：纯前端网页通常仅在页面打开且浏览器保持运行时触发提醒；iPhone 锁屏/划掉后无法后台唤醒系统通知。</span>
+      </div>
+
+      <div class="field" style="border-top: 1px solid var(--border); padding-top: 12px;">
+        <label>最近提醒、突发重置与核销记录</label>
         <div class="log-list" id="eventLogList"></div>
       </div>
 
       <div class="field" style="border-top: 1px solid var(--border); padding-top: 12px;">
-        <label>跨设备 JSON 备份（兼容 v4 / v5 / v6）</label>
+        <label>跨设备 JSON 备份（兼容 v4 / v5 / v6 / v6.1）</label>
         <textarea id="backupArea" rows="4" placeholder="在此粘贴 JSON 内容恢复，或点击下方按钮复制/导出"></textarea>
         <div class="quick-row">
           <button class="chip-btn" onclick="copyBackup()">复制 JSON</button>
@@ -662,13 +830,16 @@
   <div id="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'ai_quota_reset_v6';
-    const LEGACY_KEYS = ['ai_quota_reset_v5', 'ai_quota_reset_v4'];
+    const STORAGE_KEY = 'ai_quota_reset_v6_1';
+    const LEGACY_KEYS = ['ai_quota_reset_v6', 'ai_quota_reset_v5', 'ai_quota_reset_v4'];
     const H5_MS = 5 * 3600 * 1000;
     const WK_MS = 7 * 86400 * 1000;
     const URGENT_48H_MS = 48 * 3600 * 1000;
     const RING_R = 42;
     const RING_C = 2 * Math.PI * RING_R;
+
+    const DEFAULT_REM_H5 = { enabled: true, mode: 'time', leadMinutes: 30, leadPct: 10 };
+    const DEFAULT_REM_WK = { enabled: true, mode: 'both', leadMinutes: 30, leadPct: 10 };
 
     function escHtml(str) {
       return String(str ?? '').replace(/[&<>"']/g, s => ({
@@ -676,13 +847,29 @@
       }[s]));
     }
 
+    function createCycle(resetAt, defaultRem) {
+      return {
+        resetAt,
+        autoRoll: false,
+        notifiedAt: 0,
+        remind: { ...defaultRem },
+        preNotifiedTimeAt: 0,
+        preNotifiedPctAt: 0,
+        soonDismissedKey: ''
+      };
+    }
+
     function createDefaultState() {
       const now = Date.now();
       return {
-        version: 6,
+        version: 6.1,
         viewMode: 'elapsed',
         notifyDesktop: false,
         notifySound: false,
+        defaultReminders: {
+          h5: { ...DEFAULT_REM_H5 },
+          wk: { ...DEFAULT_REM_WK }
+        },
         globalAlert: null,
         eventLogs: [],
         platforms: [
@@ -692,8 +879,8 @@
             badge: '与 Codex 共享',
             accentColor: '#10b981',
             supportsBanked: true,
-            h5: { resetAt: now + H5_MS, autoRoll: false, notifiedAt: 0 },
-            wk: { resetAt: now + WK_MS, autoRoll: false, notifiedAt: 0 },
+            h5: createCycle(now + H5_MS, DEFAULT_REM_H5),
+            wk: createCycle(now + WK_MS, DEFAULT_REM_WK),
             banked: []
           },
           {
@@ -703,8 +890,8 @@
             accentColor: '#3b82f6',
             tier: 'standard',
             supportsBanked: true,
-            h5: { resetAt: now + H5_MS, autoRoll: false, notifiedAt: 0 },
-            wk: { resetAt: now + WK_MS, autoRoll: false, notifiedAt: 0 },
+            h5: createCycle(now + H5_MS, DEFAULT_REM_H5),
+            wk: createCycle(now + WK_MS, DEFAULT_REM_WK),
             banked: []
           },
           {
@@ -713,12 +900,27 @@
             badge: 'AI Pro',
             accentColor: '#8b5cf6',
             supportsBanked: false,
-            h5: { resetAt: now + H5_MS, autoRoll: false, notifiedAt: 0 },
-            wk: { resetAt: now + WK_MS, autoRoll: false, notifiedAt: 0 },
+            h5: createCycle(now + H5_MS, DEFAULT_REM_H5),
+            wk: createCycle(now + WK_MS, DEFAULT_REM_WK),
             banked: []
           }
         ]
       };
+    }
+
+    function normalizeRemind(r, fallback, totalMs) {
+      const totalMins = totalMs / 60000;
+      const out = { ...fallback };
+      if (!r || typeof r !== 'object') return out;
+      if (typeof r.enabled === 'boolean') out.enabled = r.enabled;
+      if (r.mode === 'time' || r.mode === 'pct' || r.mode === 'both') out.mode = r.mode;
+      if (Number.isFinite(Number(r.leadMinutes))) {
+        out.leadMinutes = Math.max(1, Math.min(totalMins - 1, Math.round(Number(r.leadMinutes))));
+      }
+      if (Number.isFinite(Number(r.leadPct))) {
+        out.leadPct = Math.max(1, Math.min(90, +(Number(r.leadPct).toFixed(1))));
+      }
+      return out;
     }
 
     function normalizeState(raw) {
@@ -729,12 +931,25 @@
       base.notifyDesktop = Boolean(raw.notifyDesktop);
       base.notifySound = Boolean(raw.notifySound);
 
+      if (raw.defaultReminders && typeof raw.defaultReminders === 'object') {
+        base.defaultReminders.h5 = normalizeRemind(raw.defaultReminders.h5, DEFAULT_REM_H5, H5_MS);
+        base.defaultReminders.wk = normalizeRemind(raw.defaultReminders.wk, DEFAULT_REM_WK, WK_MS);
+      }
+
       if (raw.globalAlert && raw.globalAlert.active && Number.isFinite(raw.globalAlert.etaAt)) {
+        const lead = Number.isFinite(Number(raw.globalAlert.leadMinutes))
+          ? Math.max(0, Math.min(1440, Math.round(Number(raw.globalAlert.leadMinutes))))
+          : 30;
         base.globalAlert = {
           active: true,
           title: String(raw.globalAlert.title || '突发全局重置预告').slice(0, 40),
           etaAt: raw.globalAlert.etaAt,
-          targets: Array.isArray(raw.globalAlert.targets) ? raw.globalAlert.targets : ['chatgpt_plus', 'chatgpt_business'],
+          createdAt: Number.isFinite(raw.globalAlert.createdAt) ? raw.globalAlert.createdAt : Date.now(),
+          targets: Array.isArray(raw.globalAlert.targets)
+            ? raw.globalAlert.targets.map(String)
+            : ['chatgpt_plus', 'chatgpt_business'],
+          leadMinutes: lead,
+          preNotified: Boolean(raw.globalAlert.preNotified),
           notified: Boolean(raw.globalAlert.notified)
         };
       }
@@ -742,7 +957,7 @@
       if (Array.isArray(raw.eventLogs)) {
         base.eventLogs = raw.eventLogs
           .filter(l => l && Number.isFinite(l.time) && typeof l.text === 'string')
-          .slice(0, 30);
+          .slice(0, 40);
       }
 
       const mapById = {};
@@ -758,20 +973,21 @@
         if (p.id === 'chatgpt_business' && (src.tier === 'standard' || src.tier === 'premium')) {
           p.tier = src.tier;
         }
-        if (src.h5 && Number.isFinite(src.h5.resetAt)) {
-          p.h5.resetAt = src.h5.resetAt;
-          p.h5.autoRoll = Boolean(src.h5.autoRoll);
-          p.h5.notifiedAt = Number(src.h5.notifiedAt) || 0;
-        } else if (Number.isFinite(src.h5ResetAt)) {
-          p.h5.resetAt = src.h5ResetAt;
-        }
-        if (src.wk && Number.isFinite(src.wk.resetAt)) {
-          p.wk.resetAt = src.wk.resetAt;
-          p.wk.autoRoll = Boolean(src.wk.autoRoll);
-          p.wk.notifiedAt = Number(src.wk.notifiedAt) || 0;
-        } else if (Number.isFinite(src.wkResetAt)) {
-          p.wk.resetAt = src.wkResetAt;
-        }
+        [['h5', H5_MS, 'h5ResetAt'], ['wk', WK_MS, 'wkResetAt']].forEach(([period, totalMs, v4Key]) => {
+          const defRem = base.defaultReminders[period];
+          if (src[period] && Number.isFinite(src[period].resetAt)) {
+            p[period].resetAt = src[period].resetAt;
+            p[period].autoRoll = Boolean(src[period].autoRoll);
+            p[period].notifiedAt = Number(src[period].notifiedAt) || 0;
+            p[period].remind = normalizeRemind(src[period].remind, defRem, totalMs);
+            p[period].preNotifiedTimeAt = Number(src[period].preNotifiedTimeAt) || 0;
+            p[period].preNotifiedPctAt = Number(src[period].preNotifiedPctAt) || 0;
+            p[period].soonDismissedKey = typeof src[period].soonDismissedKey === 'string' ? src[period].soonDismissedKey : '';
+          } else if (Number.isFinite(src[v4Key])) {
+            p[period].resetAt = src[v4Key];
+            p[period].remind = { ...defRem };
+          }
+        });
         if (Array.isArray(src.banked)) {
           p.banked = src.banked
             .filter(b => b && Number.isFinite(b.expiresAt))
@@ -789,8 +1005,8 @@
 
     function loadState() {
       try {
-        const v6Raw = localStorage.getItem(STORAGE_KEY);
-        if (v6Raw) return normalizeState(JSON.parse(v6Raw));
+        const curRaw = localStorage.getItem(STORAGE_KEY);
+        if (curRaw) return normalizeState(JSON.parse(curRaw));
         for (const key of LEGACY_KEYS) {
           const oldRaw = localStorage.getItem(key);
           if (oldRaw) {
@@ -805,6 +1021,7 @@
 
     let state = loadState();
     let calTarget = null;
+    let calRemModeDraft = 'time';
     let bankedTargetPid = null;
 
     function saveState(rerender = true) {
@@ -818,19 +1035,19 @@
 
     function addEventLog(text) {
       state.eventLogs.unshift({ time: Date.now(), text });
-      if (state.eventLogs.length > 30) state.eventLogs.length = 30;
+      if (state.eventLogs.length > 40) state.eventLogs.length = 40;
     }
 
     function getPlatform(pid) {
       return state.platforms.find(p => p.id === pid);
     }
 
-    function showToast(msg) {
+    function showToast(msg, duration = 2600) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove('show'), 2500);
+      el._t = setTimeout(() => el.classList.remove('show'), duration);
     }
 
     function toLocalDatetimeValue(ts) {
@@ -859,6 +1076,27 @@
       return `剩 ${totalHrs}时 ${mins}分`;
     }
 
+    function formatLeadMinutes(mins) {
+      if (mins >= 1440) {
+        const d = Math.floor(mins / 1440);
+        const remH = Math.round((mins % 1440) / 60);
+        return remH > 0 ? `${d}天${remH}小时` : `${d}天`;
+      }
+      if (mins >= 60) {
+        const h = Math.floor(mins / 60);
+        const remM = mins % 60;
+        return remM > 0 ? `${h}小时${remM}分钟` : `${h}小时`;
+      }
+      return `${mins} 分钟`;
+    }
+
+    function formatShortLead(mins) {
+      if (mins % 1440 === 0) return `${mins / 1440}d`;
+      if (mins % 60 === 0) return `${mins / 60}h`;
+      if (mins > 60) return `${+(mins / 60).toFixed(1)}h`;
+      return `${mins}m`;
+    }
+
     function formatSemanticTime(ts, now) {
       const target = new Date(ts);
       const today = new Date(now);
@@ -873,36 +1111,99 @@
       return `${p2(target.getMonth() + 1)}-${p2(target.getDate())} ${hm}`;
     }
 
-    function getPalette(elapsedRatio, isReady) {
-      if (isReady || elapsedRatio >= 0.85) return { c1: '#10b981', c2: '#34d399', text: '#34d399' };
+    // ===== 提前提醒规则计算核心 =====
+    function getReminderInfo(remind, totalMs) {
+      if (!remind || !remind.enabled) {
+        return { active: false, triggers: [], maxMs: 0, badge: '无提醒' };
+      }
+      const totalMins = totalMs / 60000;
+      const safeMin = Math.max(1, Math.min(totalMins - 1, Math.round(Number(remind.leadMinutes) || 30)));
+      const safePct = Math.max(1, Math.min(90, +(Number(remind.leadPct) || 10).toFixed(1)));
+      const timeMs = safeMin * 60000;
+      const pctMs = Math.round(totalMs * (safePct / 100));
+
+      let triggers = [];
+      let badge = '';
+      if (remind.mode === 'time') {
+        triggers = [{ kind: 'time', ms: timeMs, desc: `提前 ${formatLeadMinutes(safeMin)}` }];
+        badge = formatShortLead(safeMin);
+      } else if (remind.mode === 'pct') {
+        triggers = [{ kind: 'pct', ms: pctMs, desc: `剩余 ${safePct}%（约 ${formatLeadMinutes(Math.round(pctMs / 60000))}）` }];
+        badge = `${safePct}%`;
+      } else {
+        if (Math.abs(timeMs - pctMs) <= 60000) {
+          triggers = [{ kind: 'both', ms: Math.max(timeMs, pctMs), desc: `剩余 ${safePct}% / 提前 ${formatLeadMinutes(safeMin)}` }];
+          badge = `${formatShortLead(safeMin)}`;
+        } else {
+          triggers = [
+            { kind: 'pct', ms: pctMs, desc: `剩余 ${safePct}%（约 ${formatLeadMinutes(Math.round(pctMs / 60000))}）` },
+            { kind: 'time', ms: timeMs, desc: `提前 ${formatLeadMinutes(safeMin)}` }
+          ].sort((a, b) => b.ms - a.ms);
+          badge = `${safePct}%·${formatShortLead(safeMin)}`;
+        }
+      }
+      return {
+        active: true,
+        triggers,
+        maxMs: Math.max(...triggers.map(t => t.ms)),
+        badge
+      };
+    }
+
+    function isTriggerNotified(cycle, kind) {
+      if (kind === 'time') return cycle.preNotifiedTimeAt === cycle.resetAt;
+      if (kind === 'pct') return cycle.preNotifiedPctAt === cycle.resetAt;
+      return cycle.preNotifiedTimeAt === cycle.resetAt && cycle.preNotifiedPctAt === cycle.resetAt;
+    }
+
+    function markTriggerNotified(cycle, kind) {
+      if (kind === 'time' || kind === 'both') cycle.preNotifiedTimeAt = cycle.resetAt;
+      if (kind === 'pct' || kind === 'both') cycle.preNotifiedPctAt = cycle.resetAt;
+    }
+
+    function getSoonKey(cycle, passedTriggers) {
+      return `${cycle.resetAt}:${passedTriggers.map(t => t.kind).join('+')}`;
+    }
+
+    function getPalette(elapsedRatio, isReady, isSoon) {
+      if (isReady) return { c1: '#10b981', c2: '#34d399', text: '#34d399' };
+      if (isSoon) return { c1: '#f59e0b', c2: '#fbbf24', text: '#fbbf24' };
       if (elapsedRatio >= 0.55) return { c1: '#06b6d4', c2: '#22d3ee', text: '#22d3ee' };
       if (elapsedRatio >= 0.25) return { c1: '#3b82f6', c2: '#60a5fa', text: '#60a5fa' };
       return { c1: '#6366f1', c2: '#818cf8', text: '#818cf8' };
     }
 
-    function calcCycle(resetAt, totalMs, now) {
-      const remaining = Math.max(0, resetAt - now);
+    function calcCycle(cycle, totalMs, now) {
+      const remaining = Math.max(0, cycle.resetAt - now);
       const isReady = remaining <= 0;
+      const remInfo = getReminderInfo(cycle.remind, totalMs);
+      const passedTriggers = !isReady && remInfo.active
+        ? remInfo.triggers.filter(t => remaining <= t.ms)
+        : [];
+      const isSoon = passedTriggers.length > 0;
+
       const elapsedRatio = isReady ? 1 : Math.min(1, Math.max(0, 1 - remaining / totalMs));
       const remainingRatio = isReady ? 0 : Math.min(1, Math.max(0, remaining / totalMs));
-
       const displayRatio = state.viewMode === 'elapsed' ? elapsedRatio : remainingRatio;
       const pct = Math.round(displayRatio * 100);
       const offset = RING_C * (1 - displayRatio);
-      const pal = getPalette(elapsedRatio, isReady);
-      const subLabel = isReady ? '已就绪' : (state.viewMode === 'elapsed' ? '已推进' : '剩余');
+      const pal = getPalette(elapsedRatio, isReady, isSoon);
+      const subLabel = isReady ? '已就绪' : (isSoon ? '即将重置' : (state.viewMode === 'elapsed' ? '已推进' : '剩余'));
 
-      return { remaining, isReady, pct, offset, pal, subLabel };
+      return { remaining, isReady, isSoon, remInfo, passedTriggers, pct, offset, pal, subLabel };
     }
 
-    function playChime() {
-      if (!state.notifySound) return;
+    function playChime(kind = 'reset', force = false) {
+      if (!force && !state.notifySound) return;
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         const ctx = new AudioCtx();
         const now = ctx.currentTime;
-        [[880, 0, 0.14], [1318.5, 0.12, 0.22]].forEach(([freq, delay, dur]) => {
+        const notes = kind === 'pre'
+          ? [[659.25, 0, 0.12], [783.99, 0.16, 0.18]]
+          : [[880, 0, 0.14], [1318.5, 0.12, 0.22]];
+        notes.forEach(([freq, delay, dur]) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'sine';
@@ -925,13 +1226,20 @@
       }
     }
 
+    function resetCycleTracking(cycle) {
+      cycle.notifiedAt = 0;
+      cycle.preNotifiedTimeAt = 0;
+      cycle.preNotifiedPctAt = 0;
+      cycle.soonDismissedKey = '';
+    }
+
     function restartCycle(pid, period, e) {
       e.stopPropagation();
       const p = getPlatform(pid);
       if (!p) return;
       const duration = period === 'h5' ? H5_MS : WK_MS;
       p[period].resetAt = Date.now() + duration;
-      p[period].notifiedAt = 0;
+      resetCycleTracking(p[period]);
       saveState();
       showToast(`${p.name} 已开启新${period === 'h5' ? ' 5 小时' : ' 7 天'}周期`);
     }
@@ -966,6 +1274,7 @@
         .map(id => getPlatform(id)?.name)
         .filter(Boolean)
         .join('、') || '指定平台';
+      const leadNote = alert.leadMinutes > 0 ? ` · 已设提前 ${formatLeadMinutes(alert.leadMinutes)} 提醒` : '';
 
       el.style.display = 'flex';
       el.classList.toggle('arrived', arrived);
@@ -978,7 +1287,7 @@
           <div class="eb-desc">
             ${arrived
               ? `涉及 ${escHtml(targetNames)}：请先到电脑端 Usage 或 CLI (/usage) 核实是否到账，确认后一键同步。`
-              : `涉及 ${escHtml(targetNames)}（预计 ${formatSemanticTime(alert.etaAt, now)}）：建议生效前集中消耗余量，勿提前核销手里的重置券。`}
+              : `涉及 ${escHtml(targetNames)}（预计 ${formatSemanticTime(alert.etaAt, now)}${leadNote}）：建议生效前集中消耗余量，勿提前核销重置券。`}
           </div>
         </div>
         <div class="eb-actions">
@@ -986,6 +1295,67 @@
           <button class="btn sm" onclick="clearGlobalForecast()">清除</button>
         </div>
       `;
+    }
+
+    // 渲染站内「即将重置」提前提醒横幅
+    function renderSoonBanner(now) {
+      const el = document.getElementById('soonBanner');
+      const items = [];
+      state.platforms.forEach(p => {
+        const isPremiumBiz = p.id === 'chatgpt_business' && p.tier === 'premium';
+        [['h5', H5_MS, '5h', isPremiumBiz], ['wk', WK_MS, '周', false]].forEach(([period, totalMs, shortName, disabled]) => {
+          if (disabled) return;
+          const cycle = p[period];
+          const c = calcCycle(cycle, totalMs, now);
+          if (!c.isSoon || c.isReady) return;
+          const key = getSoonKey(cycle, c.passedTriggers);
+          if (cycle.soonDismissedKey === key) return;
+          const tightest = c.passedTriggers[c.passedTriggers.length - 1];
+          items.push({ pid: p.id, period, name: p.name, shortName, rem: c.remaining, desc: tightest.desc });
+        });
+      });
+
+      if (items.length === 0) {
+        el.style.display = 'none';
+        el.innerHTML = '';
+        return;
+      }
+
+      el.style.display = 'flex';
+      el.innerHTML = `
+        <div class="eb-left">
+          <div class="eb-top">
+            <span class="eb-title">⏰ 即将重置提前提醒（${items.length} 项）</span>
+          </div>
+          <div class="sb-list">
+            ${items.map(it => `
+              <span class="sb-item tabular">
+                <strong>${escHtml(it.name)} · ${it.shortName}</strong>
+                <span>剩 <span id="sb_cd_${it.pid}_${it.period}">${formatCountdown(it.rem)}</span>（已达 ${escHtml(it.desc)}）</span>
+              </span>
+            `).join('')}
+          </div>
+        </div>
+        <div class="eb-actions">
+          <button class="btn sm" onclick="dismissSoonBanner()">暂收提醒</button>
+        </div>
+      `;
+    }
+
+    function dismissSoonBanner() {
+      const now = Date.now();
+      state.platforms.forEach(p => {
+        const isPremiumBiz = p.id === 'chatgpt_business' && p.tier === 'premium';
+        [['h5', H5_MS, isPremiumBiz], ['wk', WK_MS, false]].forEach(([period, totalMs, disabled]) => {
+          if (disabled) return;
+          const cycle = p[period];
+          const c = calcCycle(cycle, totalMs, now);
+          if (c.isSoon && !c.isReady) {
+            cycle.soonDismissedKey = getSoonKey(cycle, c.passedTriggers);
+          }
+        });
+      });
+      saveState();
     }
 
     function renderBankedBar(p, now) {
@@ -1010,7 +1380,7 @@
       const isUrgent = rem <= URGENT_48H_MS;
 
       return `
-        <div class="banked-bar ${isUrgent ? 'urgent' : 'has-券'}" onclick="openBankedModal('${p.id}')">
+        <div class="banked-bar ${isUrgent ? 'urgent' : 'has-coupon'}" onclick="openBankedModal('${p.id}')">
           <div class="banked-left">
             <span>${isUrgent ? '⚠️' : '🎟️'}</span>
             <span class="banked-meta tabular" id="bk_meta_${p.id}">
@@ -1022,13 +1392,25 @@
       `;
     }
 
+    function renderBarMarkers(remInfo, totalMs) {
+      if (!remInfo.active) return '';
+      return remInfo.triggers.map(t => {
+        const ratio = state.viewMode === 'elapsed' ? (1 - t.ms / totalMs) : (t.ms / totalMs);
+        const leftPct = Math.max(2, Math.min(98, ratio * 100));
+        return `<span class="bar-marker" style="left:${leftPct}%;" title="提醒线：${escHtml(t.desc)}"></span>`;
+      }).join('');
+    }
+
     function renderCycleBox(p, period, disabled, now) {
       const isH5 = period === 'h5';
       const label = isH5 ? '5 小时周期' : '7 天周周期';
       if (disabled) {
         return `
           <div class="cycle-box disabled">
-            <div class="cycle-top"><span>${label}</span></div>
+            <div class="cycle-top">
+              <span>${label}</span>
+              <div class="cycle-chips"><span class="rem-chip off">免监控</span></div>
+            </div>
             <div class="ring-wrap">
               <svg class="ring-svg" viewBox="0 0 112 112">
                 <circle class="ring-ticks" cx="56" cy="56" r="50" />
@@ -1041,21 +1423,26 @@
             </div>
             <div class="cd-text" style="color:var(--dim)">免 5h 限制</div>
             <div class="reset-at">仅监控周周期</div>
-            <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+            <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div></div>
           </div>
         `;
       }
 
       const cycle = p[period];
       const totalMs = isH5 ? H5_MS : WK_MS;
-      const c = calcCycle(cycle.resetAt, totalMs, now);
+      const c = calcCycle(cycle, totalMs, now);
       const gradId = `grad_${p.id}_${period}`;
+      const stateCls = c.isReady ? 'ready' : (c.isSoon ? 'soon' : '');
+      const remChipCls = c.remInfo.active ? (c.isSoon ? 'rem-chip on-soon' : 'rem-chip') : 'rem-chip off';
 
       return `
-        <div class="cycle-box ${c.isReady ? 'ready' : ''}" id="box_${p.id}_${period}" onclick="openCal('${p.id}','${period}')">
+        <div class="cycle-box ${stateCls}" id="box_${p.id}_${period}" onclick="openCal('${p.id}','${period}')">
           <div class="cycle-top">
             <span>${label}</span>
-            ${cycle.autoRoll ? '<span class="auto-chip">自动顺延</span>' : ''}
+            <div class="cycle-chips">
+              <span class="${remChipCls}" title="点击设置提前提醒">${c.remInfo.active ? '⏰ ' + escHtml(c.remInfo.badge) : '🔕 关'}</span>
+              ${cycle.autoRoll ? '<span class="auto-chip">自动顺延</span>' : ''}
+            </div>
           </div>
           <div class="ring-wrap">
             <svg class="ring-svg" viewBox="0 0 112 112">
@@ -1077,8 +1464,11 @@
           </div>
           <div class="cd-text tabular" id="cd_${p.id}_${period}">${formatCountdown(c.remaining)}</div>
           <div class="reset-at tabular" id="at_${p.id}_${period}">${formatSemanticTime(cycle.resetAt, now)} 重置</div>
-          <div class="bar-track">
-            <div class="bar-fill" id="bar_${p.id}_${period}" style="width:${c.pct}%;background:linear-gradient(90deg,${c.pal.c1},${c.pal.c2});"></div>
+          <div class="bar-wrap">
+            <div class="bar-track">
+              <div class="bar-fill" id="bar_${p.id}_${period}" style="width:${c.pct}%;background:linear-gradient(90deg,${c.pal.c1},${c.pal.c2});"></div>
+            </div>
+            ${renderBarMarkers(c.remInfo, totalMs)}
           </div>
           ${c.isReady ? `<button class="restart-btn" onclick="restartCycle('${p.id}','${period}',event)">开始新周期 (${isH5 ? '+5h' : '+7天'})</button>` : ''}
         </div>
@@ -1088,20 +1478,24 @@
     function updateOverview(now) {
       let activeTotal = 0;
       let readyCount = 0;
+      let soonCount = 0;
       let soonest = null;
       let bankedTotal = 0;
       let urgentBanked = 0;
 
       state.platforms.forEach(p => {
         const isPremiumBiz = p.id === 'chatgpt_business' && p.tier === 'premium';
-        [['h5', '5h', isPremiumBiz], ['wk', '周', false]].forEach(([period, shortName, disabled]) => {
+        [['h5', H5_MS, '5h', isPremiumBiz], ['wk', WK_MS, '周', false]].forEach(([period, totalMs, shortName, disabled]) => {
           if (disabled) return;
           activeTotal++;
-          const rem = p[period].resetAt - now;
-          if (rem <= 0) {
+          const c = calcCycle(p[period], totalMs, now);
+          if (c.isReady) {
             readyCount++;
-          } else if (!soonest || rem < soonest.rem) {
-            soonest = { name: `${p.name} · ${shortName}`, rem };
+          } else {
+            if (c.isSoon) soonCount++;
+            if (!soonest || c.remaining < soonest.rem) {
+              soonest = { name: `${p.name} · ${shortName}`, rem: c.remaining, isSoon: c.isSoon };
+            }
           }
         });
 
@@ -1116,11 +1510,14 @@
         }
       });
 
+      const readySub = soonCount > 0
+        ? `<span class="stat-sub" style="color:#fcd34d">${soonCount} 项即将重置</span>`
+        : `<span class="stat-sub">${readyCount > 0 ? '可直接启用' : '倒计时中'}</span>`;
       document.getElementById('statReady').innerHTML =
-        `<span style="color:${readyCount > 0 ? 'var(--green)' : 'var(--text)'}">${readyCount} / ${activeTotal}</span><span class="stat-sub">${readyCount > 0 ? '可直接启用' : '倒计时中'}</span>`;
+        `<span style="color:${readyCount > 0 ? 'var(--green)' : 'var(--text)'}">${readyCount} / ${activeTotal}</span>${readySub}`;
 
       document.getElementById('statNext').innerHTML = soonest
-        ? `<span class="tabular" style="color:#67e8f9">${formatCountdown(soonest.rem)}</span><span class="stat-sub">${escHtml(soonest.name)}</span>`
+        ? `<span class="tabular" style="color:${soonest.isSoon ? 'var(--amber)' : '#67e8f9'}">${formatCountdown(soonest.rem)}</span><span class="stat-sub">${escHtml(soonest.name)}</span>`
         : `<span style="color:var(--green)">全部已就绪</span>`;
 
       document.getElementById('statBanked').innerHTML = urgentBanked > 0
@@ -1139,6 +1536,7 @@
       viewBtn.classList.toggle('active', state.viewMode === 'remaining');
 
       renderEventBanner(now);
+      renderSoonBanner(now);
 
       const grid = document.getElementById('cardsGrid');
       grid.innerHTML = state.platforms.map(p => {
@@ -1178,6 +1576,7 @@
       document.getElementById('evEta').value = toLocalDatetimeValue(
         state.globalAlert?.etaAt > Date.now() ? state.globalAlert.etaAt : (Date.now() + 4 * 3600e3)
       );
+      document.getElementById('evLeadMins').value = String(state.globalAlert?.leadMinutes ?? 30);
 
       const buildChecks = (prefix) => state.platforms.map(p => `
         <label class="check-item">
@@ -1213,8 +1612,20 @@
       const targets = Array.from(document.querySelectorAll('input[name="fc_target"]:checked')).map(i => i.value);
       if (targets.length === 0) { showToast('请至少选择一个平台'); return; }
 
-      state.globalAlert = { active: true, title, etaAt, targets, notified: etaAt <= Date.now() };
-      addEventLog(`开启预告「${title}」（预计 ${formatSemanticTime(etaAt, Date.now())}）`);
+      const leadMinutes = Math.max(0, Math.round(Number(document.getElementById('evLeadMins').value) || 0));
+      const now = Date.now();
+      const rem = etaAt - now;
+      state.globalAlert = {
+        active: true,
+        title,
+        etaAt,
+        createdAt: now,
+        targets,
+        leadMinutes,
+        preNotified: leadMinutes === 0 || (rem > 0 && rem <= leadMinutes * 60000),
+        notified: etaAt <= now
+      };
+      addEventLog(`开启预告「${title}」（预计 ${formatSemanticTime(etaAt, now)}${leadMinutes > 0 ? `，提前 ${formatLeadMinutes(leadMinutes)} 提醒` : ''}）`);
       saveState();
       closeModal('eventModal');
       showToast('已开启冲刺倒计时横幅');
@@ -1238,11 +1649,11 @@
         names.push(p.name);
         const isPremiumBiz = p.id === 'chatgpt_business' && p.tier === 'premium';
         if (mode === 'ready') {
-          if (!isPremiumBiz) { p.h5.resetAt = now; p.h5.notifiedAt = now; }
-          p.wk.resetAt = now; p.wk.notifiedAt = now;
+          if (!isPremiumBiz) { resetCycleTracking(p.h5); p.h5.resetAt = now; p.h5.notifiedAt = now; }
+          resetCycleTracking(p.wk); p.wk.resetAt = now; p.wk.notifiedAt = now;
         } else {
-          if (!isPremiumBiz) { p.h5.resetAt = now + H5_MS; p.h5.notifiedAt = 0; }
-          p.wk.resetAt = now + WK_MS; p.wk.notifiedAt = 0;
+          if (!isPremiumBiz) { resetCycleTracking(p.h5); p.h5.resetAt = now + H5_MS; }
+          resetCycleTracking(p.wk); p.wk.resetAt = now + WK_MS;
         }
       });
 
@@ -1289,7 +1700,7 @@
               <span class="coupon-title">${escHtml(b.note)}</span>
               <span class="coupon-sub tabular">
                 ${expired ? '已过期' : `${formatShortDuration(rem)}（${formatSemanticTime(b.expiresAt, now)} 失效）`}
-                ${urgent ? ' · 放宽至不满100%可兑' : ''}
+                ${urgent ? ' · 通常已放宽至不满100%可兑' : ''}
               </span>
             </div>
             <div class="coupon-btns">
@@ -1332,8 +1743,8 @@
       p.banked.splice(idx, 1);
       const now = Date.now();
       const isPremiumBiz = p.id === 'chatgpt_business' && p.tier === 'premium';
-      if (!isPremiumBiz) { p.h5.resetAt = now; p.h5.notifiedAt = now; }
-      p.wk.resetAt = now; p.wk.notifiedAt = now;
+      if (!isPremiumBiz) { resetCycleTracking(p.h5); p.h5.resetAt = now; p.h5.notifiedAt = now; }
+      resetCycleTracking(p.wk); p.wk.resetAt = now; p.wk.notifiedAt = now;
 
       addEventLog(`核销 ${p.name} 重置券「${coupon.note}」（${isPremiumBiz ? '已重置周周期' : '已重置 5h + 周周期'}）`);
       saveState();
@@ -1350,7 +1761,7 @@
       showToast('已移除该重置券');
     }
 
-    // ===== 校准弹窗 =====
+    // ===== 校准弹窗与逐周期提前提醒配置 =====
     function openCal(pid, period) {
       const p = getPlatform(pid);
       if (!p) return;
@@ -1369,21 +1780,116 @@
       document.getElementById('calReset').value = toLocalDatetimeValue(cycle.resetAt);
       syncFromDatetime();
 
-      const quickRow = document.getElementById('calQuickRow');
-      quickRow.innerHTML = isH5 ? `
-        <button class="chip-btn" onclick="setCalFromNow(5 * 3600e3)">从现在 +5 小时</button>
-        <button class="chip-btn" onclick="shiftCal(3600e3)">+1 小时</button>
-        <button class="chip-btn" onclick="shiftCal(-3600e3)">-1 小时</button>
-        <button class="chip-btn" onclick="shiftCal(-1800e3)">-30 分钟</button>
-        <button class="chip-btn" onclick="setCalFromNow(0)">标为已就绪</button>
+      document.getElementById('calQuickRow').innerHTML = isH5 ? `
+        <button class="chip-btn" type="button" onclick="setCalFromNow(5 * 3600e3)">+5 小时</button>
+        <button class="chip-btn" type="button" onclick="setCalFromNow(31 * 60e3)">测试：31分后</button>
+        <button class="chip-btn" type="button" onclick="shiftCal(3600e3)">+1 小时</button>
+        <button class="chip-btn" type="button" onclick="shiftCal(-1800e3)">-30 分</button>
+        <button class="chip-btn" type="button" onclick="setCalFromNow(0)">标为已就绪</button>
       ` : `
-        <button class="chip-btn" onclick="setCalFromNow(7 * 86400e3)">从现在 +7 天</button>
-        <button class="chip-btn" onclick="shiftCal(86400e3)">+1 天</button>
-        <button class="chip-btn" onclick="shiftCal(-86400e3)">-1 天</button>
-        <button class="chip-btn" onclick="setCalFromNow(0)">标为已就绪</button>
+        <button class="chip-btn" type="button" onclick="setCalFromNow(7 * 86400e3)">+7 天</button>
+        <button class="chip-btn" type="button" onclick="shiftCal(86400e3)">+1 天</button>
+        <button class="chip-btn" type="button" onclick="shiftCal(-86400e3)">-1 天</button>
+        <button class="chip-btn" type="button" onclick="setCalFromNow(0)">标为已就绪</button>
       `;
 
+      // 初始化提前提醒表单
+      const rem = cycle.remind || (isH5 ? DEFAULT_REM_H5 : DEFAULT_REM_WK);
+      document.getElementById('calRemEnabled').checked = Boolean(rem.enabled);
+      if (rem.leadMinutes >= 120 && rem.leadMinutes % 60 === 0) {
+        document.getElementById('calRemTimeVal').value = rem.leadMinutes / 60;
+        document.getElementById('calRemTimeUnit').value = 'hour';
+      } else {
+        document.getElementById('calRemTimeVal').value = rem.leadMinutes;
+        document.getElementById('calRemTimeUnit').value = 'min';
+      }
+      document.getElementById('calRemPctVal').value = rem.leadPct;
+
+      document.getElementById('calRemTimeChips').innerHTML = isH5 ? `
+        <button class="chip-btn" type="button" onclick="setCalRemTimeChip(15,'min')">15 分</button>
+        <button class="chip-btn" type="button" onclick="setCalRemTimeChip(30,'min')">30 分</button>
+        <button class="chip-btn" type="button" onclick="setCalRemTimeChip(1,'hour')">1 小时</button>
+        <button class="chip-btn" type="button" onclick="setCalRemTimeChip(2,'hour')">2 小时</button>
+      ` : `
+        <button class="chip-btn" type="button" onclick="setCalRemTimeChip(30,'min')">30 分</button>
+        <button class="chip-btn" type="button" onclick="setCalRemTimeChip(2,'hour')">2 小时</button>
+        <button class="chip-btn" type="button" onclick="setCalRemTimeChip(12,'hour')">12 小时</button>
+        <button class="chip-btn" type="button" onclick="setCalRemTimeChip(24,'hour')">24 小时</button>
+      `;
+      document.getElementById('calRemPctChips').innerHTML = `
+        <button class="chip-btn" type="button" onclick="setCalRemPctChip(5)">5%</button>
+        <button class="chip-btn" type="button" onclick="setCalRemPctChip(10)">10%</button>
+        <button class="chip-btn" type="button" onclick="setCalRemPctChip(15)">15%</button>
+        <button class="chip-btn" type="button" onclick="setCalRemPctChip(20)">20%</button>
+      `;
+
+      setCalRemMode(rem.mode || 'time');
+      toggleCalRemBody();
       openModal('calModal');
+    }
+
+    function toggleCalRemBody() {
+      const on = document.getElementById('calRemEnabled').checked;
+      document.getElementById('calRemBody').style.display = on ? 'flex' : 'none';
+      if (on) updateCalRemPreview();
+    }
+
+    function setCalRemMode(mode) {
+      calRemModeDraft = mode;
+      document.getElementById('remModeTime').classList.toggle('active', mode === 'time');
+      document.getElementById('remModePct').classList.toggle('active', mode === 'pct');
+      document.getElementById('remModeBoth').classList.toggle('active', mode === 'both');
+      document.getElementById('calRemTimeRow').style.display = (mode === 'time' || mode === 'both') ? 'flex' : 'none';
+      document.getElementById('calRemPctRow').style.display = (mode === 'pct' || mode === 'both') ? 'flex' : 'none';
+      updateCalRemPreview();
+    }
+
+    function setCalRemTimeChip(val, unit) {
+      document.getElementById('calRemTimeVal').value = val;
+      document.getElementById('calRemTimeUnit').value = unit;
+      updateCalRemPreview();
+    }
+
+    function setCalRemPctChip(val) {
+      document.getElementById('calRemPctVal').value = val;
+      updateCalRemPreview();
+    }
+
+    function readCalRemindDraft() {
+      if (!calTarget) return null;
+      const totalMs = calTarget.period === 'h5' ? H5_MS : WK_MS;
+      const rawVal = Number(document.getElementById('calRemTimeVal').value) || 30;
+      const unit = document.getElementById('calRemTimeUnit').value;
+      const leadMinutes = unit === 'hour' ? rawVal * 60 : rawVal;
+      const leadPct = Number(document.getElementById('calRemPctVal').value) || 10;
+      return normalizeRemind({
+        enabled: document.getElementById('calRemEnabled').checked,
+        mode: calRemModeDraft,
+        leadMinutes,
+        leadPct
+      }, calTarget.period === 'h5' ? DEFAULT_REM_H5 : DEFAULT_REM_WK, totalMs);
+    }
+
+    function updateCalRemPreview() {
+      if (!calTarget) return;
+      const totalMs = calTarget.period === 'h5' ? H5_MS : WK_MS;
+      const totalMins = totalMs / 60000;
+      const rem = readCalRemindDraft();
+      const el = document.getElementById('calRemPreview');
+      if (!rem || !rem.enabled) { el.textContent = ''; return; }
+
+      const eqPct = +((rem.leadMinutes / totalMins) * 100).toFixed(1);
+      const eqMins = Math.round(totalMins * (rem.leadPct / 100));
+      if (rem.mode === 'time') {
+        el.textContent = `将在重置前 ${formatLeadMinutes(rem.leadMinutes)}（≈ 剩余 ${eqPct}%）提醒一次。`;
+      } else if (rem.mode === 'pct') {
+        el.textContent = `将在剩余 ${rem.leadPct}%（≈ 提前 ${formatLeadMinutes(eqMins)}）提醒一次。`;
+      } else {
+        const merged = Math.abs(rem.leadMinutes - eqMins) <= 1;
+        el.textContent = merged
+          ? `两个节点重合（约 ${formatLeadMinutes(rem.leadMinutes)}），已自动合并为单次提醒。`
+          : `分阶段双提醒：先在剩余 ${rem.leadPct}%（≈ ${formatLeadMinutes(eqMins)}），再在提前 ${formatLeadMinutes(rem.leadMinutes)} 分别提醒。`;
+      }
     }
 
     function syncFromDatetime() {
@@ -1430,27 +1936,106 @@
       if (!Number.isFinite(ts)) { showToast('时间格式无效'); return; }
 
       const p = getPlatform(calTarget.pid);
+      const totalMs = calTarget.period === 'h5' ? H5_MS : WK_MS;
       const cycle = p[calTarget.period];
+      const now = Date.now();
+
       cycle.resetAt = ts;
       cycle.autoRoll = document.getElementById('calAutoRoll').checked;
-      cycle.notifiedAt = ts <= Date.now() ? ts : 0;
+      cycle.remind = readCalRemindDraft();
+      resetCycleTracking(cycle);
+      if (ts <= now) {
+        cycle.notifiedAt = ts;
+      } else {
+        // 若手动保存时已处于某个提醒窗口内，标记已过节点避免刚点保存就弹窗惊扰，但保留琥珀高亮与顶部横幅
+        const remInfo = getReminderInfo(cycle.remind, totalMs);
+        const rem = ts - now;
+        remInfo.triggers.forEach(t => {
+          if (rem <= t.ms) markTriggerNotified(cycle, t.kind);
+        });
+      }
 
       saveState();
       closeModal('calModal');
-      showToast('重置时间已更新');
+      showToast('重置时间与提醒设置已保存');
     }
 
-    // ===== 设置、记录与备份 =====
+    // ===== 设置、默认提醒模板、记录与备份 =====
+    function populateTplRow(prefix, rem) {
+      document.getElementById(`${prefix}Mode`).value = rem.enabled ? rem.mode : 'off';
+      if (rem.leadMinutes >= 120 && rem.leadMinutes % 60 === 0) {
+        document.getElementById(`${prefix}Val`).value = rem.leadMinutes / 60;
+        document.getElementById(`${prefix}Unit`).value = 'hour';
+      } else {
+        document.getElementById(`${prefix}Val`).value = rem.leadMinutes;
+        document.getElementById(`${prefix}Unit`).value = 'min';
+      }
+      document.getElementById(`${prefix}Pct`).value = rem.leadPct;
+    }
+
+    function readTplRow(prefix, fallback, totalMs) {
+      const modeVal = document.getElementById(`${prefix}Mode`).value;
+      const rawT = Number(document.getElementById(`${prefix}Val`).value) || 30;
+      const unit = document.getElementById(`${prefix}Unit`).value;
+      const pct = Number(document.getElementById(`${prefix}Pct`).value) || 10;
+      return normalizeRemind({
+        enabled: modeVal !== 'off',
+        mode: modeVal === 'off' ? 'time' : modeVal,
+        leadMinutes: unit === 'hour' ? rawT * 60 : rawT,
+        leadPct: pct
+      }, fallback, totalMs);
+    }
+
+    function applyDefaultRemindersToAll() {
+      const h5Rem = readTplRow('defH5', DEFAULT_REM_H5, H5_MS);
+      const wkRem = readTplRow('defWk', DEFAULT_REM_WK, WK_MS);
+      state.defaultReminders.h5 = { ...h5Rem };
+      state.defaultReminders.wk = { ...wkRem };
+
+      const now = Date.now();
+      state.platforms.forEach(p => {
+        [['h5', H5_MS, h5Rem], ['wk', WK_MS, wkRem]].forEach(([period, totalMs, tpl]) => {
+          const cycle = p[period];
+          cycle.remind = { ...tpl };
+          cycle.preNotifiedTimeAt = 0;
+          cycle.preNotifiedPctAt = 0;
+          cycle.soonDismissedKey = '';
+          const rem = cycle.resetAt - now;
+          if (rem > 0) {
+            getReminderInfo(cycle.remind, totalMs).triggers.forEach(t => {
+              if (rem <= t.ms) markTriggerNotified(cycle, t.kind);
+            });
+          }
+        });
+      });
+
+      addEventLog(`批量更新提前提醒模板：5h(${getReminderInfo(h5Rem, H5_MS).badge}) / 周(${getReminderInfo(wkRem, WK_MS).badge})`);
+      saveState();
+      showToast('已应用提前提醒模板到全部平台');
+    }
+
+    function previewReminder() {
+      playChime('pre', true);
+      const msg = '【预览】ChatGPT Plus · 5 小时周期将在 30 分钟后重置（剩余 10%）';
+      showToast(msg, 3400);
+      if (state.notifyDesktop && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        sendDesktopNotice('⏰ 提前提醒预览', msg.replace('【预览】', ''));
+      }
+    }
+
     function openSettings() {
       document.getElementById('optNotify').checked = state.notifyDesktop;
       document.getElementById('optSound').checked = state.notifySound;
+      populateTplRow('defH5', state.defaultReminders.h5);
+      populateTplRow('defWk', state.defaultReminders.wk);
+
       const statusEl = document.getElementById('notifyStatusText');
       if (typeof Notification === 'undefined') {
-        statusEl.textContent = '当前浏览器不支持系统通知';
+        statusEl.textContent = '当前浏览器不支持系统通知（仍保留站内横幅与高亮）';
       } else if (Notification.permission === 'denied') {
-        statusEl.textContent = '通知权限已被浏览器拦截，请在地址栏授权';
+        statusEl.textContent = '通知权限已被拦截，请在地址栏授权（站内提醒正常）';
       } else {
-        statusEl.textContent = '重置完成或预告到点时发送系统通知';
+        statusEl.textContent = '提前提醒、重置完成或预告到点时发送系统通知';
       }
 
       const logEl = document.getElementById('eventLogList');
@@ -1461,7 +2046,7 @@
               <span>${escHtml(l.text)}</span>
             </div>
           `).join('')
-        : '<div class="log-item" style="color:var(--dim)">暂无事件记录</div>';
+        : '<div class="log-item" style="color:var(--dim)">暂无记录</div>';
 
       document.getElementById('backupArea').value = JSON.stringify(state, null, 2);
       openModal('settingsModal');
@@ -1479,19 +2064,19 @@
       if (perm === 'granted') {
         state.notifyDesktop = true;
         saveState(false);
-        showToast('已开启桌面到期通知');
+        showToast('已开启桌面系统通知');
       } else {
         document.getElementById('optNotify').checked = false;
         state.notifyDesktop = false;
         saveState(false);
-        showToast('未获得通知权限');
+        showToast('未获得通知权限，已保留站内提醒');
       }
     }
 
     function toggleSound(enabled) {
       state.notifySound = enabled;
       saveState(false);
-      if (enabled) playChime();
+      if (enabled) playChime('pre', true);
     }
 
     function copyBackup() {
@@ -1517,7 +2102,7 @@
       const a = document.createElement('a');
       const d = new Date();
       a.href = url;
-      a.download = `ai-quota-v6-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
+      a.download = `ai-quota-v6.1-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('已导出备份文件');
@@ -1551,7 +2136,7 @@
     }
 
     function resetAllDefaults() {
-      if (!confirm('确定要恢复所有平台、预告与重置券为初始状态吗？')) return;
+      if (!confirm('确定要恢复所有平台、预告、提醒与重置券为初始状态吗？')) return;
       state = createDefaultState();
       saveState();
       closeModal('settingsModal');
@@ -1596,20 +2181,32 @@
       let needFullRender = false;
       let stateMutated = false;
 
-      // 突发重置预告倒计时检查
+      // 突发重置预告倒计时与提前提醒
       if (state.globalAlert && state.globalAlert.active) {
-        const rem = state.globalAlert.etaAt - now;
+        const ga = state.globalAlert;
+        const rem = ga.etaAt - now;
         const banner = document.getElementById('eventBanner');
         const wasArrived = banner && banner.classList.contains('arrived');
         if (rem <= 0) {
-          if (!state.globalAlert.notified) {
-            state.globalAlert.notified = true;
+          if (!ga.notified) {
+            ga.notified = true;
             stateMutated = true;
-            sendDesktopNotice(`${state.globalAlert.title} 已到点`, '请前往官网 Settings → Usage 核实到账后同步面板');
-            playChime();
+            addEventLog(`预告到点：「${ga.title}」，请核实官网 Usage`);
+            sendDesktopNotice(`${ga.title} 已到点`, '请前往官网 Settings → Usage 核实到账后同步面板');
+            playChime('reset');
+            showToast(`⚡ ${ga.title} 已进入预计生效窗口`, 3600);
           }
           if (!wasArrived) needFullRender = true;
         } else {
+          if (ga.leadMinutes > 0 && !ga.preNotified && rem <= ga.leadMinutes * 60000) {
+            ga.preNotified = true;
+            stateMutated = true;
+            const msg = `将在约 ${formatCountdown(rem)} 后进入预计生效窗口，注意提前消耗余量`;
+            addEventLog(`预告提前提醒：「${ga.title}」（提前 ${formatLeadMinutes(ga.leadMinutes)}）`);
+            sendDesktopNotice(`⏰ ${ga.title} 即将生效`, msg);
+            playChime('pre');
+            showToast(`⏰ ${ga.title}：${msg}`, 3600);
+          }
           const cdEl = document.getElementById('eventBannerCd');
           if (cdEl) cdEl.textContent = '距预计生效 ' + formatCountdown(rem);
         }
@@ -1617,7 +2214,19 @@
 
       state.platforms.forEach(p => {
         const isPremiumBiz = p.id === 'chatgpt_business' && p.tier === 'premium';
-        [['h5', H5_MS, isPremiumBiz], ['wk', WK_MS, false]].forEach(([period, totalMs, disabled]) => {
+
+        // 实时刷新重置券倒计时文字
+        if (p.supportsBanked) {
+          const activeCoupons = p.banked.filter(b => b.expiresAt > now);
+          const bkEl = document.getElementById(`bk_meta_${p.id}`);
+          if (bkEl && activeCoupons.length > 0) {
+            const rem = activeCoupons[0].expiresAt - now;
+            const isUrgent = rem <= URGENT_48H_MS;
+            bkEl.textContent = `${activeCoupons.length} 张可用 · ${isUrgent ? '48h内临期 (' + formatShortDuration(rem) + ')' : formatShortDuration(rem) + '过期'}`;
+          }
+        }
+
+        [['h5', H5_MS, '5 小时周期', isPremiumBiz], ['wk', WK_MS, '7 天周周期', false]].forEach(([period, totalMs, pLabel, disabled]) => {
           if (disabled) return;
           const cycle = p[period];
 
@@ -1625,24 +2234,44 @@
             if (cycle.autoRoll) {
               const missed = Math.floor((now - cycle.resetAt) / totalMs) + 1;
               cycle.resetAt += missed * totalMs;
-              cycle.notifiedAt = 0;
+              resetCycleTracking(cycle);
               stateMutated = true;
               needFullRender = true;
-              sendDesktopNotice(`${p.name} 周期已自动顺延`, `${period === 'h5' ? '5 小时' : '7 天'}新周期已启动`);
-              playChime();
+              addEventLog(`${p.name} · ${pLabel}已自动顺延新周期`);
+              sendDesktopNotice(`${p.name} 周期已自动顺延`, `${pLabel}新周期已启动`);
+              playChime('reset');
             } else if (cycle.notifiedAt !== cycle.resetAt) {
               cycle.notifiedAt = cycle.resetAt;
               stateMutated = true;
-              sendDesktopNotice(`${p.name} 额度已重置`, `${period === 'h5' ? '5 小时' : '7 天'}周期已就绪`);
-              playChime();
+              addEventLog(`${p.name} · ${pLabel}已重置就绪`);
+              sendDesktopNotice(`${p.name} 额度已重置`, `${pLabel}已就绪`);
+              playChime('reset');
+              showToast(`✅ ${p.name} · ${pLabel}已重置就绪`, 3200);
             }
           }
 
-          const c = calcCycle(cycle.resetAt, totalMs, now);
+          const c = calcCycle(cycle, totalMs, now);
+
+          // 提前提醒触发与去重（同周期多个节点同时已过时，仅弹出最紧的那一条）
+          if (!c.isReady && c.passedTriggers.length > 0) {
+            const unfired = c.passedTriggers.filter(t => !isTriggerNotified(cycle, t.kind));
+            if (unfired.length > 0) {
+              c.passedTriggers.forEach(t => markTriggerNotified(cycle, t.kind));
+              const tightest = unfired[unfired.length - 1];
+              const body = `剩 ${formatCountdown(c.remaining)}，已到「${tightest.desc}」提醒线`;
+              stateMutated = true;
+              needFullRender = true;
+              addEventLog(`提前提醒：${p.name} · ${pLabel}（${body}）`);
+              sendDesktopNotice(`⏰ ${p.name} · ${pLabel}即将重置`, body);
+              playChime('pre');
+              showToast(`⏰ ${p.name} · ${pLabel}即将重置（剩 ${formatCountdown(c.remaining)}）`, 3600);
+            }
+          }
+
           const boxEl = document.getElementById(`box_${p.id}_${period}`);
           if (!boxEl) return;
 
-          if (c.isReady !== boxEl.classList.contains('ready')) {
+          if (c.isReady !== boxEl.classList.contains('ready') || c.isSoon !== boxEl.classList.contains('soon')) {
             needFullRender = true;
             return;
           }
@@ -1655,8 +2284,10 @@
           const barEl = document.getElementById(`bar_${p.id}_${period}`);
           const stop1 = document.getElementById(`stop1_${p.id}_${period}`);
           const stop2 = document.getElementById(`stop2_${p.id}_${period}`);
+          const sbCdEl = document.getElementById(`sb_cd_${p.id}_${period}`);
 
           if (cdEl) cdEl.textContent = formatCountdown(c.remaining);
+          if (sbCdEl) sbCdEl.textContent = formatCountdown(c.remaining);
           if (atEl) atEl.textContent = `${formatSemanticTime(cycle.resetAt, now)} 重置`;
           if (pctEl) { pctEl.textContent = `${c.pct}%`; pctEl.style.color = c.pal.text; }
           if (subEl) subEl.textContent = c.subLabel;
