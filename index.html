@@ -94,6 +94,16 @@
       color: #fcd34d;
     }
     .pill.event-btn:hover { background: rgba(245, 158, 11, 0.22); }
+    .pill.sched-on {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.34);
+      color: #6ee7b7;
+    }
+    .pill.sched-sleep {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: rgba(99, 102, 241, 0.42);
+      color: #c7d2fe;
+    }
 
     /* Banners */
     #eventBanner, #soonBanner {
@@ -209,6 +219,11 @@
       background: radial-gradient(circle at 50% 25%, rgba(16, 185, 129, 0.11), var(--surface-2) 70%);
       animation: none;
     }
+    .cycle-box.sleep-paused {
+      border-color: rgba(99, 102, 241, 0.48);
+      background: radial-gradient(circle at 50% 25%, rgba(99, 102, 241, 0.13), var(--surface-2) 72%);
+      animation: none;
+    }
     .cycle-box.disabled { opacity: 0.46; cursor: default; animation: none; }
     .cycle-box.disabled:hover { background: var(--surface-2); border-color: var(--border); }
     .cycle-box.disabled:active { transform: none; }
@@ -221,13 +236,17 @@
       display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px;
       min-height: 16px;
     }
-    .auto-chip, .rem-chip {
+    .auto-chip, .rem-chip, .sleep-chip {
       font-size: 9.5px; line-height: 1.2; padding: 1.5px 5px; border-radius: 4px;
       white-space: nowrap;
     }
     .auto-chip {
       background: rgba(6, 182, 212, 0.14); color: #67e8f9;
       border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+    .sleep-chip {
+      background: rgba(99, 102, 241, 0.18); color: #c7d2fe;
+      border: 1px solid rgba(99, 102, 241, 0.42);
     }
     .rem-chip {
       background: rgba(255, 255, 255, 0.045); color: var(--muted);
@@ -253,6 +272,7 @@
     }
     .cycle-box.soon .ring-fg { filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.55)); }
     .cycle-box.ready .ring-fg { filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.55)); }
+    .cycle-box.sleep-paused .ring-fg { filter: drop-shadow(0 0 6px rgba(99, 102, 241, 0.55)); }
     .ring-center {
       position: absolute; inset: 0;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -261,10 +281,12 @@
     .ring-pct { font-size: 19px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
     .ring-sub { font-size: 10px; color: var(--dim); margin-top: 3px; }
     .cycle-box.soon .ring-sub { color: #fcd34d; }
+    .cycle-box.sleep-paused .ring-sub { color: #c7d2fe; }
 
-    /* Countdown & Linear Progress Bar with Reminder Marker */
+    /* Countdown & Linear Progress Bar */
     .cd-text { font-size: 13px; font-weight: 650; color: var(--text); text-align: center; letter-spacing: -0.01em; }
     .cycle-box.soon .cd-text { color: #fde68a; }
+    .cycle-box.sleep-paused .cd-text { color: #c7d2fe; }
     .reset-at { font-size: 11px; color: var(--dim); text-align: center; margin-top: -5px; white-space: nowrap; }
     .bar-wrap { width: 100%; position: relative; padding: 2px 0; }
     .bar-track {
@@ -285,6 +307,10 @@
       font-size: 11px; font-weight: 600; cursor: pointer;
     }
     .restart-btn:hover { background: rgba(16, 185, 129, 0.26); }
+    .cycle-box.sleep-paused .restart-btn {
+      background: rgba(99, 102, 241, 0.16); color: #c7d2fe;
+      border-color: rgba(99, 102, 241, 0.42);
+    }
 
     /* Banked Reset Strip on Card */
     .banked-bar {
@@ -315,7 +341,7 @@
     }
     .overlay.open { display: flex; }
     .modal {
-      width: 100%; max-width: 470px; max-height: 90vh; overflow-y: auto;
+      width: 100%; max-width: 490px; max-height: 90vh; overflow-y: auto;
       background: #141419; border: 1px solid var(--border-strong);
       border-radius: 18px; padding: 20px;
       display: flex; flex-direction: column; gap: 14px;
@@ -353,11 +379,21 @@
       color: #fde68a;
     }
 
-    .remind-card {
+    .panel-box {
       padding: 12px; border-radius: 12px;
-      background: rgba(245, 158, 11, 0.05); border: 1px solid rgba(245, 158, 11, 0.22);
+      background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border);
       display: flex; flex-direction: column; gap: 10px;
     }
+    .panel-box.amber {
+      background: rgba(245, 158, 11, 0.05); border-color: rgba(245, 158, 11, 0.22);
+    }
+    .panel-box.indigo {
+      background: rgba(99, 102, 241, 0.06); border-color: rgba(99, 102, 241, 0.26);
+    }
+    .panel-box.cyan {
+      background: rgba(6, 182, 212, 0.05); border-color: rgba(6, 182, 212, 0.24);
+    }
+
     .remind-inline { display: flex; align-items: center; gap: 8px; }
     .remind-inline .input { flex: 1; }
     .remind-inline select.input { width: 92px; flex: none; cursor: pointer; }
@@ -458,6 +494,10 @@
       background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.45);
       color: #fcd34d; font-weight: 600;
     }
+    .btn.cyan {
+      background: rgba(6, 182, 212, 0.15); border-color: rgba(6, 182, 212, 0.42);
+      color: #67e8f9; font-weight: 600;
+    }
     .btn.danger {
       background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.35);
       color: #fca5a5;
@@ -495,19 +535,18 @@
       <div class="brand">
         <span class="live-dot"></span>
         <h1>AI 额度重置监控</h1>
-        <span class="ver-tag">v6.1</span>
+        <span class="ver-tag">v7.0</span>
       </div>
       <div class="header-actions">
+        <button class="pill sched-on tabular" id="rollStatusBtn" onclick="openSettings()">☀️ 顺延运行中</button>
+        <button class="pill" onclick="exportAllIcs()">📅 导出后台提醒</button>
         <button class="pill event-btn" onclick="openEventModal('forecast')">⚡ 突发重置</button>
         <button class="pill" id="viewModeBtn" onclick="toggleViewMode()">视角：已推进 %</button>
-        <button class="pill" onclick="openSettings()">设置与提醒</button>
+        <button class="pill" onclick="openSettings()">设置与推送</button>
       </div>
     </header>
 
-    <!-- 突发重置预告 / 冲刺横幅 -->
     <section id="eventBanner" aria-live="polite"></section>
-
-    <!-- 周期即将重置站内提前提醒横幅 -->
     <section id="soonBanner" aria-live="polite"></section>
 
     <section class="overview" aria-label="全局状态摘要">
@@ -532,7 +571,7 @@
     <main class="grid" id="cardsGrid"></main>
   </div>
 
-  <!-- 校准重置时间 + 提前提醒设置弹窗 -->
+  <!-- 校准重置时间 + 顺延策略 + 提前提醒弹窗 -->
   <div class="overlay" id="calModal" onclick="if(event.target===this) closeModal('calModal')">
     <div class="modal">
       <div class="modal-head">
@@ -568,8 +607,21 @@
         <div class="quick-row" id="calQuickRow"></div>
       </div>
 
+      <!-- 顺延策略 -->
+      <div class="panel-box indigo">
+        <div class="field" style="gap:5px;">
+          <label style="color:#c7d2fe;">🔄 到期顺延策略</label>
+          <select id="calRollMode" class="input">
+            <option value="smart">智能时段顺延（默认 07:30–01:00）</option>
+            <option value="always">全天 24 小时自动顺延</option>
+            <option value="off">关闭顺延（回满后手动开启）</option>
+          </select>
+        </div>
+        <span id="calScheduleHint" style="font-size:11px;color:var(--muted);"></span>
+      </div>
+
       <!-- 提前提醒配置块 -->
-      <div class="remind-card">
+      <div class="panel-box amber">
         <label class="switch-row" style="padding:0;background:transparent;border:none;">
           <div class="switch-info">
             <span class="switch-title">⏰ 该周期提前提醒</span>
@@ -610,17 +662,9 @@
         </div>
       </div>
 
-      <label class="switch-row">
-        <div class="switch-info">
-          <span class="switch-title">到期自动顺延下一周期</span>
-          <span class="switch-desc">适合固定每周刷新的额度；滚动周期建议关闭</span>
-        </div>
-        <input type="checkbox" id="calAutoRoll" />
-      </label>
-
       <div class="btn-row">
-        <button class="btn" onclick="closeModal('calModal')">取消</button>
-        <button class="btn primary" onclick="saveCalibration()">保存生效</button>
+        <button class="btn cyan" type="button" onclick="exportCurrentCalIcs()">📅 导出此项日历提醒</button>
+        <button class="btn primary" type="button" onclick="saveCalibration()">保存生效</button>
       </div>
     </div>
   </div>
@@ -703,7 +747,7 @@
     </div>
   </div>
 
-  <!-- 保存型重置券（Banked Reset）管理弹窗 -->
+  <!-- 保存型重置券管理弹窗 -->
   <div class="overlay" id="bankedModal" onclick="if(event.target===this) closeModal('bankedModal')">
     <div class="modal">
       <div class="modal-head">
@@ -734,17 +778,82 @@
     </div>
   </div>
 
-  <!-- 设置、默认提醒模板、记录与备份弹窗 -->
+  <!-- 设置、作息顺延、后台云推送与备份弹窗 -->
   <div class="overlay" id="settingsModal" onclick="if(event.target===this) closeModal('settingsModal')">
     <div class="modal">
       <div class="modal-head">
-        <h2>设置、提前提醒与数据备份</h2>
+        <h2>设置、智能顺延与后台推送</h2>
         <button class="close-btn" onclick="closeModal('settingsModal')" aria-label="关闭">&times;</button>
       </div>
 
+      <!-- 智能作息自动顺延 -->
+      <div class="panel-box indigo">
+        <label class="switch-row" style="padding:0;background:transparent;border:none;">
+          <div class="switch-info">
+            <span class="switch-title">🌙 智能时段自动顺延（防夜间空转）</span>
+            <span class="switch-desc">休眠期内回满暂停，早间到点自动开启；未回满则等回满再顺延</span>
+          </div>
+          <input type="checkbox" id="schedEnabled" onchange="saveScheduleSettings()" />
+        </label>
+        <div class="time-inputs cols-2">
+          <div class="field" style="gap:4px;">
+            <label>早上开启顺延</label>
+            <input type="time" id="schedStart" class="input tabular" onchange="saveScheduleSettings()" />
+          </div>
+          <div class="field" style="gap:4px;">
+            <label>晚上关闭顺延</label>
+            <input type="time" id="schedEnd" class="input tabular" onchange="saveScheduleSettings()" />
+          </div>
+        </div>
+        <div class="quick-row">
+          <button class="chip-btn" type="button" onclick="applyRollModeToAll('smart')">全部设为智能时段顺延</button>
+          <button class="chip-btn" type="button" onclick="applyRollModeToAll('off')">全部关闭顺延</button>
+        </div>
+      </div>
+
+      <!-- 后台推送（ntfy + ICS） -->
+      <div class="panel-box cyan">
+        <label class="switch-row" style="padding:0;background:transparent;border:none;">
+          <div class="switch-info">
+            <span class="switch-title">☁️ 后台锁屏推送（ntfy.sh 定时云推送）</span>
+            <span class="switch-desc">关网页/锁屏也能直达 iPhone 与电脑（免费服务支持 72 小时内定时）</span>
+          </div>
+          <input type="checkbox" id="ntfyEnabled" onchange="saveNtfySettings()" />
+        </label>
+
+        <div class="field" style="gap:5px;">
+          <label>私密频道名（在手机 ntfy App 中订阅同一名称）</label>
+          <div class="remind-inline">
+            <input type="text" id="ntfyTopic" class="input" placeholder="如 rj-quota-8x3k9m" onchange="saveNtfySettings()" />
+            <button class="btn sm" type="button" onclick="genRandomTopic()">随机生成</button>
+          </div>
+        </div>
+
+        <div class="field" style="gap:5px;">
+          <label>ntfy 服务器地址（默认官方免费服务即可）</label>
+          <input type="url" id="ntfyServer" class="input" placeholder="https://ntfy.sh" onchange="saveNtfySettings()" />
+        </div>
+
+        <label class="switch-row" style="padding:6px 10px;">
+          <div class="switch-info">
+            <span class="switch-title">校准 / 顺延后自动预约云推送</span>
+            <span class="switch-desc">自动预约 72h 内的提前提醒与到期重置推送</span>
+          </div>
+          <input type="checkbox" id="ntfyAuto" onchange="saveNtfySettings()" />
+        </label>
+
+        <div class="btn-row">
+          <button class="btn" type="button" onclick="testNtfyNow()">发送即时测试</button>
+          <button class="btn cyan" type="button" onclick="syncAllNtfy()">预约全部 72h 内推送</button>
+        </div>
+        <button class="btn primary" type="button" onclick="exportAllIcs()">📅 导出全部为系统日历提醒 (.ics · 无 72h 限制)</button>
+        <span id="ntfyHint" style="font-size:11px;color:var(--dim);"></span>
+      </div>
+
+      <!-- 前台浏览提醒 -->
       <label class="switch-row">
         <div class="switch-info">
-          <span class="switch-title">桌面系统通知</span>
+          <span class="switch-title">浏览器桌面通知（网页开启时）</span>
           <span class="switch-desc" id="notifyStatusText">提前提醒、重置完成或预告到点时发送通知</span>
         </div>
         <input type="checkbox" id="optNotify" onchange="toggleDesktopNotify(this.checked)" />
@@ -752,12 +861,13 @@
 
       <label class="switch-row">
         <div class="switch-info">
-          <span class="switch-title">轻提示音</span>
+          <span class="switch-title">轻提示音（夜间休眠时段自动静音）</span>
           <span class="switch-desc">提前提醒播放双脉冲轻音，到期播放清脆提示音</span>
         </div>
         <input type="checkbox" id="optSound" onchange="toggleSound(this.checked)" />
       </label>
 
+      <!-- 批量提醒模板 -->
       <div class="field" style="border-top: 1px solid var(--border); padding-top: 12px;">
         <label>批量设置提前提醒模板（一键覆盖所有平台）</label>
 
@@ -799,18 +909,17 @@
 
         <div class="btn-row">
           <button class="btn amber" onclick="applyDefaultRemindersToAll()">一键应用到全部</button>
-          <button class="btn" onclick="previewReminder()">预览提醒效果</button>
+          <button class="btn" onclick="previewReminder()">预览前台提醒</button>
         </div>
-        <span style="font-size:11px;color:var(--dim);">说明：纯前端网页通常仅在页面打开且浏览器保持运行时触发提醒；iPhone 锁屏/划掉后无法后台唤醒系统通知。</span>
       </div>
 
       <div class="field" style="border-top: 1px solid var(--border); padding-top: 12px;">
-        <label>最近提醒、突发重置与核销记录</label>
+        <label>最近顺延、提醒与核销记录</label>
         <div class="log-list" id="eventLogList"></div>
       </div>
 
       <div class="field" style="border-top: 1px solid var(--border); padding-top: 12px;">
-        <label>跨设备 JSON 备份（兼容 v4 / v5 / v6 / v6.1）</label>
+        <label>跨设备 JSON 备份（兼容 v4–v7）</label>
         <textarea id="backupArea" rows="4" placeholder="在此粘贴 JSON 内容恢复，或点击下方按钮复制/导出"></textarea>
         <div class="quick-row">
           <button class="chip-btn" onclick="copyBackup()">复制 JSON</button>
@@ -830,11 +939,12 @@
   <div id="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'ai_quota_reset_v6_1';
-    const LEGACY_KEYS = ['ai_quota_reset_v6', 'ai_quota_reset_v5', 'ai_quota_reset_v4'];
+    const STORAGE_KEY = 'ai_quota_reset_v7';
+    const LEGACY_KEYS = ['ai_quota_reset_v6_1', 'ai_quota_reset_v6', 'ai_quota_reset_v5', 'ai_quota_reset_v4'];
     const H5_MS = 5 * 3600 * 1000;
     const WK_MS = 7 * 86400 * 1000;
     const URGENT_48H_MS = 48 * 3600 * 1000;
+    const NTFY_MAX_DELAY_MS = 71 * 3600 * 1000; // 公共 ntfy.sh 定时推送上限约 72h，留 1h 安全余量
     const RING_R = 42;
     const RING_C = 2 * Math.PI * RING_R;
 
@@ -850,22 +960,34 @@
     function createCycle(resetAt, defaultRem) {
       return {
         resetAt,
-        autoRoll: false,
+        rollMode: 'smart', // 'smart' | 'always' | 'off'
         notifiedAt: 0,
         remind: { ...defaultRem },
         preNotifiedTimeAt: 0,
         preNotifiedPctAt: 0,
-        soonDismissedKey: ''
+        soonDismissedKey: '',
+        ntfyScheduledKey: ''
       };
     }
 
     function createDefaultState() {
       const now = Date.now();
       return {
-        version: 6.1,
+        version: 7,
         viewMode: 'elapsed',
         notifyDesktop: false,
         notifySound: false,
+        rolloverSchedule: {
+          enabled: true,
+          startTime: '07:30',
+          endTime: '01:00'
+        },
+        ntfy: {
+          enabled: false,
+          server: 'https://ntfy.sh',
+          topic: '',
+          autoPushOnSave: true
+        },
         defaultReminders: {
           h5: { ...DEFAULT_REM_H5 },
           wk: { ...DEFAULT_REM_WK }
@@ -908,6 +1030,14 @@
       };
     }
 
+    function sanitizeHHMM(str, fallback) {
+      const m = String(str || '').match(/^(\d{1,2}):(\d{2})$/);
+      if (!m) return fallback;
+      const h = Math.min(23, Math.max(0, parseInt(m[1], 10)));
+      const min = Math.min(59, Math.max(0, parseInt(m[2], 10)));
+      return `${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
+    }
+
     function normalizeRemind(r, fallback, totalMs) {
       const totalMins = totalMs / 60000;
       const out = { ...fallback };
@@ -930,6 +1060,23 @@
       if (raw.viewMode === 'remaining' || raw.viewMode === 'elapsed') base.viewMode = raw.viewMode;
       base.notifyDesktop = Boolean(raw.notifyDesktop);
       base.notifySound = Boolean(raw.notifySound);
+
+      if (raw.rolloverSchedule && typeof raw.rolloverSchedule === 'object') {
+        base.rolloverSchedule = {
+          enabled: raw.rolloverSchedule.enabled !== false,
+          startTime: sanitizeHHMM(raw.rolloverSchedule.startTime, '07:30'),
+          endTime: sanitizeHHMM(raw.rolloverSchedule.endTime, '01:00')
+        };
+      }
+
+      if (raw.ntfy && typeof raw.ntfy === 'object') {
+        base.ntfy = {
+          enabled: Boolean(raw.ntfy.enabled),
+          server: String(raw.ntfy.server || 'https://ntfy.sh').trim().replace(/\/+$/, '') || 'https://ntfy.sh',
+          topic: String(raw.ntfy.topic || '').trim().replace(/[^a-zA-Z0-9_-]/g, ''),
+          autoPushOnSave: raw.ntfy.autoPushOnSave !== false
+        };
+      }
 
       if (raw.defaultReminders && typeof raw.defaultReminders === 'object') {
         base.defaultReminders.h5 = normalizeRemind(raw.defaultReminders.h5, DEFAULT_REM_H5, H5_MS);
@@ -957,7 +1104,7 @@
       if (Array.isArray(raw.eventLogs)) {
         base.eventLogs = raw.eventLogs
           .filter(l => l && Number.isFinite(l.time) && typeof l.text === 'string')
-          .slice(0, 40);
+          .slice(0, 50);
       }
 
       const mapById = {};
@@ -977,14 +1124,21 @@
           const defRem = base.defaultReminders[period];
           if (src[period] && Number.isFinite(src[period].resetAt)) {
             p[period].resetAt = src[period].resetAt;
-            p[period].autoRoll = Boolean(src[period].autoRoll);
+            if (src[period].rollMode === 'smart' || src[period].rollMode === 'always' || src[period].rollMode === 'off') {
+              p[period].rollMode = src[period].rollMode;
+            } else {
+              // 从旧版本平滑升级：默认启用智能时段顺延
+              p[period].rollMode = 'smart';
+            }
             p[period].notifiedAt = Number(src[period].notifiedAt) || 0;
             p[period].remind = normalizeRemind(src[period].remind, defRem, totalMs);
             p[period].preNotifiedTimeAt = Number(src[period].preNotifiedTimeAt) || 0;
             p[period].preNotifiedPctAt = Number(src[period].preNotifiedPctAt) || 0;
             p[period].soonDismissedKey = typeof src[period].soonDismissedKey === 'string' ? src[period].soonDismissedKey : '';
+            p[period].ntfyScheduledKey = typeof src[period].ntfyScheduledKey === 'string' ? src[period].ntfyScheduledKey : '';
           } else if (Number.isFinite(src[v4Key])) {
             p[period].resetAt = src[v4Key];
+            p[period].rollMode = 'smart';
             p[period].remind = { ...defRem };
           }
         });
@@ -1023,6 +1177,7 @@
     let calTarget = null;
     let calRemModeDraft = 'time';
     let bankedTargetPid = null;
+    let lastActiveWindowFlag = null;
 
     function saveState(rerender = true) {
       try {
@@ -1035,14 +1190,14 @@
 
     function addEventLog(text) {
       state.eventLogs.unshift({ time: Date.now(), text });
-      if (state.eventLogs.length > 40) state.eventLogs.length = 40;
+      if (state.eventLogs.length > 50) state.eventLogs.length = 50;
     }
 
     function getPlatform(pid) {
       return state.platforms.find(p => p.id === pid);
     }
 
-    function showToast(msg, duration = 2600) {
+    function showToast(msg, duration = 2800) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
@@ -1050,6 +1205,414 @@
       el._t = setTimeout(() => el.classList.remove('show'), duration);
     }
 
+    // ===== 智能作息时段引擎（07:30 开启 / 01:00 关闭）=====
+    function parseHHMM(str, fallbackMins) {
+      const m = String(str || '').match(/^(\d{1,2}):(\d{2})$/);
+      if (!m) return fallbackMins;
+      return Math.min(23, Math.max(0, parseInt(m[1], 10))) * 60 + Math.min(59, Math.max(0, parseInt(m[2], 10)));
+    }
+
+    function isInActiveWindow(ts) {
+      const sched = state.rolloverSchedule;
+      if (!sched || !sched.enabled) return true;
+      const startMin = parseHHMM(sched.startTime, 450); // 07:30
+      const endMin = parseHHMM(sched.endTime, 60);      // 01:00
+      if (startMin === endMin) return true;
+      const d = new Date(ts);
+      const cur = d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60 + d.getMilliseconds() / 60000;
+      if (startMin > endMin) {
+        return cur >= startMin || cur < endMin;
+      }
+      return cur >= startMin && cur < endMin;
+    }
+
+    function getNextWakeTime(ts) {
+      const startMin = parseHHMM(state.rolloverSchedule?.startTime, 450);
+      const d = new Date(ts);
+      const wake = new Date(d.getFullYear(), d.getMonth(), d.getDate(), Math.floor(startMin / 60), startMin % 60, 0, 0);
+      if (wake.getTime() < ts) wake.setDate(wake.getDate() + 1);
+      return wake.getTime();
+    }
+
+    function resetCycleTracking(cycle) {
+      cycle.notifiedAt = 0;
+      cycle.preNotifiedTimeAt = 0;
+      cycle.preNotifiedPctAt = 0;
+      cycle.soonDismissedKey = '';
+      cycle.ntfyScheduledKey = '';
+    }
+
+    // 确定性时间线顺延：
+    // 1. 活跃时段内回满 -> 立即从回满时刻顺延 +totalMs
+    // 2. 休眠时段内回满 -> 暂停在满额态，直到早间 07:30 才从 07:30 起算 +totalMs
+    // 3. 07:30 时若尚未回满 -> 不提前顺延，继续等到回满时刻再顺延
+    function evaluateRollover(cycle, totalMs, now) {
+      const mode = cycle.rollMode || 'smart';
+      if (mode === 'off' || cycle.resetAt > now) {
+        return { rolled: false, rollCount: 0, sleepingPaused: false, wakeAt: null, wokeFromSleep: false };
+      }
+
+      if (mode === 'always' || !state.rolloverSchedule.enabled) {
+        const missed = Math.floor((now - cycle.resetAt) / totalMs) + 1;
+        cycle.resetAt += missed * totalMs;
+        resetCycleTracking(cycle);
+        return { rolled: true, rollCount: missed, sleepingPaused: false, wakeAt: null, wokeFromSleep: false };
+      }
+
+      let curReset = cycle.resetAt;
+      let rollCount = 0;
+      let sleepingPaused = false;
+      let wakeAt = null;
+      let wokeFromSleep = false;
+      let guard = 0;
+
+      if (now - curReset > 90 * 86400000) {
+        curReset = now - totalMs;
+      }
+
+      while (curReset <= now && guard++ < 600) {
+        if (isInActiveWindow(curReset)) {
+          curReset += totalMs;
+          rollCount++;
+        } else {
+          const nextWake = getNextWakeTime(curReset);
+          if (nextWake > now) {
+            sleepingPaused = true;
+            wakeAt = nextWake;
+            break;
+          } else {
+            curReset = nextWake + totalMs;
+            rollCount++;
+            wokeFromSleep = true;
+          }
+        }
+      }
+
+      if (rollCount > 0) {
+        cycle.resetAt = curReset;
+        resetCycleTracking(cycle);
+      }
+      return { rolled: rollCount > 0, rollCount, sleepingPaused, wakeAt, wokeFromSleep };
+    }
+
+    function runAllRollovers(now, silent = false) {
+      let mutated = false;
+      state.platforms.forEach(p => {
+        const isPremiumBiz = p.id === 'chatgpt_business' && p.tier === 'premium';
+        [['h5', H5_MS, '5 小时周期', isPremiumBiz], ['wk', WK_MS, '7 天周周期', false]].forEach(([period, totalMs, pLabel, disabled]) => {
+          if (disabled) return;
+          const cycle = p[period];
+          const res = evaluateRollover(cycle, totalMs, now);
+          if (res.rolled) {
+            mutated = true;
+            const reason = res.wokeFromSleep
+              ? `早间 ${state.rolloverSchedule.startTime} 唤醒自动顺延`
+              : '回满自动顺延';
+            addEventLog(`${p.name} · ${pLabel}${reason}（下次重置：${formatSemanticTime(cycle.resetAt, now)}）`);
+            if (!silent) {
+              sendDesktopNotice(`${p.name} 已自动顺延新周期`, `${pLabel}：${reason}，下次 ${formatSemanticTime(cycle.resetAt, now)}`);
+              playChime('reset');
+            }
+            if (state.ntfy.enabled && state.ntfy.autoPushOnSave) {
+              scheduleCycleNtfy(p, period, totalMs, pLabel, false);
+            }
+          }
+        });
+      });
+      if (mutated) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+      return mutated;
+    }
+
+    // ===== 后台提醒通道 1：.ics 原生系统日历导出 =====
+    function formatIcsUtc(ts) {
+      const d = new Date(ts);
+      const p2 = n => String(n).padStart(2, '0');
+      return `${d.getUTCFullYear()}${p2(d.getUTCMonth() + 1)}${p2(d.getUTCDate())}T${p2(d.getUTCHours())}${p2(d.getUTCMinutes())}${p2(d.getUTCSeconds())}Z`;
+    }
+
+    function escapeIcsText(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+    }
+
+    function buildIcsFile(events) {
+      const nowUtc = formatIcsUtc(Date.now());
+      const seq = Math.floor(Date.now() / 1000);
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//AI Quota Reset Monitor//v7.0//CN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH'
+      ];
+
+      events.forEach(ev => {
+        lines.push('BEGIN:VEVENT');
+        lines.push(`UID:${ev.uid}`);
+        lines.push(`DTSTAMP:${nowUtc}`);
+        lines.push(`SEQUENCE:${seq}`);
+        lines.push(`DTSTART:${formatIcsUtc(ev.startTs)}`);
+        lines.push(`DTEND:${formatIcsUtc(ev.startTs + 5 * 60000)}`);
+        lines.push(`SUMMARY:${escapeIcsText(ev.summary)}`);
+        lines.push(`DESCRIPTION:${escapeIcsText(ev.description)}`);
+
+        const alarmMins = Array.from(new Set(ev.alarmMinutes || [0])).sort((a, b) => b - a);
+        alarmMins.forEach(mins => {
+          lines.push('BEGIN:VALARM');
+          lines.push('ACTION:DISPLAY');
+          lines.push(`TRIGGER:-PT${Math.max(0, Math.round(mins))}M`);
+          lines.push(`DESCRIPTION:${escapeIcsText(mins > 0 ? `${ev.summary}（提前 ${formatLeadMinutes(mins)}）` : ev.summary)}`);
+          lines.push('END:VALARM');
+        });
+        lines.push('END:VEVENT');
+      });
+
+      lines.push('END:VCALENDAR');
+      return lines.join('\r\n') + '\r\n';
+    }
+
+    function triggerIcsDownload(filename, content) {
+      const blob = new Blob([content], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function buildCycleIcsEvent(p, period, totalMs, pLabel, now) {
+      const cycle = p[period];
+      const remInfo = getReminderInfo(cycle.remind, totalMs);
+      const alarmMins = [0];
+      if (remInfo.active) {
+        remInfo.triggers.forEach(t => {
+          const m = Math.max(1, Math.round(t.ms / 60000));
+          if (cycle.resetAt - t.ms > now) alarmMins.push(m);
+        });
+      }
+      if (cycle.resetAt <= now) return null;
+      return {
+        uid: `ai-quota-${p.id}-${period}@rj-monitor`,
+        startTs: cycle.resetAt,
+        summary: `AI 额度重置：${p.name} · ${pLabel}`,
+        description: `监控面板自动生成（${p.name} ${pLabel}）。提前提醒：${remInfo.active ? remInfo.badge : '仅到点'}。`,
+        alarmMinutes: alarmMins
+      };
+    }
+
+    function exportAllIcs() {
+      const now = Date.now();
+      const events = [];
+      state.platforms.forEach(p => {
+        const isPremiumBiz = p.id === 'chatgpt_business' && p.tier === 'premium';
+        [['h5', H5_MS, '5小时周期', isPremiumBiz], ['wk', WK_MS, '7天周周期', false]].forEach(([period, totalMs, pLabel, disabled]) => {
+          if (disabled) return;
+          const ev = buildCycleIcsEvent(p, period, totalMs, pLabel, now);
+          if (ev) events.push(ev);
+        });
+      });
+      if (state.globalAlert && state.globalAlert.active && state.globalAlert.etaAt > now) {
+        const al = [0];
+        if (state.globalAlert.leadMinutes > 0 && state.globalAlert.etaAt - state.globalAlert.leadMinutes * 60000 > now) {
+          al.push(state.globalAlert.leadMinutes);
+        }
+        events.push({
+          uid: 'ai-quota-global-alert@rj-monitor',
+          startTs: state.globalAlert.etaAt,
+          summary: `⚡ ${state.globalAlert.title}`,
+          description: '请前往电脑端 Settings → Usage 或 CLI (/usage) 核实到账后同步监控面板。',
+          alarmMinutes: al
+        });
+      }
+      if (events.length === 0) {
+        showToast('当前没有待倒计时的周期可导出');
+        return;
+      }
+      triggerIcsDownload('ai-quota-reminders.ics', buildIcsFile(events));
+      addEventLog(`导出系统日历后台提醒（共 ${events.length} 项）`);
+      saveState(false);
+      showToast(`已导出 ${events.length} 项系统日历提醒，打开即可添加到手机/电脑日历`, 3600);
+    }
+
+    function exportCurrentCalIcs() {
+      if (!calTarget) return;
+      saveCalibration(false);
+      const p = getPlatform(calTarget.pid);
+      const totalMs = calTarget.period === 'h5' ? H5_MS : WK_MS;
+      const pLabel = calTarget.period === 'h5' ? '5小时周期' : '7天周周期';
+      const ev = buildCycleIcsEvent(p, calTarget.period, totalMs, pLabel, Date.now());
+      if (!ev) {
+        showToast('当前时间已到期，无法导出未来日历提醒');
+        return;
+      }
+      triggerIcsDownload(`ai-quota-${p.id}-${calTarget.period}.ics`, buildIcsFile([ev]));
+      showToast(`已导出 ${p.name} · ${pLabel} 系统日历提醒`, 3200);
+    }
+
+    // ===== 后台提醒通道 2：ntfy.sh 定时云推送 =====
+    async function sendNtfyRequest({ asciiTitle, message, scheduleAtMs = null, tags = 'alarm_clock' }) {
+      const cfg = state.ntfy;
+      if (!cfg || !cfg.enabled || !cfg.topic) {
+        return { ok: false, reason: 'disabled' };
+      }
+      const now = Date.now();
+      const headers = {
+        'Title': asciiTitle,
+        'Priority': '4',
+        'Tags': tags
+      };
+      if (scheduleAtMs !== null) {
+        const delayMs = scheduleAtMs - now;
+        if (delayMs < 15000) return { ok: false, reason: 'too_soon' };
+        if (delayMs > NTFY_MAX_DELAY_MS) return { ok: false, reason: 'exceeds_72h' };
+        headers['At'] = String(Math.floor(scheduleAtMs / 1000));
+      }
+      const endpoint = `${cfg.server.replace(/\/+$/, '')}/${encodeURIComponent(cfg.topic)}`;
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers,
+          body: message
+        });
+        if (!res.ok) return { ok: false, reason: `http_${res.status}` };
+        return { ok: true };
+      } catch (_) {
+        return { ok: false, reason: 'network' };
+      }
+    }
+
+    async function scheduleCycleNtfy(p, period, totalMs, pLabel, force = false) {
+      if (!state.ntfy.enabled || !state.ntfy.topic) return { queued: 0, skipped72h: 0, failed: 0 };
+      const cycle = p[period];
+      const now = Date.now();
+      if (cycle.resetAt <= now) return { queued: 0, skipped72h: 0, failed: 0 };
+
+      const remInfo = getReminderInfo(cycle.remind, totalMs);
+      const schedKey = `${cycle.resetAt}:${remInfo.badge}`;
+      if (!force && cycle.ntfyScheduledKey === schedKey) {
+        return { queued: 0, skipped72h: 0, failed: 0 };
+      }
+
+      const jobs = [];
+      if (remInfo.active) {
+        remInfo.triggers.forEach(t => {
+          const fireAt = cycle.resetAt - t.ms;
+          if (fireAt > now + 15000) {
+            jobs.push({
+              asciiTitle: `AI Quota Soon - ${p.name}`,
+              message: `⏰【提前提醒】${p.name} · ${pLabel}将于 ${formatSemanticTime(cycle.resetAt, fireAt)} 重置（${t.desc}）`,
+              scheduleAtMs: fireAt,
+              tags: 'alarm_clock'
+            });
+          }
+        });
+      }
+      jobs.push({
+        asciiTitle: `AI Quota Reset - ${p.name}`,
+        message: `✅【已重置】${p.name} · ${pLabel}已回满（${formatSemanticTime(cycle.resetAt, cycle.resetAt)}）`,
+        scheduleAtMs: cycle.resetAt,
+        tags: 'white_check_mark'
+      });
+
+      let queued = 0, skipped72h = 0, failed = 0;
+      for (const job of jobs) {
+        const r = await sendNtfyRequest(job);
+        if (r.ok) queued++;
+        else if (r.reason === 'exceeds_72h') skipped72h++;
+        else if (r.reason !== 'too_soon') failed++;
+      }
+
+      if (queued > 0 && failed === 0) {
+        cycle.ntfyScheduledKey = schedKey;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+      return { queued, skipped72h, failed };
+    }
+
+    async function testNtfyNow() {
+      saveNtfySettings(false);
+      if (!state.ntfy.topic) {
+        showToast('请先填写或随机生成一个私密频道名');
+        return;
+      }
+      const prevEnabled = state.ntfy.enabled;
+      state.ntfy.enabled = true;
+      const res = await sendNtfyRequest({
+        asciiTitle: 'AI Quota Monitor Test',
+        message: `🔔 测试成功！频道 ${state.ntfy.topic} 已连通，现在可锁屏接收后台定时提醒。`,
+        scheduleAtMs: null,
+        tags: 'bell'
+      });
+      state.ntfy.enabled = prevEnabled;
+      if (res.ok) {
+        showToast('已发送即时测试推送，请查看手机 ntfy App 通知', 3600);
+      } else {
+        showToast(`推送失败（${res.reason}），请检查网络或频道名`, 3600);
+      }
+    }
+
+    async function syncAllNtfy() {
+      saveNtfySettings(false);
+      if (!state.ntfy.enabled || !state.ntfy.topic) {
+        showToast('请先开启后台云推送并填写私密频道名');
+        return;
+      }
+      showToast('正在向云端预约定时推送...', 2000);
+      let totalQueued = 0, totalSkipped72h = 0, totalFailed = 0;
+      for (const p of state.platforms) {
+        const isPremiumBiz = p.id === 'chatgpt_business' && p.tier === 'premium';
+        const pairs = [['h5', H5_MS, '5小时周期', isPremiumBiz], ['wk', WK_MS, '7天周周期', false]];
+        for (const [period, totalMs, pLabel, disabled] of pairs) {
+          if (disabled) continue;
+          const r = await scheduleCycleNtfy(p, period, totalMs, pLabel, true);
+          totalQueued += r.queued;
+          totalSkipped72h += r.skipped72h;
+          totalFailed += r.failed;
+        }
+      }
+      if (state.globalAlert && state.globalAlert.active && state.globalAlert.etaAt > Date.now() + 15000) {
+        const ga = state.globalAlert;
+        if (ga.leadMinutes > 0 && ga.etaAt - ga.leadMinutes * 60000 > Date.now() + 15000) {
+          const r1 = await sendNtfyRequest({
+            asciiTitle: 'AI Global Reset Soon',
+            message: `⚡【即将生效】${ga.title} 将在 ${formatLeadMinutes(ga.leadMinutes)} 后进入生效窗口`,
+            scheduleAtMs: ga.etaAt - ga.leadMinutes * 60000,
+            tags: 'zap'
+          });
+          if (r1.ok) totalQueued++; else if (r1.reason === 'exceeds_72h') totalSkipped72h++; else totalFailed++;
+        }
+        const r2 = await sendNtfyRequest({
+          asciiTitle: 'AI Global Reset Arrived',
+          message: `✅【预告到点】${ga.title} 已进入预计生效窗口，请到电脑端 Usage 核实`,
+          scheduleAtMs: ga.etaAt,
+          tags: 'zap'
+        });
+        if (r2.ok) totalQueued++; else if (r2.reason === 'exceeds_72h') totalSkipped72h++; else totalFailed++;
+      }
+
+      addEventLog(`云推送预约完成：成功 ${totalQueued} 条${totalSkipped72h ? `，${totalSkipped72h} 条超 72h 建议改用日历(.ics)` : ''}`);
+      saveState(false);
+      if (totalFailed > 0) {
+        showToast(`已预约 ${totalQueued} 条，${totalFailed} 条失败（请检查网络）`, 4000);
+      } else if (totalSkipped72h > 0) {
+        showToast(`已预约 ${totalQueued} 条；另有 ${totalSkipped72h} 条超过 72h，请点上方导出 .ics 日历`, 4200);
+      } else {
+        showToast(`成功预约 ${totalQueued} 条后台锁屏推送`, 3400);
+      }
+    }
+
+    function genRandomTopic() {
+      const rand = Math.random().toString(36).slice(2, 10);
+      document.getElementById('ntfyTopic').value = `rj-quota-${rand}`;
+      saveNtfySettings();
+      showToast('已生成随机私密频道，请在手机 ntfy App 订阅同名频道', 3400);
+    }
+
+    // ===== 格式化与提醒计算 =====
     function toLocalDatetimeValue(ts) {
       const d = new Date(ts);
       const pad = n => String(n).padStart(2, '0');
@@ -1111,7 +1674,6 @@
       return `${p2(target.getMonth() + 1)}-${p2(target.getDate())} ${hm}`;
     }
 
-    // ===== 提前提醒规则计算核心 =====
     function getReminderInfo(remind, totalMs) {
       if (!remind || !remind.enabled) {
         return { active: false, triggers: [], maxMs: 0, badge: '无提醒' };
@@ -1142,12 +1704,7 @@
           badge = `${safePct}%·${formatShortLead(safeMin)}`;
         }
       }
-      return {
-        active: true,
-        triggers,
-        maxMs: Math.max(...triggers.map(t => t.ms)),
-        badge
-      };
+      return { active: true, triggers, maxMs: Math.max(...triggers.map(t => t.ms)), badge };
     }
 
     function isTriggerNotified(cycle, kind) {
@@ -1165,7 +1722,8 @@
       return `${cycle.resetAt}:${passedTriggers.map(t => t.kind).join('+')}`;
     }
 
-    function getPalette(elapsedRatio, isReady, isSoon) {
+    function getPalette(elapsedRatio, isReady, isSoon, sleepingPaused) {
+      if (sleepingPaused) return { c1: '#6366f1', c2: '#818cf8', text: '#a5b4fc' };
       if (isReady) return { c1: '#10b981', c2: '#34d399', text: '#34d399' };
       if (isSoon) return { c1: '#f59e0b', c2: '#fbbf24', text: '#fbbf24' };
       if (elapsedRatio >= 0.55) return { c1: '#06b6d4', c2: '#22d3ee', text: '#22d3ee' };
@@ -1176,6 +1734,17 @@
     function calcCycle(cycle, totalMs, now) {
       const remaining = Math.max(0, cycle.resetAt - now);
       const isReady = remaining <= 0;
+      const mode = cycle.rollMode || 'smart';
+      let sleepingPaused = false;
+      let wakeAt = null;
+      if (isReady && mode === 'smart' && state.rolloverSchedule.enabled && !isInActiveWindow(cycle.resetAt)) {
+        const nextWake = getNextWakeTime(cycle.resetAt);
+        if (nextWake > now) {
+          sleepingPaused = true;
+          wakeAt = nextWake;
+        }
+      }
+
       const remInfo = getReminderInfo(cycle.remind, totalMs);
       const passedTriggers = !isReady && remInfo.active
         ? remInfo.triggers.filter(t => remaining <= t.ms)
@@ -1187,14 +1756,17 @@
       const displayRatio = state.viewMode === 'elapsed' ? elapsedRatio : remainingRatio;
       const pct = Math.round(displayRatio * 100);
       const offset = RING_C * (1 - displayRatio);
-      const pal = getPalette(elapsedRatio, isReady, isSoon);
-      const subLabel = isReady ? '已就绪' : (isSoon ? '即将重置' : (state.viewMode === 'elapsed' ? '已推进' : '剩余'));
+      const pal = getPalette(elapsedRatio, isReady, isSoon, sleepingPaused);
+      const subLabel = sleepingPaused
+        ? '休眠待顺延'
+        : (isReady ? '已就绪' : (isSoon ? '即将重置' : (state.viewMode === 'elapsed' ? '已推进' : '剩余')));
 
-      return { remaining, isReady, isSoon, remInfo, passedTriggers, pct, offset, pal, subLabel };
+      return { remaining, isReady, sleepingPaused, wakeAt, isSoon, remInfo, passedTriggers, pct, offset, pal, subLabel };
     }
 
     function playChime(kind = 'reset', force = false) {
       if (!force && !state.notifySound) return;
+      if (!force && state.rolloverSchedule.enabled && !isInActiveWindow(Date.now())) return; // 夜间休眠静音
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
@@ -1226,21 +1798,18 @@
       }
     }
 
-    function resetCycleTracking(cycle) {
-      cycle.notifiedAt = 0;
-      cycle.preNotifiedTimeAt = 0;
-      cycle.preNotifiedPctAt = 0;
-      cycle.soonDismissedKey = '';
-    }
-
     function restartCycle(pid, period, e) {
       e.stopPropagation();
       const p = getPlatform(pid);
       if (!p) return;
       const duration = period === 'h5' ? H5_MS : WK_MS;
+      const pLabel = period === 'h5' ? '5 小时周期' : '7 天周周期';
       p[period].resetAt = Date.now() + duration;
       resetCycleTracking(p[period]);
       saveState();
+      if (state.ntfy.enabled && state.ntfy.autoPushOnSave) {
+        scheduleCycleNtfy(p, period, duration, pLabel, false);
+      }
       showToast(`${p.name} 已开启新${period === 'h5' ? ' 5 小时' : ' 7 天'}周期`);
     }
 
@@ -1258,7 +1827,25 @@
       showToast(state.viewMode === 'elapsed' ? '已切换：显示已推进进度' : '已切换：显示剩余等待比例');
     }
 
-    // 渲染顶部突发重置横幅
+    function updateRollStatusButton(now) {
+      const btn = document.getElementById('rollStatusBtn');
+      if (!btn) return;
+      const sched = state.rolloverSchedule;
+      if (!sched.enabled) {
+        btn.textContent = '🔄 24h 全天顺延';
+        btn.className = 'pill sched-on tabular';
+        return;
+      }
+      const active = isInActiveWindow(now);
+      if (active) {
+        btn.textContent = `☀️ 顺延中 (${sched.startTime}–${sched.endTime})`;
+        btn.className = 'pill sched-on tabular';
+      } else {
+        btn.textContent = `🌙 夜间休眠 (${sched.startTime} 恢复)`;
+        btn.className = 'pill sched-sleep tabular';
+      }
+    }
+
     function renderEventBanner(now) {
       const el = document.getElementById('eventBanner');
       const alert = state.globalAlert;
@@ -1297,7 +1884,6 @@
       `;
     }
 
-    // 渲染站内「即将重置」提前提醒横幅
     function renderSoonBanner(now) {
       const el = document.getElementById('soonBanner');
       const items = [];
@@ -1401,6 +1987,14 @@
       }).join('');
     }
 
+    function renderRollBadge(cycle, c) {
+      const mode = cycle.rollMode || 'smart';
+      if (c.sleepingPaused) return '<span class="sleep-chip">🌙 休眠暂停</span>';
+      if (mode === 'smart') return `<span class="auto-chip">时段顺延</span>`;
+      if (mode === 'always') return '<span class="auto-chip">24h顺延</span>';
+      return '';
+    }
+
     function renderCycleBox(p, period, disabled, now) {
       const isH5 = period === 'h5';
       const label = isH5 ? '5 小时周期' : '7 天周周期';
@@ -1432,8 +2026,12 @@
       const totalMs = isH5 ? H5_MS : WK_MS;
       const c = calcCycle(cycle, totalMs, now);
       const gradId = `grad_${p.id}_${period}`;
-      const stateCls = c.isReady ? 'ready' : (c.isSoon ? 'soon' : '');
+      const stateCls = c.sleepingPaused ? 'sleep-paused' : (c.isReady ? 'ready' : (c.isSoon ? 'soon' : ''));
       const remChipCls = c.remInfo.active ? (c.isSoon ? 'rem-chip on-soon' : 'rem-chip') : 'rem-chip off';
+      const cdDisplay = c.sleepingPaused ? '已回满 · 休眠暂停' : formatCountdown(c.remaining);
+      const atDisplay = c.sleepingPaused && c.wakeAt
+        ? `${formatSemanticTime(c.wakeAt, now)} 自动顺延`
+        : `${formatSemanticTime(cycle.resetAt, now)} 重置`;
 
       return `
         <div class="cycle-box ${stateCls}" id="box_${p.id}_${period}" onclick="openCal('${p.id}','${period}')">
@@ -1441,7 +2039,7 @@
             <span>${label}</span>
             <div class="cycle-chips">
               <span class="${remChipCls}" title="点击设置提前提醒">${c.remInfo.active ? '⏰ ' + escHtml(c.remInfo.badge) : '🔕 关'}</span>
-              ${cycle.autoRoll ? '<span class="auto-chip">自动顺延</span>' : ''}
+              ${renderRollBadge(cycle, c)}
             </div>
           </div>
           <div class="ring-wrap">
@@ -1462,15 +2060,15 @@
               <div class="ring-sub" id="sub_${p.id}_${period}">${c.subLabel}</div>
             </div>
           </div>
-          <div class="cd-text tabular" id="cd_${p.id}_${period}">${formatCountdown(c.remaining)}</div>
-          <div class="reset-at tabular" id="at_${p.id}_${period}">${formatSemanticTime(cycle.resetAt, now)} 重置</div>
+          <div class="cd-text tabular" id="cd_${p.id}_${period}">${cdDisplay}</div>
+          <div class="reset-at tabular" id="at_${p.id}_${period}">${atDisplay}</div>
           <div class="bar-wrap">
             <div class="bar-track">
               <div class="bar-fill" id="bar_${p.id}_${period}" style="width:${c.pct}%;background:linear-gradient(90deg,${c.pal.c1},${c.pal.c2});"></div>
             </div>
             ${renderBarMarkers(c.remInfo, totalMs)}
           </div>
-          ${c.isReady ? `<button class="restart-btn" onclick="restartCycle('${p.id}','${period}',event)">开始新周期 (${isH5 ? '+5h' : '+7天'})</button>` : ''}
+          ${c.isReady ? `<button class="restart-btn" onclick="restartCycle('${p.id}','${period}',event)">${c.sleepingPaused ? '提前开启新周期' : '开始新周期'} (${isH5 ? '+5h' : '+7天'})</button>` : ''}
         </div>
       `;
     }
@@ -1512,7 +2110,7 @@
 
       const readySub = soonCount > 0
         ? `<span class="stat-sub" style="color:#fcd34d">${soonCount} 项即将重置</span>`
-        : `<span class="stat-sub">${readyCount > 0 ? '可直接启用' : '倒计时中'}</span>`;
+        : `<span class="stat-sub">${readyCount > 0 ? '满额可用' : '倒计时中'}</span>`;
       document.getElementById('statReady').innerHTML =
         `<span style="color:${readyCount > 0 ? 'var(--green)' : 'var(--text)'}">${readyCount} / ${activeTotal}</span>${readySub}`;
 
@@ -1527,6 +2125,7 @@
       const d = new Date(now);
       const p2 = n => String(n).padStart(2, '0');
       document.getElementById('statClock').textContent = `${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
+      updateRollStatusButton(now);
     }
 
     function render() {
@@ -1628,6 +2227,22 @@
       addEventLog(`开启预告「${title}」（预计 ${formatSemanticTime(etaAt, now)}${leadMinutes > 0 ? `，提前 ${formatLeadMinutes(leadMinutes)} 提醒` : ''}）`);
       saveState();
       closeModal('eventModal');
+      if (state.ntfy.enabled && state.ntfy.autoPushOnSave) {
+        if (leadMinutes > 0 && etaAt - leadMinutes * 60000 > now + 15000) {
+          sendNtfyRequest({
+            asciiTitle: 'AI Global Reset Soon',
+            message: `⚡【即将生效】${title} 将在 ${formatLeadMinutes(leadMinutes)} 后进入生效窗口`,
+            scheduleAtMs: etaAt - leadMinutes * 60000,
+            tags: 'zap'
+          });
+        }
+        sendNtfyRequest({
+          asciiTitle: 'AI Global Reset Arrived',
+          message: `✅【预告到点】${title} 已进入预计生效窗口，请到电脑端 Usage 核实`,
+          scheduleAtMs: etaAt,
+          tags: 'zap'
+        });
+      }
       showToast('已开启冲刺倒计时横幅');
     }
 
@@ -1664,7 +2279,7 @@
       showToast('已同步到账状态，可按官网 Usage 微调时间');
     }
 
-    // ===== Banked Reset 重置券管理 =====
+    // ===== 重置券管理 =====
     function openBankedModal(pid) {
       const p = getPlatform(pid);
       if (!p) return;
@@ -1761,7 +2376,7 @@
       showToast('已移除该重置券');
     }
 
-    // ===== 校准弹窗与逐周期提前提醒配置 =====
+    // ===== 校准弹窗 =====
     function openCal(pid, period) {
       const p = getPlatform(pid);
       if (!p) return;
@@ -1770,7 +2385,10 @@
       const cycle = p[period];
 
       document.getElementById('calTitle').textContent = `${p.name} · ${isH5 ? '5 小时周期' : '7 天周周期'}`;
-      document.getElementById('calAutoRoll').checked = Boolean(cycle.autoRoll);
+      document.getElementById('calRollMode').value = cycle.rollMode || 'smart';
+      document.getElementById('calScheduleHint').textContent = state.rolloverSchedule.enabled
+        ? `当前作息规则：${state.rolloverSchedule.startTime} 开启顺延、${state.rolloverSchedule.endTime} 关闭顺延（可在「设置与推送」修改）。`
+        : '当前全局作息休眠已关闭，智能顺延将按全天 24h 执行。';
 
       const daysWrap = document.getElementById('remDaysWrap');
       const grid = document.getElementById('remInputsGrid');
@@ -1793,7 +2411,6 @@
         <button class="chip-btn" type="button" onclick="setCalFromNow(0)">标为已就绪</button>
       `;
 
-      // 初始化提前提醒表单
       const rem = cycle.remind || (isH5 ? DEFAULT_REM_H5 : DEFAULT_REM_WK);
       document.getElementById('calRemEnabled').checked = Boolean(rem.enabled);
       if (rem.leadMinutes >= 120 && rem.leadMinutes % 60 === 0) {
@@ -1928,7 +2545,7 @@
       syncFromDatetime();
     }
 
-    function saveCalibration() {
+    async function saveCalibration(closeAfter = true) {
       if (!calTarget) return;
       const val = document.getElementById('calReset').value;
       if (!val) { showToast('请选择有效时间'); return; }
@@ -1937,17 +2554,20 @@
 
       const p = getPlatform(calTarget.pid);
       const totalMs = calTarget.period === 'h5' ? H5_MS : WK_MS;
+      const pLabel = calTarget.period === 'h5' ? '5 小时周期' : '7 天周周期';
       const cycle = p[calTarget.period];
       const now = Date.now();
 
       cycle.resetAt = ts;
-      cycle.autoRoll = document.getElementById('calAutoRoll').checked;
+      cycle.rollMode = document.getElementById('calRollMode').value;
       cycle.remind = readCalRemindDraft();
       resetCycleTracking(cycle);
+
       if (ts <= now) {
-        cycle.notifiedAt = ts;
+        // 如果用户手动输入了过去时间（例如测试 03:00 休眠唤醒），按当前策略立即演算一次
+        const rollRes = evaluateRollover(cycle, totalMs, now);
+        if (!rollRes.rolled) cycle.notifiedAt = cycle.resetAt;
       } else {
-        // 若手动保存时已处于某个提醒窗口内，标记已过节点避免刚点保存就弹窗惊扰，但保留琥珀高亮与顶部横幅
         const remInfo = getReminderInfo(cycle.remind, totalMs);
         const rem = ts - now;
         remInfo.triggers.forEach(t => {
@@ -1956,11 +2576,63 @@
       }
 
       saveState();
-      closeModal('calModal');
-      showToast('重置时间与提醒设置已保存');
+      if (closeAfter) closeModal('calModal');
+
+      if (state.ntfy.enabled && state.ntfy.autoPushOnSave && cycle.resetAt > Date.now()) {
+        const r = await scheduleCycleNtfy(p, calTarget.period, totalMs, pLabel, false);
+        if (r.queued > 0 && r.skipped72h === 0) {
+          showToast(`已保存并自动预约 ${r.queued} 条后台锁屏推送`, 3000);
+          return;
+        }
+        if (r.skipped72h > 0) {
+          showToast('已保存；超 72h 节点请点「导出此项日历提醒」写入系统日历', 3400);
+          return;
+        }
+      }
+      if (closeAfter) showToast('重置时间、顺延与提醒已保存');
     }
 
-    // ===== 设置、默认提醒模板、记录与备份 =====
+    // ===== 设置面板逻辑 =====
+    function saveScheduleSettings() {
+      state.rolloverSchedule.enabled = document.getElementById('schedEnabled').checked;
+      state.rolloverSchedule.startTime = sanitizeHHMM(document.getElementById('schedStart').value, '07:30');
+      state.rolloverSchedule.endTime = sanitizeHHMM(document.getElementById('schedEnd').value, '01:00');
+      runAllRollovers(Date.now(), true);
+      saveState();
+      showToast(`作息顺延已更新：${state.rolloverSchedule.enabled ? `${state.rolloverSchedule.startTime}–${state.rolloverSchedule.endTime}` : '全天 24h'}`);
+    }
+
+    function applyRollModeToAll(mode) {
+      state.platforms.forEach(p => {
+        p.h5.rollMode = mode;
+        p.wk.rollMode = mode;
+      });
+      runAllRollovers(Date.now(), true);
+      saveState();
+      showToast(mode === 'smart' ? '已将全部周期设为「智能时段顺延」' : '已关闭全部周期自动顺延');
+    }
+
+    function saveNtfySettings(showFeedback = false) {
+      state.ntfy.enabled = document.getElementById('ntfyEnabled').checked;
+      state.ntfy.server = String(document.getElementById('ntfyServer').value || 'https://ntfy.sh').trim().replace(/\/+$/, '') || 'https://ntfy.sh';
+      state.ntfy.topic = String(document.getElementById('ntfyTopic').value || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      document.getElementById('ntfyTopic').value = state.ntfy.topic;
+      state.ntfy.autoPushOnSave = document.getElementById('ntfyAuto').checked;
+      updateNtfyHint();
+      saveState(false);
+      if (showFeedback) showToast('后台云推送配置已保存');
+    }
+
+    function updateNtfyHint() {
+      const el = document.getElementById('ntfyHint');
+      if (!el) return;
+      if (state.ntfy.enabled && state.ntfy.topic) {
+        el.textContent = `已就绪：手机安装免费 ntfy App 并订阅「${state.ntfy.topic}」，锁屏即可收推送。`;
+      } else {
+        el.textContent = '提示：频道名相当于暗号，请使用随机字符避免与他人重名；超 72h 的周提醒建议点上方导出 .ics 日历。';
+      }
+    }
+
     function populateTplRow(prefix, rem) {
       document.getElementById(`${prefix}Mode`).value = rem.enabled ? rem.mode : 'off';
       if (rem.leadMinutes >= 120 && rem.leadMinutes % 60 === 0) {
@@ -2000,6 +2672,7 @@
           cycle.preNotifiedTimeAt = 0;
           cycle.preNotifiedPctAt = 0;
           cycle.soonDismissedKey = '';
+          cycle.ntfyScheduledKey = '';
           const rem = cycle.resetAt - now;
           if (rem > 0) {
             getReminderInfo(cycle.remind, totalMs).triggers.forEach(t => {
@@ -2016,14 +2689,24 @@
 
     function previewReminder() {
       playChime('pre', true);
-      const msg = '【预览】ChatGPT Plus · 5 小时周期将在 30 分钟后重置（剩余 10%）';
+      const msg = '【前台预览】ChatGPT Plus · 5 小时周期将在 30 分钟后重置（剩余 10%）';
       showToast(msg, 3400);
       if (state.notifyDesktop && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
-        sendDesktopNotice('⏰ 提前提醒预览', msg.replace('【预览】', ''));
+        sendDesktopNotice('⏰ 提前提醒预览', msg.replace('【前台预览】', ''));
       }
     }
 
     function openSettings() {
+      document.getElementById('schedEnabled').checked = state.rolloverSchedule.enabled;
+      document.getElementById('schedStart').value = state.rolloverSchedule.startTime;
+      document.getElementById('schedEnd').value = state.rolloverSchedule.endTime;
+
+      document.getElementById('ntfyEnabled').checked = state.ntfy.enabled;
+      document.getElementById('ntfyServer').value = state.ntfy.server;
+      document.getElementById('ntfyTopic').value = state.ntfy.topic;
+      document.getElementById('ntfyAuto').checked = state.ntfy.autoPushOnSave;
+      updateNtfyHint();
+
       document.getElementById('optNotify').checked = state.notifyDesktop;
       document.getElementById('optSound').checked = state.notifySound;
       populateTplRow('defH5', state.defaultReminders.h5);
@@ -2031,11 +2714,11 @@
 
       const statusEl = document.getElementById('notifyStatusText');
       if (typeof Notification === 'undefined') {
-        statusEl.textContent = '当前浏览器不支持系统通知（仍保留站内横幅与高亮）';
+        statusEl.textContent = '当前环境不支持浏览器桌面通知，请使用上方 ntfy 或 .ics 后台提醒';
       } else if (Notification.permission === 'denied') {
-        statusEl.textContent = '通知权限已被拦截，请在地址栏授权（站内提醒正常）';
+        statusEl.textContent = '通知权限已被拦截，请在地址栏授权或改用上方后台提醒';
       } else {
-        statusEl.textContent = '提前提醒、重置完成或预告到点时发送系统通知';
+        statusEl.textContent = '网页保持打开时有效；锁屏后台推送请启用上方 ntfy 或 .ics';
       }
 
       const logEl = document.getElementById('eventLogList');
@@ -2056,7 +2739,7 @@
       if (!enabled) { state.notifyDesktop = false; saveState(false); return; }
       if (typeof Notification === 'undefined') {
         document.getElementById('optNotify').checked = false;
-        showToast('当前环境不支持桌面通知');
+        showToast('当前环境不支持浏览器桌面通知，建议使用上方 ntfy 或 .ics');
         return;
       }
       let perm = Notification.permission;
@@ -2064,12 +2747,12 @@
       if (perm === 'granted') {
         state.notifyDesktop = true;
         saveState(false);
-        showToast('已开启桌面系统通知');
+        showToast('已开启浏览器桌面通知');
       } else {
         document.getElementById('optNotify').checked = false;
         state.notifyDesktop = false;
         saveState(false);
-        showToast('未获得通知权限，已保留站内提醒');
+        showToast('未获得通知权限');
       }
     }
 
@@ -2102,7 +2785,7 @@
       const a = document.createElement('a');
       const d = new Date();
       a.href = url;
-      a.download = `ai-quota-v6.1-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
+      a.download = `ai-quota-v7-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('已导出备份文件');
@@ -2127,6 +2810,7 @@
         const parsed = JSON.parse(raw);
         if (!parsed || !parsed.platforms) throw new Error('invalid');
         state = normalizeState(parsed);
+        runAllRollovers(Date.now(), true);
         saveState();
         closeModal('settingsModal');
         showToast('备份已成功恢复');
@@ -2136,7 +2820,7 @@
     }
 
     function resetAllDefaults() {
-      if (!confirm('确定要恢复所有平台、预告、提醒与重置券为初始状态吗？')) return;
+      if (!confirm('确定要恢复所有平台、作息顺延、云推送与重置券为初始状态吗？')) return;
       state = createDefaultState();
       saveState();
       closeModal('settingsModal');
@@ -2175,11 +2859,17 @@
       } catch (_) {}
     }
 
-    // 主时钟循环
+    // ===== 主时钟循环 =====
     function tick() {
       const now = Date.now();
       let needFullRender = false;
       let stateMutated = false;
+
+      const curActiveFlag = isInActiveWindow(now);
+      if (lastActiveWindowFlag !== null && curActiveFlag !== lastActiveWindowFlag) {
+        needFullRender = true;
+      }
+      lastActiveWindowFlag = curActiveFlag;
 
       // 突发重置预告倒计时与提前提醒
       if (state.globalAlert && state.globalAlert.active) {
@@ -2215,7 +2905,6 @@
       state.platforms.forEach(p => {
         const isPremiumBiz = p.id === 'chatgpt_business' && p.tier === 'premium';
 
-        // 实时刷新重置券倒计时文字
         if (p.supportsBanked) {
           const activeCoupons = p.banked.filter(b => b.expiresAt > now);
           const bkEl = document.getElementById(`bk_meta_${p.id}`);
@@ -2230,29 +2919,40 @@
           if (disabled) return;
           const cycle = p[period];
 
-          if (cycle.resetAt <= now) {
-            if (cycle.autoRoll) {
-              const missed = Math.floor((now - cycle.resetAt) / totalMs) + 1;
-              cycle.resetAt += missed * totalMs;
-              resetCycleTracking(cycle);
-              stateMutated = true;
-              needFullRender = true;
-              addEventLog(`${p.name} · ${pLabel}已自动顺延新周期`);
-              sendDesktopNotice(`${p.name} 周期已自动顺延`, `${pLabel}新周期已启动`);
-              playChime('reset');
-            } else if (cycle.notifiedAt !== cycle.resetAt) {
+          // 1. 智能作息顺延判定
+          const rollRes = evaluateRollover(cycle, totalMs, now);
+          if (rollRes.rolled) {
+            stateMutated = true;
+            needFullRender = true;
+            const reason = rollRes.wokeFromSleep
+              ? `早间 ${state.rolloverSchedule.startTime} 唤醒自动顺延`
+              : '回满自动顺延';
+            addEventLog(`${p.name} · ${pLabel}${reason}（下次重置：${formatSemanticTime(cycle.resetAt, now)}）`);
+            sendDesktopNotice(`${p.name} 已自动顺延新周期`, `${pLabel}：${reason}，下次 ${formatSemanticTime(cycle.resetAt, now)}`);
+            playChime('reset');
+            showToast(`🔄 ${p.name} · ${pLabel}${reason}`, 3200);
+            if (state.ntfy.enabled && state.ntfy.autoPushOnSave) {
+              scheduleCycleNtfy(p, period, totalMs, pLabel, false);
+            }
+          } else if (rollRes.sleepingPaused) {
+            if (cycle.notifiedAt !== cycle.resetAt) {
               cycle.notifiedAt = cycle.resetAt;
               stateMutated = true;
-              addEventLog(`${p.name} · ${pLabel}已重置就绪`);
-              sendDesktopNotice(`${p.name} 额度已重置`, `${pLabel}已就绪`);
-              playChime('reset');
-              showToast(`✅ ${p.name} · ${pLabel}已重置就绪`, 3200);
+              needFullRender = true;
+              addEventLog(`${p.name} · ${pLabel}在夜间已回满，暂停顺延（将于 ${state.rolloverSchedule.startTime} 启动）`);
             }
+          } else if (cycle.resetAt <= now && cycle.notifiedAt !== cycle.resetAt) {
+            cycle.notifiedAt = cycle.resetAt;
+            stateMutated = true;
+            addEventLog(`${p.name} · ${pLabel}已重置就绪`);
+            sendDesktopNotice(`${p.name} 额度已重置`, `${pLabel}已就绪`);
+            playChime('reset');
+            showToast(`✅ ${p.name} · ${pLabel}已重置就绪`, 3200);
           }
 
           const c = calcCycle(cycle, totalMs, now);
 
-          // 提前提醒触发与去重（同周期多个节点同时已过时，仅弹出最紧的那一条）
+          // 2. 提前提醒触发与去重
           if (!c.isReady && c.passedTriggers.length > 0) {
             const unfired = c.passedTriggers.filter(t => !isTriggerNotified(cycle, t.kind));
             if (unfired.length > 0) {
@@ -2271,7 +2971,11 @@
           const boxEl = document.getElementById(`box_${p.id}_${period}`);
           if (!boxEl) return;
 
-          if (c.isReady !== boxEl.classList.contains('ready') || c.isSoon !== boxEl.classList.contains('soon')) {
+          const stateChanged =
+            (c.sleepingPaused !== boxEl.classList.contains('sleep-paused')) ||
+            (!c.sleepingPaused && c.isReady !== boxEl.classList.contains('ready')) ||
+            (!c.sleepingPaused && !c.isReady && c.isSoon !== boxEl.classList.contains('soon'));
+          if (stateChanged) {
             needFullRender = true;
             return;
           }
@@ -2286,9 +2990,13 @@
           const stop2 = document.getElementById(`stop2_${p.id}_${period}`);
           const sbCdEl = document.getElementById(`sb_cd_${p.id}_${period}`);
 
-          if (cdEl) cdEl.textContent = formatCountdown(c.remaining);
+          if (cdEl) cdEl.textContent = c.sleepingPaused ? '已回满 · 休眠暂停' : formatCountdown(c.remaining);
           if (sbCdEl) sbCdEl.textContent = formatCountdown(c.remaining);
-          if (atEl) atEl.textContent = `${formatSemanticTime(cycle.resetAt, now)} 重置`;
+          if (atEl) {
+            atEl.textContent = c.sleepingPaused && c.wakeAt
+              ? `${formatSemanticTime(c.wakeAt, now)} 自动顺延`
+              : `${formatSemanticTime(cycle.resetAt, now)} 重置`;
+          }
           if (pctEl) { pctEl.textContent = `${c.pct}%`; pctEl.style.color = c.pal.text; }
           if (subEl) subEl.textContent = c.subLabel;
           if (ringEl) ringEl.setAttribute('stroke-dashoffset', c.offset);
@@ -2318,6 +3026,7 @@
     });
 
     injectAppleTouchIcon();
+    runAllRollovers(Date.now(), true);
     render();
     setInterval(tick, 1000);
   </script>
